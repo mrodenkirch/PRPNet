@@ -22,6 +22,8 @@ private:
    testresult_t   ParseTestResults(testtype_t testType);
 
    void        AddGFNToList(string divisor);
+
+   void        DetermineDecimalLength(void);
 };
 
 #endif // #ifndef _PFGWProgram_
