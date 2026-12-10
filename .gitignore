@@ -1,0 +1,65 @@
+### C++ template
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+### Program data
+# Common binary names
+client/llr*
+client/sllr*
+client/cllr*
+client/prst*
+client/phrot*
+client/pfgw*
+client/genefer*
+client/cyclo*
+client/gfndsieve*
+client/dmdsieve*
+
+# Logs and output
+*.log
+*.out
+lresults.txt
+result.txt
+
+# Temporary data
+client/z*
+client/*.in
+client/*.save
+server/factors.txt
+
+# Configuration
+*.ini
+!client/prpclient.ini
+!server/prpserver.ini
+
+### Binaries
+# Executables
+*.exe
+*.out
+*.app
+
+# Unix
+prpadmin
+prpclient
+prpserver
