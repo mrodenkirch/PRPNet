@@ -181,7 +181,7 @@ void      AdminMenu(void)
             break;
 
          case 11:
-            snprintf(response, sizeof(response), PromptForValue("Enter candidate (or low end of wwww range) to expire: ", false));
+            snprintf(response, sizeof(response), PromptForValue("Enter candidate to expire: ", false));
 
             if (strlen(response) && OpenAdminSocket())
             {

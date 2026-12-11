@@ -30,8 +30,6 @@ void     ProcessINIFile(string configFile, string &smtpServer);
 void     ReprocessINIFile(string configFile);
 void     ProcessDelayFile(string delayFile);
 bool     ValidateConfiguration(string smtpServer);
-void     SendPrimeEmail(DBInterface *dbInterface);
-void     SendWWWWEmail(DBInterface *dbInterface);
 void     SyncGroupStats(DBInterface *dbInterface, bool doubleCheck);
 
 int   main(int argc, char *argv[])

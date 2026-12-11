@@ -41,7 +41,7 @@ void  DMDivisorWorkSender::ProcessMessage(string theMessage)
    is_ClientVersion = clientVersion;
    if (!ib_HasSoftware)
    {
-      ip_Socket->Send("ERROR:  The client must run wwww to use this server.");
+      ip_Socket->Send("ERROR:  The client must run dmdsieve to use this server.");
       ip_Socket->Send("End of Message");
       return;
    }

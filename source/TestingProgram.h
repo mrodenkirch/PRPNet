@@ -16,7 +16,7 @@
 #pragma warning( disable : 4100 )
 #endif
 
-enum testtype_t { TT_PRP = 1, TT_PRIMALITY, TT_GFN, TT_WWWW };
+enum testtype_t { TT_PRP = 1, TT_PRIMALITY, TT_GFN };
 
 enum testresult_t { TR_COMPLETED = 1, TR_CANCELLED } ;
 

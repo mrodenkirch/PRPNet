@@ -73,7 +73,7 @@ testresult_t   GFNDivisorProgram::Execute(int32_t serverType, uint32_t n, uint64
    return testResult;
 }
 
-// Parse the output from WWWW and determine if the candidate is PRP
+// Parse the output from gfndsieve and determine if the candidate is PRP
 testresult_t   GFNDivisorProgram::ParseTestResults()
 {
    char        line[250], fileName[30];

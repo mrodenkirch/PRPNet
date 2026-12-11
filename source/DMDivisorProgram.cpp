@@ -70,7 +70,7 @@ testresult_t   DMDivisorProgram::Execute(int32_t serverType, uint32_t n, uint64_
    return testResult;
 }
 
-// Parse the output from WWWW and determine if the candidate is PRP
+// Parse the output from dmdsieve and determine if the candidate is PRP
 testresult_t   DMDivisorProgram::ParseTestResults()
 {
    char        line[250], fileName[30], *ptr;
