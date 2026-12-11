@@ -1,6 +1,6 @@
-#include <stdio.h>
-#include <ctype.h>
-#include <math.h>
+#include <cstdio>
+#include <cctype>
+#include <cmath>
 #include "defs.h"
 
 #include "LengthCalculator.h"

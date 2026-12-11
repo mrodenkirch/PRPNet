@@ -1,5 +1,5 @@
 #include <signal.h>
-#include <ctype.h>
+#include <cctype>
 
 #include "Worker.h"
 #include "WorkUnitTest.h"

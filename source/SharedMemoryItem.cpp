@@ -7,8 +7,8 @@
 #include <windows.h>
 #endif
 
-#include <stdlib.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstdio>
 #include "SharedMemoryItem.h"
 
 // Constructor

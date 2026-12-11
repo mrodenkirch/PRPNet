@@ -1,4 +1,4 @@
-#include <stdlib.h>
+#include <cstdlib>
 #include "DMDivisorProgram.h"
 
 void     DMDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit)

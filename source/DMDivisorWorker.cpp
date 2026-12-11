@@ -1,5 +1,5 @@
 #include <signal.h>
-#include <ctype.h>
+#include <cctype>
 
 #include "DMDivisorWorker.h"
 #include "DMDivisorWorkUnitTest.h"

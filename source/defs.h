@@ -1,6 +1,6 @@
 #if defined(_MSC_VER) && defined(MEMLEAK)
 #define _CRTDBG_MAP_ALLOC
-#include <stdlib.h>
+#include <cstdlib>
 #include <crtdbg.h>
 #endif
 
@@ -68,7 +68,7 @@ enum sgtype_t { SG_NM1 = 1, SG_NP1 } ;
 
 #include <iostream>
 #include <string>
-#include <string.h>
+#include <cstring>
 using namespace std;
 
 #ifdef WIN32

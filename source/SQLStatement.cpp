@@ -1,6 +1,6 @@
 
 #include <sstream>
-#include <stdarg.h>
+#include <cstdarg>
 
 #include "SQLStatement.h"
 

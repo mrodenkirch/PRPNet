@@ -1,4 +1,4 @@
-#include <stdlib.h>
+#include <cstdlib>
 #include "GFNDivisorProgram.h"
 
 void     GFNDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit)

@@ -1,6 +1,6 @@
-#include <string.h>
-#include <ctype.h>
-#include <math.h>
+#include <cstring>
+#include <cctype>
+#include <cmath>
 #include "Candidate.h"
 #include "SQLStatement.h"
 

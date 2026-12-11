@@ -1,4 +1,4 @@
-#include <ctype.h>
+#include <cctype>
 #include "GeneferProgram.h"
 
 void     GeneferProgram::AddProgram(string programName)
