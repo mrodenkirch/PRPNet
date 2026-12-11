@@ -159,8 +159,8 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
       return false;
 
    case CT_OBSOLETE:
-      ip_Socket->Send("INFO:  Test for %s was ignored.  Your version of wwwwcl is obsolete and MUST be upgraded", name);
-      ip_Log->LogMessage("%s (%s %s): Igonred test on %s due to obsolete wwwwcl version",
+      ip_Socket->Send("INFO:  Test for %s was ignored.  Your version of gfndsieve is obsolete and MUST be upgraded", name);
+      ip_Log->LogMessage("%s (%s %s): Igonred test on %s due to obsolete gfndsieve version",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return true;
 

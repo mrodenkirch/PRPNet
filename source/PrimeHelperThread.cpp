@@ -492,7 +492,7 @@ void      PrimeHelperThread::DeleteData(void)
    StatsUpdaterFactory *suf = new StatsUpdaterFactory();
    StatsUpdater *su = suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
 
-   boolean success = su->RollupCandidateGroupStats(true);
+   bool success = su->RollupCandidateGroupStats(true);
 
    if (success)
       ip_DBInterface->Commit();

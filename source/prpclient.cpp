@@ -581,7 +581,6 @@ int main(int argc, char *argv[])
       RemoveTempFiles("llr.ini");
       RemoveTempFiles("phrot.ini");
       RemoveTempFiles("pfgw.ini");
-      RemoveTempFiles("wwww.ckpt");
    }
 
 #ifdef WIN32

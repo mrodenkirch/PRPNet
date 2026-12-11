@@ -31,7 +31,7 @@ TestingProgramFactory::TestingProgramFactory(Log *theLog, string configFile)
          ip_PRSTProgram = new PRSTProgram(theLog, line + 8);
       else if (!memcmp(line, "pfgwexe=", 8) && strlen(line) > 8)
          ip_PFGWProgram = new PFGWProgram(theLog, line+8);
-      else if (!memcmp(line, "wwwwexe=", 8) && strlen(line) > 8)
+      else if (!memcmp(line, "cycloexe=", 9) && strlen(line) > 9)
          ip_CycloProgram = new CycloProgram(theLog, line+9);
       else if (!memcmp(line, "geneferexe=", 11) && strlen(line) > 11)
       {
