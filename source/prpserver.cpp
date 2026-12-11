@@ -1,6 +1,6 @@
-#include <stdio.h>
-#include <time.h>
-#include <ctype.h>
+#include <cstdio>
+#include <ctime>
+#include <cctype>
 
 #ifdef WIN32
    #include <windows.h>

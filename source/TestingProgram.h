@@ -2,10 +2,10 @@
 
 #define _TestingProgram_
 
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <time.h>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
 #include <signal.h>
 #include "defs.h"
 #include "Log.h"

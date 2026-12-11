@@ -2,7 +2,7 @@
 */
 
 #include <sstream>
-#include <stdarg.h>
+#include <cstdarg>
 
 #include "DBInterface.h"
 

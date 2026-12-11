@@ -1,5 +1,5 @@
 #include "CandidateTestResult.h"
-#include <string.h>
+#include <cstring>
 
 CandidateTestResult::CandidateTestResult(DBInterface *dbInterface, Log *theLog, string candidateName,
                                          int64_t testID, int32_t testIndex, bool briefTestLog,
