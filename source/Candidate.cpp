@@ -645,7 +645,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
    gfnPtr = m_FirstGFN;
    while (gfnPtr)
    {
-      gfnLog->LogMessage("%s: %s (found by %s)", s_Name, gfnPtr->s_Divisor, fromEmailID);
+      gfnLog->LogMessage("%s: %s (found by %s)", s_Name, gfnPtr->s_Divisor.c_str(), fromEmailID);
       gfnPtr = gfnPtr->m_NextGFN;
    }
    delete gfnLog;
@@ -821,7 +821,7 @@ uint32_t  Candidate::HadRoundoffError(char *geneferName)
    {
       snprintf(geneferROE, 100, "%s ", tPtr->s_GeneferROE);
 
-      if (strstr(geneferROE, nameToFind) > 0)
+      if (strstr(geneferROE, nameToFind) != nullptr)
          return true;
 
       tPtr = tPtr->m_Next;

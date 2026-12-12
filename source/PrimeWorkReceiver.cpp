@@ -538,7 +538,7 @@ bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, result_t main
       return success;
 
    SierpinskiRieselStatsUpdater *sp = (SierpinskiRieselStatsUpdater *) ip_StatsUpdater;
-   success = sp->SetSierspinkiRieselPrimeN(candidateGroupId, theN);
+   success = sp->SetSierpinskiRieselPrimeN(candidateGroupId, theN);
 
    if (!success)
       ip_DBInterface->Rollback();

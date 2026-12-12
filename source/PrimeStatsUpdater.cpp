@@ -109,7 +109,7 @@ bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
    int32_t       countInGroup, countUntested, countTested, countDoubleChecked;
    int32_t       countInProgress, prpsAndPrimesFound, minInGroup, maxInGroup;
    int32_t       completedThru, leadingEdge;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const string columnName = GetGroupingColumnForCandidateGroupStats();
 
    const char* selectSQL = 
       "select count(n), " \
@@ -138,7 +138,7 @@ bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
       " where candidateGroupId = ?";
 
    // Get the easy fields to compute
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL, columnName, columnName);
+   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL, columnName.c_str(), columnName.c_str());
    sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
    sqlStatement->BindSelectedColumn(&countInGroup);
    sqlStatement->BindSelectedColumn(&countUntested);
@@ -190,7 +190,7 @@ int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t cou
    SQLStatement* sqlStatement;
    bool          success;
    int32_t       completedThru = 0;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const string  columnName = GetGroupingColumnForCandidateGroupStats();
 
    // First, get the lowest value that has no completed tests (or has not been double-checked).
    if (ib_NeedsDoubleCheck)
@@ -201,7 +201,7 @@ int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t cou
             "select $null_func$(min(%s), 0) from Candidate " \
             " where candidateGroupId = ? and doubleChecked = 0";
 
-         sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectNTT, columnName);
+         sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectNTT, columnName.c_str());
          sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
          sqlStatement->BindSelectedColumn(&completedThru);
          success = sqlStatement->FetchRow(true);
@@ -216,7 +216,7 @@ int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t cou
             "select $null_func$(min(%s), 0) from Candidate " \
             " where candidateGroupId = ? and completedTests = 0";
 
-         sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectNTT, columnName);
+         sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectNTT, columnName.c_str());
          sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
          sqlStatement->BindSelectedColumn(&completedThru);
          success = sqlStatement->FetchRow(true);
@@ -232,7 +232,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
    SQLStatement* sqlStatement;
    bool          success;
    int32_t       maxCompleted = 0, leadingEdge = 0;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const string  columnName = GetGroupingColumnForCandidateGroupStats();
 
    if (ib_NeedsDoubleCheck)
    {
@@ -241,7 +241,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
          "select $null_func$(max(%s), ?) from Candidate " \
          " where candidateGroupId = ? and doubleChecked = 1";
 
-      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName);
+      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName.c_str());
       sqlStatement->BindInputParameter(maxInGroup);
       sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
       sqlStatement->BindSelectedColumn(&maxCompleted);
@@ -257,7 +257,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
          "select $null_func$(max(%s), ?) from Candidate " \
          " where candidateGroupId = ? and (completedTests = 1 or hasPendingTest = 1)";
 
-      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName);
+      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName.c_str());
       sqlStatement->BindInputParameter(maxInGroup);
       sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
       sqlStatement->BindSelectedColumn(&maxCompleted);
@@ -275,7 +275,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
       "select $null_func$(min(%s), ?) from Candidate " \
       " where candidateGroupId = ? and %s > ?";
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName, columnName);
+   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectLE, columnName.c_str(), columnName.c_str());
    sqlStatement->BindInputParameter(maxCompleted);
    sqlStatement->BindInputParameter(candidateGroupId, ID_LENGTH);
    sqlStatement->BindInputParameter(maxCompleted);

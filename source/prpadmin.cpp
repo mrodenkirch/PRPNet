@@ -19,33 +19,33 @@
 #define  RECORDS_PER_CONFIRM  100
 
 // global variables
-char       g_EmailID[200];
-char       g_ServerName[200];
-uint32_t   g_PortID;
-debuglevel_t g_DebugLevel;
-char       g_Password[100];
-uint32_t   g_Quit;
-Log       *g_Log;
-ClientSocket *g_Socket;
+static char       g_EmailID[200];
+static char       g_ServerName[200];
+static uint32_t   g_PortID;
+static debuglevel_t g_DebugLevel;
+static char       g_Password[100];
+static uint32_t   g_Quit;
+static Log       *g_Log;
+static ClientSocket *g_Socket;
 
 // procedure declarations
-void     AdminMenu(void);
-bool     OpenAdminSocket(void);
-void     CloseAdminSocket(void);
-char    *PromptForValue(const char *prompt, uint32_t verifyFile);
-uint64_t PromptForIntegerValue(const char* prompt, uint64_t maxAllowedValue);
-bool     VerifyCommand(const char *theCommand);
-void     SendABCFile(const char *abcFileName);
-void     SendFactorFile(const char *factorFileName);
-void     ExpireWorkunit(const char *workunit);
-void     SetQuitting(int a);
-void     PipeInterrupt(int a);
-void     ProcessCommandLine(int count, char *arg[]);
-void     DeleteData(char deleteWhich, char* deleteValue, char deletePrimes);
-void     AddGFNRange(uint32_t nMin, uint32_t nMax, uint64_t kMin, uint64_t kMax);
-void     AddDMRange(uint32_t n, uint64_t kMin, uint32_t rangeCount, uint64_t rangeSize);
-void     Usage(char *exeName);
-bool     ConfirmBatch(int countSent, bool allDone);
+static void     AdminMenu(void);
+static bool     OpenAdminSocket(void);
+static void     CloseAdminSocket(void);
+static char    *PromptForValue(const char *prompt, uint32_t verifyFile);
+static uint64_t PromptForIntegerValue(const char* prompt, uint64_t maxAllowedValue);
+static bool     VerifyCommand(const char *theCommand);
+static void     SendABCFile(const char *abcFileName);
+static void     SendFactorFile(const char *factorFileName);
+static void     ExpireWorkunit(const char *workunit);
+static void     SetQuitting(int a);
+static void     PipeInterrupt(int a);
+static void     ProcessCommandLine(int count, char *arg[]);
+static void     DeleteData(char deleteWhich, char* deleteValue, char deletePrimes);
+static void     AddGFNRange(uint32_t nMin, uint32_t nMax, uint64_t kMin, uint64_t kMax);
+static void     AddDMRange(uint32_t n, uint64_t kMin, uint32_t rangeCount, uint64_t rangeSize);
+static void     Usage(char *exeName);
+static bool     ConfirmBatch(int countSent, bool allDone);
 
 void      AdminMenu(void)
 {
@@ -275,7 +275,7 @@ void      AdminMenu(void)
    CloseAdminSocket();
 }
 
-uint64_t PromptForIntegerValue(const char *prompt, uint64_t maxAllowedValue)
+uint64_t PromptForIntegerValue(const char *prompt, const uint64_t maxAllowedValue)
 {
    static char response[200];
    uint64_t value = 0;
@@ -300,7 +300,7 @@ uint64_t PromptForIntegerValue(const char *prompt, uint64_t maxAllowedValue)
    return value;
 }
 
-char* PromptForValue(const char* prompt, uint32_t verifyFile)
+char* PromptForValue(const char* prompt, const uint32_t verifyFile)
 {
    static char response[200];
    char  readBuf[500];
@@ -337,10 +337,10 @@ char* PromptForValue(const char* prompt, uint32_t verifyFile)
 
 bool     OpenAdminSocket(void)
 {
-   char *userID = (char *) "admin_user";
-   char *machineID = (char *) "admin_machine";
-   char *instanceID = (char *) "admin_instance";
-   char *teamID = (char *) "admin_team";
+   const string userID = "admin_user";
+   const string machineID = "admin_machine";
+   const string instanceID = "admin_instance";
+   const string teamID = "admin_team";
 
    g_Socket = new ClientSocket(g_Log, g_ServerName, g_PortID, "admin");
 
@@ -367,14 +367,13 @@ void      CloseAdminSocket(void)
 
 bool     VerifyCommand(const char *theCommand)
 {
-   char    *theMessage;
    bool     verified;
 
    // Send the command along with the password
    g_Socket->Send("%s %s", theCommand, g_Password);
 
    // Don't go any further if the password is not accepted
-   theMessage = g_Socket->Receive();
+   char *theMessage = g_Socket->Receive();
 
    if (!theMessage)
       return false;
@@ -392,15 +391,13 @@ bool     VerifyCommand(const char *theCommand)
 
 void  SendABCFile(const char *abcFileName)
 {
-   char        readBuf[BUFFER_SIZE], *theMessage;
-   FILE       *fPtr;
-   int32_t     countSent;
+   char        readBuf[BUFFER_SIZE];
    bool        successful = true;
 
    if (!VerifyCommand("ADMIN_ABC"))
       return;
 
-   fPtr = fopen(abcFileName, "r");
+   FILE *fPtr = fopen(abcFileName, "r");
 
    if (fgets(readBuf, BUFFER_SIZE, fPtr) == nullptr)
    {
@@ -417,7 +414,7 @@ void  SendABCFile(const char *abcFileName)
 
    // This tells us if the ABC can be used with the server
    // If it can't, then stop here and avoid wasting bandwidth
-   theMessage = g_Socket->Receive();
+   char *theMessage = g_Socket->Receive();
    if (!theMessage)
    {
       printf("The server didn't respond\n");
@@ -433,7 +430,7 @@ void  SendABCFile(const char *abcFileName)
    }
 
    theMessage = nullptr;
-   countSent = 0;
+   int32_t countSent = 0;
    g_Socket->StartBuffering();
 
    // Send the entire file and have the server parse it
@@ -460,9 +457,8 @@ void  SendABCFile(const char *abcFileName)
       g_Log->LogMessage("Sent %d, some might not have been processed     ", countSent);
 }
 
-bool  ConfirmBatch(int countSent, bool allDone)
+bool  ConfirmBatch(const int countSent, const bool allDone)
 {
-   char  *theMessage;
    char   expectedMessage[100];
    bool   successful = false;
 
@@ -478,8 +474,8 @@ bool  ConfirmBatch(int countSent, bool allDone)
    g_Socket->SendBuffer();
    g_Socket->StartBuffering();
 
-   theMessage = g_Socket->Receive(120);
-   while (theMessage != 0x00)
+   const char *theMessage = g_Socket->Receive(120);
+   while (theMessage != nullptr)
    {
       if (!strcmp(theMessage, expectedMessage) || !memcmp(theMessage, "processed", 9))
       {
@@ -513,18 +509,17 @@ bool  ConfirmBatch(int countSent, bool allDone)
 
 void  SendFactorFile(const char *factorFileName)
 {
-   char        readBuf[BUFFER_SIZE], *theMessage;
-   FILE       *fPtr;
-   int32_t     endLoop = false, countSent;
+   char        readBuf[BUFFER_SIZE];
+   int32_t     endLoop = false;
    bool        haveError = false;
 
    if (!VerifyCommand("ADMIN_FACTOR"))
       return;
 
-   fPtr = fopen(factorFileName, "r");
+   FILE *fPtr = fopen(factorFileName, "r");
 
-   theMessage = nullptr;
-   countSent = 0;
+   const char *theMessage = nullptr;
+   int32_t countSent = 0;
    g_Socket->StartBuffering();
 
    // Send the entire file and have the server parse it
@@ -584,7 +579,6 @@ void  SendFactorFile(const char *factorFileName)
 
 void  ExpireWorkunit(const char *workunit)
 {
-   char       *theMessage;
    int32_t     endLoop = false;
 
    if (!VerifyCommand("EXPIRE_WORKUNIT"))
@@ -592,7 +586,7 @@ void  ExpireWorkunit(const char *workunit)
 
    g_Socket->Send("EXPIRE %s", workunit);
 
-   theMessage = g_Socket->Receive(120);
+   const char *theMessage = g_Socket->Receive(120);
    while (theMessage && !endLoop)
    {
       if (!memcmp(theMessage, "End of Message", 14))
@@ -606,9 +600,8 @@ void  ExpireWorkunit(const char *workunit)
    }
 }
 
-void  DeleteData(char deleteWhich, char* deleteValue, char deletePrimes)
+void  DeleteData(const char deleteWhich, char* deleteValue, const char deletePrimes)
 {
-   char* theMessage;
    int32_t     endLoop = false;
 
    if (!VerifyCommand("DELETE_DATA"))
@@ -616,7 +609,7 @@ void  DeleteData(char deleteWhich, char* deleteValue, char deletePrimes)
 
    g_Socket->Send("DELETE %c %s %c", deleteWhich, deleteValue, deletePrimes);
 
-   theMessage = g_Socket->Receive(120);
+   const char *theMessage = g_Socket->Receive(120);
    while (theMessage && !endLoop)
    {
       if (!memcmp(theMessage, "End of Message", 14))
@@ -630,9 +623,8 @@ void  DeleteData(char deleteWhich, char* deleteValue, char deletePrimes)
    }
 }
 
-void  AddGFNRange(uint32_t nMin, uint32_t nMax, uint64_t kMin, uint64_t kMax)
+void  AddGFNRange(const uint32_t nMin, const uint32_t nMax, const uint64_t kMin, const uint64_t kMax)
 {
-   char* theMessage;
    int32_t     endLoop = false;
 
    if (!VerifyCommand("ADD_GFN_RANGE"))
@@ -640,7 +632,7 @@ void  AddGFNRange(uint32_t nMin, uint32_t nMax, uint64_t kMin, uint64_t kMax)
 
    g_Socket->Send("ADD_GFN_RANGE %u %u %" PRIu64" %" PRIu64"", nMin, nMax, kMin, kMax);
 
-   theMessage = g_Socket->Receive(120);
+   const char *theMessage = g_Socket->Receive(120);
    while (theMessage && !endLoop)
    {
       if (!memcmp(theMessage, "End of Message", 14))
@@ -655,17 +647,16 @@ void  AddGFNRange(uint32_t nMin, uint32_t nMax, uint64_t kMin, uint64_t kMax)
 
 }
 
-void  AddDMRange(uint32_t n, uint64_t kMin, uint32_t rangeCount, uint64_t rangeSize)
+void  AddDMRange(const uint32_t n, const uint64_t kMin, const uint32_t rangeCount, const uint64_t rangeSize)
 {
-   char* theMessage;
    int32_t     endLoop = false;
 
    if (!VerifyCommand("ADD_DM_RANGE"))
       return;
 
    g_Socket->Send("ADD_DM_RANGE %u %" PRIu64" %u %" PRIu64"" , n, kMin, rangeCount, rangeSize);
- 
-   theMessage = g_Socket->Receive(120);
+
+   const char *theMessage = g_Socket->Receive(120);
    while (theMessage && !endLoop)
    {
       if (!memcmp(theMessage, "End of Message", 14))
@@ -679,7 +670,7 @@ void  AddDMRange(uint32_t n, uint64_t kMin, uint32_t rangeCount, uint64_t rangeS
    }
 }
 
-void  PipeInterrupt(int a)
+void  PipeInterrupt(const int a)
 {
    g_Log->LogMessage("Pipe Interrupt with code %ld.  Processing will continue", a);
 }
@@ -687,10 +678,10 @@ void  PipeInterrupt(int a)
 void SetQuitting(int a)
 {
    g_Log->LogMessage("Accepted force quit.  Waiting to close sockets before exiting");
-   g_Quit = a = 1;
+   g_Quit = 1;
 }
 
-int main(int argc, char *argv[])
+int main(const int argc, char *argv[])
 {
    char     logFile[200];
 
@@ -801,7 +792,7 @@ int main(int argc, char *argv[])
 }
 
 // Parse the command line to get any overrides of the default values
-void  ProcessCommandLine(int count, char *arg[])
+void  ProcessCommandLine(const int count, char *arg[])
 {
    int   i = 1;
 

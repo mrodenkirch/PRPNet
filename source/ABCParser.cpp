@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <cstring>
-#include <cctype>
 #include <utility>
 #include "defs.h"
 

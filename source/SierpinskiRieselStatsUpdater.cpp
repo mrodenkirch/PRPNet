@@ -13,7 +13,7 @@ string  SierpinskiRieselStatsUpdater::GenerateCandidateGroupId(int64_t theK, int
    return temp;
 }
 
-bool  SierpinskiRieselStatsUpdater::SetSierspinkiRieselPrimeN(char *candidateGroupId, int32_t theN)
+bool  SierpinskiRieselStatsUpdater::SetSierpinskiRieselPrimeN(char *candidateGroupId, int32_t theN)
 {
    SQLStatement  *sqlStatement;
    int32_t        sierpinskiRieselPrimeN;

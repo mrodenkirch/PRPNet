@@ -31,10 +31,6 @@ CandidateTestResult::CandidateTestResult(DBInterface *dbInterface, Log *theLog, 
    is_ProverVersion = "";
 }
 
-CandidateTestResult::~CandidateTestResult()
-{
-}
-
 bool     CandidateTestResult::ProcessChildMessage(string socketMessage)
 {
    char    *ptr;

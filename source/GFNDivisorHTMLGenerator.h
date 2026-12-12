@@ -23,4 +23,3 @@ protected:
 private:
    void     ConvertToScientificNotation(int64_t valueInt, string& valueStr);
 };
-

@@ -20,11 +20,9 @@ GFNDivisorWorkUnitTest::GFNDivisorWorkUnitTest(Log* theLog, const servertype_t s
 
 GFNDivisorWorkUnitTest::~GFNDivisorWorkUnitTest()
 {
-   gfndivisor_t* gfndPtr;
-
    while (ip_FirstGFNDivisor)
    {
-      gfndPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
+      gfndivisor_t *gfndPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
       delete ip_FirstGFNDivisor;
       ip_FirstGFNDivisor = gfndPtr;
    }
@@ -32,15 +30,10 @@ GFNDivisorWorkUnitTest::~GFNDivisorWorkUnitTest()
 
 bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
 {
-   gfndivisor_t* gfndPtr;
-   GFNDivisorProgram* gfndProgram;
-   PFGWProgram* pfgwProgram;
-   Log* testLog;
-   time_t startTime, endTime;
    testresult_t   testResult;
 
-   gfndProgram = ip_TestingProgramFactory->GetGFNDivisorProgram();
-   pfgwProgram = ip_TestingProgramFactory->GetPFGWProgram();
+   GFNDivisorProgram *gfndProgram = ip_TestingProgramFactory->GetGFNDivisorProgram();
+   PFGWProgram *pfgwProgram = ip_TestingProgramFactory->GetPFGWProgram();
    is_Program = gfndProgram->GetInternalProgramName();
    is_ProgramVersion = gfndProgram->GetProgramVersion();
 
@@ -48,7 +41,7 @@ bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
    pfgwProgram->SetSuffix(is_WorkSuffix);
    iwut_State = WUT_INPROGRESS;
 
-   startTime = time(nullptr);
+   const time_t startTime = time(nullptr);
 
    if (!DoesFileExist("gfnd.pfgw") && !DoesFileExist("gfnd_prp.pfgw"))
    {
@@ -95,16 +88,16 @@ bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
       unlink("gfnd_prp.pfgw");
    }
 
-   endTime = time(nullptr);
+   const time_t endTime = time(nullptr);
 
    ip_FirstGFNDivisor = pfgwProgram->GetGFNList();
    id_Seconds += (double) (endTime - startTime);
 
-   testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
+   const auto testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
    testLog->LogMessage("Server: %s, N: %u  Range: %" PRIu64":%" PRIu64"  Program: %s  Time: %.0lf seconds",
       is_WorkSuffix.c_str(), ii_n, il_MinK, il_MaxK, is_Program.c_str(), id_Seconds);
 
-   gfndPtr = ip_FirstGFNDivisor;
+   gfndivisor_t *gfndPtr = ip_FirstGFNDivisor;
    while (gfndPtr)
    {
       testLog->LogMessage("Server: %s, Found: %s", is_WorkSuffix.c_str(), gfndPtr->s_Divisor);
@@ -126,9 +119,7 @@ bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
 
 void  GFNDivisorWorkUnitTest::SendResults(Socket* theSocket)
 {
-   gfndivisor_t* gfndPtr;
-
-   gfndPtr = ip_FirstGFNDivisor;
+   gfndivisor_t *gfndPtr = ip_FirstGFNDivisor;
    while (gfndPtr)
    {
       theSocket->Send("GFNDivisor: %s", gfndPtr->s_Divisor);
@@ -138,10 +129,9 @@ void  GFNDivisorWorkUnitTest::SendResults(Socket* theSocket)
 
 void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
 {
-   gfndivisor_t* gfndPtr;
    uint32_t divisorCount = 0;
 
-   gfndPtr = ip_FirstGFNDivisor;
+   gfndivisor_t *gfndPtr = ip_FirstGFNDivisor;
    while (gfndPtr)
    {
       divisorCount++;
@@ -150,7 +140,7 @@ void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
 
    fprintf(saveFile, "%u %" PRIu64" %" PRIu64": %s %s %u %lf %u\n",
       ii_n, il_MinK, il_MaxK, is_Program.c_str(), is_ProgramVersion.c_str(),
-      (int)iwut_State, id_Seconds, divisorCount);
+      static_cast<uint32_t>(iwut_State), id_Seconds, divisorCount);
 
    if (!divisorCount)
       return;
@@ -165,15 +155,14 @@ void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
 
 void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string prefix)
 {
-   gfndivisor_t* gfndPrevious = nullptr, *gfndNext;
-   char     line[500], * ptr;
-   int      countScanned;
+   gfndivisor_t* gfndPrevious = nullptr;
+   char     line[500];
    int      divisorCount;
    char     program[100], programVersion[100];
    char     tempLine[BUFFER_SIZE];
 
    strcpy(tempLine, lineIn.c_str());
-   ptr = strstr(tempLine, ": ");
+   const char *ptr = strstr(tempLine, ": ");
 
    if (ptr == nullptr)
    {
@@ -181,8 +170,8 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
       exit(-1);
    }
 
-   countScanned = sscanf(ptr + 2, "%s %s %u %lf %u",
-      program, programVersion, (int*)&iwut_State, &id_Seconds, &divisorCount);
+   const int countScanned = sscanf(ptr + 2, "%s %s %u %lf %u",
+                                   program, programVersion, reinterpret_cast<uint32_t *>(&iwut_State), &id_Seconds, &divisorCount);
 
    if (countScanned != 5)
    {
@@ -205,7 +194,7 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
          exit(-1);
       }
 
-      gfndNext = new gfndivisor_t;
+      auto *gfndNext = new gfndivisor_t;
       gfndNext->m_NextGFNDivisor = nullptr;
 
       if (!ip_FirstGFNDivisor)

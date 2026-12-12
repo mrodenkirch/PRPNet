@@ -60,10 +60,10 @@ void  Log::TestMessage(const char* fmt, ...)
 void  Log::Debug(const debuglevel_t debugLevel, const char* fmt, ...)
 {
    va_list  args;
-   int32_t  internalDebugLevel = (int32_t) ip_FileLock->GetValueNoLock();
+   const auto internalDebugLevel = static_cast<debuglevel_t>(ip_FileLock->GetValueNoLock());
 
    // Check if we are debugging
-   if (internalDebugLevel == 0)
+   if (internalDebugLevel == DEBUG_NONE)
       return;
 
    if (internalDebugLevel == DEBUG_ALL || (internalDebugLevel == debugLevel))

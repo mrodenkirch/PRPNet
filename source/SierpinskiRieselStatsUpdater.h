@@ -4,17 +4,16 @@
 
 class SierpinskiRieselStatsUpdater : public PrimeStatsUpdater
 {
-public:
 
 public:
-   bool  SetSierspinkiRieselPrimeN(char *candidateGroupId, int32_t theN);
+   bool  SetSierpinskiRieselPrimeN(char *candidateGroupId, int32_t theN);
 
-private:
-   char* GetGroupingColumnForCandidateGroupStats(void) { return "n"; }
+protected:
+   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
 
-   char* GetInsertSqlForCandidateGroupStats(void) {
+   string GetInsertSqlForCandidateGroupStats(void) override {
       return "insert into CandidateGroupStats (candidateGroupId, k, b, c, d) (select distinct candidateGroupId, k, b, c, d from Candidate)";
    };
 
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) override;
 };

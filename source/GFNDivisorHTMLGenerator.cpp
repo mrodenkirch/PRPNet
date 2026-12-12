@@ -1,5 +1,3 @@
-#include <cstdarg>
-
 #include "GFNDivisorHTMLGenerator.h"
 #include "GFNDivisorServerHelper.h"
 #include "SQLStatement.h"

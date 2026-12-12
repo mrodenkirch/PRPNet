@@ -27,4 +27,3 @@ protected:
    virtual bool   RollupUserTeamStats(void) { return false; };
    virtual bool   RollupTeamStats(void) { return false; };
 };
-

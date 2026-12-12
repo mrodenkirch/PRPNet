@@ -24,7 +24,7 @@ protected:
    int32_t       ib_NeedsDoubleCheck;
    DBInterface  *ip_DBInterface;
    SQLStatement *ip_CandidateLoader;
-   SQLStatement* ip_CandidateUpdater;
+   SQLStatement *ip_CandidateUpdater;
    Log          *ip_Log;
 
    virtual bool   RollupUserStats(void) { return false; };

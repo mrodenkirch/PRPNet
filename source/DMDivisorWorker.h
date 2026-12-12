@@ -8,7 +8,7 @@ public:
    DMDivisorWorker(Log* theLog, TestingProgramFactory* testingProgramFactory,
       ClientSocket* theSocket, int32_t maxWorkUnits, string workSuffix);
 
-   bool	    ProcessWorkUnit(int32_t& divisorsFound, bool inProgressOnly, double& seconds);
+   bool	    ProcessWorkUnit(int32_t& divisorsFound, bool inProgressOnly, double& seconds) override;
 
 protected:
    // Get work from a specific socket in the pool
@@ -17,7 +17,7 @@ protected:
    // Return work to a specific socket in the pool
    void     ReturnWork(uint32_t returnOption);
 
-   bool     ReturnWorkUnit(workunit_t* wu, bool completed);
+   bool     ReturnWorkUnit(const workunit_t* wu, bool completed) const;
 
    void	   Load(string saveFileName);
    void	   Save(FILE* fPtr);

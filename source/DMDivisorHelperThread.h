@@ -9,10 +9,8 @@
 
 class DMDivisorHelperThread : public HelperThread
 {
-public:
-
 protected:
    void        AdminAddRanges(void);
-   void        ProcessRequest(string theMessage);
+   void        ProcessRequest(string theMessage) override;
    void        ExpireWorkunitTest(void);
 };

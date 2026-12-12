@@ -15,8 +15,6 @@ public:
                        int64_t testID, int32_t testIndex, bool briefTestLog,
                        string userID, string emailID, string machineID, string instanceID, string teamID);
 
-   ~CandidateTestResult(); 
-
    bool        ProcessChildMessage(string socketMessage);
    bool        ProcessMessage(string socketMessage);
 

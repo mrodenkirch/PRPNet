@@ -1,5 +1,4 @@
 #include "FixedBKCStatsUpdater.h"
-#include "SQLStatement.h"
 
 string  FixedBKCStatsUpdater::GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD)
 {

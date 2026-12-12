@@ -1,5 +1,3 @@
-#include <cstdarg>
-
 #include "DMDivisorHTMLGenerator.h"
 #include "DMDivisorServerHelper.h"
 #include "SQLStatement.h"

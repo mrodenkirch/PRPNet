@@ -1,17 +1,15 @@
 #pragma once
 
-#include "StatsUpdater.h"
+#include "PrimeStatsUpdater.h"
 
-class LeylandStatsUpdater : public StatsUpdater
+class LeylandStatsUpdater : public PrimeStatsUpdater
 {
-public:
+protected:
+   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
 
-private:
-   char* GetGroupingColumnForCandidateGroupStats(void) { return "n"; }
-
-   char* GetInsertSqlForCandidateGroupStats(void) {
+   string GetInsertSqlForCandidateGroupStats(void) override {
       return "insert into CandidateGroupStats (candidateGroupId, b) (select distinct candidateGroupId, b from Candidate)";
    };
 
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) override;
 };
