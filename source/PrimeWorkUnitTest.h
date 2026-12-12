@@ -64,4 +64,3 @@ private:
 };
 
 #endif // #ifndef _PrimeWorkUnitTest_
-

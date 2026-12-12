@@ -66,4 +66,3 @@ private:
 };
 
 #endif // #ifndef _Mail_
-

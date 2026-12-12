@@ -1001,4 +1001,3 @@ int32_t   Candidate::WriteToDB(DBInterface *dbInterface)
    delete sqlStatement;
    return true;
 }
-

@@ -30,4 +30,3 @@ private:
 
 
 #endif // #ifndef _GFNDivisorHTMLGenerator_
-

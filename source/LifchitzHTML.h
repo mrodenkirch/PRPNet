@@ -15,4 +15,3 @@ private:
 
 
 #endif // #ifndef _LifchitzHTML_
-

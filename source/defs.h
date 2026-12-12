@@ -132,4 +132,3 @@ inline void  StripCRLF(char *string)
 }
 
 #endif // _defs_
-

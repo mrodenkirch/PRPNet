@@ -20,4 +20,3 @@ protected:
 };
 
 #endif // #ifndef _GFNDivisorHelperThread_
-

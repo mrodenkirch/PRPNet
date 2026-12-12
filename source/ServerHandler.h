@@ -78,4 +78,3 @@ protected:
 };
 
 #endif // #ifndef _ServerHandler_
-

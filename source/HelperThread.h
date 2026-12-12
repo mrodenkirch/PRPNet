@@ -46,4 +46,3 @@ protected:
 };
 
 #endif // #ifndef _HelperThread_
-

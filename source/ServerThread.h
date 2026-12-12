@@ -16,4 +16,3 @@ private:
 };
 
 #endif // #ifndef _ServerThread_
-

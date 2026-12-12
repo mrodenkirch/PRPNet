@@ -21,4 +21,3 @@ private:
 };
 
 #endif // #ifndef _SophieGermainWorkUnitTest_
-

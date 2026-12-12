@@ -25,4 +25,3 @@ private:
 };
 
 #endif // #ifndef _LLRProgram_
-

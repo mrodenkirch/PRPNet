@@ -277,4 +277,3 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(int32_t server
 
    return 0;
 }
-

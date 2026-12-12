@@ -74,4 +74,3 @@ private:
 };
 
 #endif // #ifndef _Log_
-

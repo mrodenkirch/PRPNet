@@ -301,4 +301,3 @@ Phrot (c) 2004,2005,2006 Phil Carmody,
 (c) 2008,2009 Mark Rodenkirch
 Distributed under the (intention of satisfying the) terms of the
 GNU General Public License.
-

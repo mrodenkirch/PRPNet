@@ -14,4 +14,3 @@ private:
 };
 
 #endif // #ifndef _MultiFactorialHTML_
-

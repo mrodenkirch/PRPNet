@@ -104,4 +104,3 @@ Can I change how user stats are computed?
 
 Who are you and how do I contact you if I find or bug or have any questions?
     My name is Mark Rodenkirch.  I can be contacted at rogue@wi.rr.com.
-

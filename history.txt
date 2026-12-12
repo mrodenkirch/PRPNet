@@ -1320,4 +1320,3 @@ Version 1.0.1:  December 2008 - Patch Release
     prpserver:  Check for numbers marked as Prime by LLR.
 
 Version 1.0.0:  December 2008 - Initial Release
-
