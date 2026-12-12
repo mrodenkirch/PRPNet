@@ -102,4 +102,3 @@ private:
 };
 
 #endif // #ifndef _ABCParser_
-

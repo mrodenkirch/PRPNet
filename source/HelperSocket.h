@@ -18,4 +18,3 @@ private:
 };
 
 #endif // #ifndef _HelperSocket_
-

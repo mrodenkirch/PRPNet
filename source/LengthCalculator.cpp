@@ -312,4 +312,3 @@ void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
       ip_PrimeTable = 0;
    }
 }
-

@@ -14,4 +14,3 @@ private:
 };
 
 #endif // #ifndef _FixedBNCHTML_
-

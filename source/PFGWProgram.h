@@ -31,4 +31,3 @@ private:
 };
 
 #endif // #ifndef _PFGWProgram_
-

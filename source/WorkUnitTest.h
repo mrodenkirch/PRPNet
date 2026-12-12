@@ -65,4 +65,3 @@ protected:
 };
 
 #endif // #ifndef _WorkUnitTest_
-

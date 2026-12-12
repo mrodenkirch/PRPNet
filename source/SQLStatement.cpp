@@ -531,4 +531,3 @@ bool     SQLStatement::GetSQLErrorAndLog(SQLRETURN returnCode)
 
    return canContinue;
 }
-

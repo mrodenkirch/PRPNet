@@ -82,4 +82,3 @@ private:
 };
 
 #endif // #ifndef _CandidateTestResult_
-

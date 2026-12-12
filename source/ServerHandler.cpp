@@ -332,4 +332,3 @@ bool  ServerHandler::HaveInProgressTest(void)
 
    return false;
 }
-

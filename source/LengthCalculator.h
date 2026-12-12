@@ -28,4 +28,3 @@ private:
 };
 
 #endif // #ifndef _LengthCalculator_
-

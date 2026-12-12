@@ -552,4 +552,3 @@ bool  PrimeWorker::IsWorkUnitInProgress(workunit_t *wu)
                  is_WorkSuffix.c_str(), wu->s_Name);
    return false;
 }
-

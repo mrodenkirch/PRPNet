@@ -847,5 +847,3 @@ void  Usage(char *exeName)
    printf("    -a pwd     Specify server admin password.\n");
    printf("    -e email   Specify email address to provide to server.\n");
 }
-
-

@@ -147,4 +147,3 @@ void     SharedMemoryItem::DecrementValue(int64_t decrement)
    il_Value -= decrement;
    Release();
 }
-

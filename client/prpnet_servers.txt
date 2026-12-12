@@ -39,4 +39,3 @@ port:  9000 - No Prime Left Behind (k*2^n-1): 400<k<600, 600000<n<1000000
 Server:  www.psp-project.de
 
 port:  7100 - Prime Sierpinski Prime
-

@@ -24,4 +24,3 @@ private:
 };
 
 #endif // #ifndef _PrimeMail_
-
