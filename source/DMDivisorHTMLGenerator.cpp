@@ -2,7 +2,6 @@
 
 #include "DMDivisorHTMLGenerator.h"
 #include "DMDivisorServerHelper.h"
-#include "ServerHelper.h"
 #include "SQLStatement.h"
 #include "mersenne.h"
 

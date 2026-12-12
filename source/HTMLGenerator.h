@@ -30,7 +30,7 @@ class HTMLGenerator
 public:
    HTMLGenerator(globals_t *theGlobals);
 
-   virtual ~HTMLGenerator() {};
+   virtual ~HTMLGenerator() = default;
 
    void     SetDBInterface(DBInterface *dbInterface) { ip_DBInterface = dbInterface; };
    void     SetLog(Log *theLog) { ip_Log = theLog; };
@@ -73,7 +73,7 @@ protected:
    void           HeaderPlusLinks(string pageTitle);
    virtual void   SendLinks() {};
 
-   virtual ServerHelper *GetServerHelper(void) { return NULL; };
+   virtual ServerHelper *GetServerHelper(void) { return nullptr; };
 
 private:
    void           SendHeader(string pageTitle);

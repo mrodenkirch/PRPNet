@@ -2,7 +2,6 @@
 
 #include "GFNDivisorHTMLGenerator.h"
 #include "GFNDivisorServerHelper.h"
-#include "ServerHelper.h"
 #include "SQLStatement.h"
 
 bool     GFNDivisorHTMLGenerator::SendSpecificPage(string thePage)

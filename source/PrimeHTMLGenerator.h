@@ -5,16 +5,13 @@
 #include <string>
 #include "HTMLGenerator.h"
 #include "ServerHelper.h"
-#include "SQLStatement.h"
 
-typedef enum { BY_K, BY_B, BY_N, BY_Y } sss_t;
+enum sss_t { BY_K, BY_B, BY_N, BY_Y };
 
 class PrimeHTMLGenerator : public HTMLGenerator
 {
 public:
-   PrimeHTMLGenerator(globals_t *theGlobals) : HTMLGenerator(theGlobals) {};
-
-   virtual ~PrimeHTMLGenerator() {};
+   explicit PrimeHTMLGenerator(globals_t *theGlobals) : HTMLGenerator(theGlobals) {};
 
    void     PendingTests(void);
 
@@ -28,22 +25,16 @@ public:
 
    bool     CanCheckForGFNs(void);
 
-   void     UserStats(void);
-   void     UserTeamStats(void);
-   void     TeamUserStats(void);
-   void     TeamStats(void);
+   void     UserStats(void) override;
+   void     UserTeamStats(void) override;
+   void     TeamUserStats(void) override;
+   void     TeamStats(void) override;
 
 protected:
-   void     ServerStats(void);
+   bool          SendSpecificPage(string thePage) override;
+   ServerHelper *GetServerHelper(void) override;
 
-   void     ServerStatsHeader(void);
-
-   virtual sss_t GetSummarizedBy(void) { return BY_N; };
-
-   bool          SendSpecificPage(string thePage);
-   ServerHelper *GetServerHelper(void);
-
-   void     SendLinks();
+   void     SendLinks() override;
 };
 
 #endif // #ifndef _PrimeHTMLGenerator_

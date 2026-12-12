@@ -28,7 +28,7 @@ void  GenericHTML::ServerStats(void)
    if (!CheckIfRecordsWereFound(sqlStatement, "No group stats found"))
       return;
 
-   ServerStatsHeader(BY_N);
+   ServerStatsHeader();
 
    do
    {
@@ -51,7 +51,7 @@ void  GenericHTML::ServerStats(void)
    delete sqlStatement;
 }
 
-void     GenericHTML::ServerStatsHeader(sss_t summarizedBy)
+void     GenericHTML::ServerStatsHeader() const
 {
    ip_Socket->Send("<article><table id=\"server-stats-table\" class=\"sortable\"><thead><tr>");
 
