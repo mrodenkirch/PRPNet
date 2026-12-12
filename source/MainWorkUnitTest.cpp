@@ -1,6 +1,6 @@
 #include "MainWorkUnitTest.h"
 
-MainWorkUnitTest::MainWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+MainWorkUnitTest::MainWorkUnitTest(Log *theLog, servertype_t serverType, string workSuffix,
                                    workunit_t *wu, TestingProgramFactory *testingProgramFactory)
             : PrimeWorkUnitTest(theLog, serverType, workSuffix, wu, testingProgramFactory)
 {

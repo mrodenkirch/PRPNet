@@ -22,13 +22,13 @@ public:
    bool     ValidatePrograms(void);
    void     SendPrograms(Socket *theSocket);
 
-   void     SetNumber(int32_t serverType, string suffix, string workUnitName,
+   void     SetNumber(servertype_t serverType, string suffix, string workUnitName,
                       uint64_t theK, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD);
    
-   TestingProgram *GetPRPTestingProgram(int32_t serverType,
+   TestingProgram *GetPRPTestingProgram(servertype_t serverType,
                                         uint64_t theK, uint32_t theB, uint32_t theN, uint32_t theD);
 
-   TestingProgram *GetPrimalityTestingProgram(int32_t serverType,
+   TestingProgram *GetPrimalityTestingProgram(servertype_t serverType,
                                               uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD);
 
    LLRProgram        *GetLLRProgram(void)        { return ip_LLRProgram;        };

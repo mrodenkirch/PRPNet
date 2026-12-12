@@ -16,7 +16,7 @@ public:
 
    string      GetStandardizedName(void) { return "dmdsieve"; };
 
-   testresult_t   Execute(int32_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
+   testresult_t   Execute(servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
 
    testresult_t   Execute(testtype_t testType) { return TR_CANCELLED; };
 

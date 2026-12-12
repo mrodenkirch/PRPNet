@@ -38,6 +38,6 @@ public:
 protected:
    DBInterface  *ip_DBInterface;
    Log          *ip_Log;
-   int32_t       ii_ServerType;
+   servertype_t  ii_ServerType;
    bool          ib_NeedsDoubleCheck;
 };

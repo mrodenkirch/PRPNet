@@ -58,7 +58,7 @@ protected:
    int32_t  ii_PortID;
    string   is_ServerVersion;
    string   is_SaveWorkFileName;
-   int32_t  ii_ServerType;
+   servertype_t ii_ServerType;
    string   is_ServerConfiguration;
 
    int32_t  ii_MaxWorkUnits;
@@ -69,7 +69,7 @@ protected:
 
    bool     GetWork(Socket *theSocket);
    void     ReturnWork(ClientSocket *theSocket, uint32_t returnOption);
-   Worker  *AllocateWorker(int32_t serverType);
+   Worker  *AllocateWorker(servertype_t serverType);
 
    void     Load(void);
    void     Save(void);

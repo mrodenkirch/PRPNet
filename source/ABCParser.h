@@ -61,9 +61,9 @@ enum abctype_t {
 class ABCParser
 {
 public:
-   ABCParser(const int32_t serverType, const string fileName);
+   ABCParser(servertype_t serverType, string fileName);
 
-   ABCParser(Socket *theSocket, const int32_t serverType);
+   ABCParser(Socket *theSocket, servertype_t serverType);
 
    ~ABCParser();
 
@@ -75,7 +75,7 @@ public:
 
 private:
    abctype_t        ii_ABCFormat;
-   const int32_t    ii_ServerType;
+   const servertype_t ii_ServerType;
 
    Socket          *ip_Socket;
 
@@ -94,7 +94,7 @@ private:
 
    abctype_t        DetermineABCFormat(void);
 
-   abctype_t        DetermineABCFormat(const string abcHeader);
+   abctype_t        DetermineABCFormat(string abcHeader);
 
-   bool             ParseCandidateLine(const string abcLine);
+   bool             ParseCandidateLine(string abcLine);
 };

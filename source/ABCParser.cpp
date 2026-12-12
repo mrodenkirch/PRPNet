@@ -67,7 +67,7 @@ static const char * const dgt1string4 = "(%d^$a%" PRId64")/%d";
 
 static const char * const hcwstring = "$a^$b*$b^$a$c";
 
-ABCParser::ABCParser(const int32_t serverType, const string fileName) : ii_ServerType(serverType), is_ABCFile(fileName)
+ABCParser::ABCParser(const servertype_t serverType, const string fileName) : ii_ServerType(serverType), is_ABCFile(fileName)
 {
    ip_Socket = nullptr;
 
@@ -80,7 +80,7 @@ ABCParser::ABCParser(const int32_t serverType, const string fileName) : ii_Serve
    }
 }
 
-ABCParser::ABCParser(Socket *theSocket, const int32_t serverType) : ii_ServerType(serverType), is_ABCFile("")
+ABCParser::ABCParser(Socket *theSocket, const servertype_t serverType) : ii_ServerType(serverType), is_ABCFile("")
 {
    ip_Socket = theSocket;
 

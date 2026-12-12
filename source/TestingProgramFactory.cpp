@@ -142,7 +142,7 @@ void     TestingProgramFactory::SendPrograms(Socket *theSocket)
    if (ip_DMDivisorProgram)   ip_DMDivisorProgram->SendStandardizedName(theSocket, false);
 }
 
-void     TestingProgramFactory::SetNumber(int32_t serverType, string suffix, string workUnitName,
+void     TestingProgramFactory::SetNumber(servertype_t serverType, string suffix, string workUnitName,
                                           uint64_t theK, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD)
 {
    if (ip_LLRProgram)      ip_LLRProgram->SetNumber(serverType, suffix, workUnitName, theK, theB, theN, theC, theD);
@@ -154,7 +154,7 @@ void     TestingProgramFactory::SetNumber(int32_t serverType, string suffix, str
 }
 
 // Return the most appropriate PRP testing program given the server type and base
-TestingProgram *TestingProgramFactory::GetPRPTestingProgram(int32_t serverType, uint64_t theK, uint32_t theB, uint32_t theN, uint32_t theD)
+TestingProgram *TestingProgramFactory::GetPRPTestingProgram(servertype_t serverType, uint64_t theK, uint32_t theB, uint32_t theN, uint32_t theD)
 {
    bool     powerOf2 = false;
 
@@ -220,7 +220,7 @@ TestingProgram *TestingProgramFactory::GetPRPTestingProgram(int32_t serverType, 
 }
 
 // Return the most appropriate primality testing program given the server type and base
-TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(int32_t serverType, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD)
+TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(servertype_t serverType, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD)
 {
    // For GFN, factorials and primorials, don't do primality tests for larger n because
    // they can take days and PFGW does not checkpoint during the primality test.  If PFGW

@@ -29,7 +29,7 @@ struct delay_t
 struct globals_t
 {
    int32_t  i_PortID;
-   int32_t  i_ServerType;
+   servertype_t i_ServerType;
    int32_t  i_MaxWorkUnits;
    int32_t  i_MaxClients;
    int32_t  i_DoubleChecker;

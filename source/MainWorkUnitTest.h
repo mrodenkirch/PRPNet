@@ -5,7 +5,7 @@
 class MainWorkUnitTest : public PrimeWorkUnitTest
 {
 public:
-   MainWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+   MainWorkUnitTest(Log *theLog, servertype_t serverType, string workSuffix,
                     workunit_t *wu, TestingProgramFactory *testingProgramFactory);
 
    ~MainWorkUnitTest();

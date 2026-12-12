@@ -8,7 +8,7 @@ DMDivisorWorker::DMDivisorWorker(Log* theLog, TestingProgramFactory* testingProg
    ClientSocket* theSocket, int32_t maxWorkUnits, string workSuffix)
    : Worker(theLog, testingProgramFactory, theSocket, maxWorkUnits, workSuffix)
 {
-   ii_ServerType = 0;
+   ii_ServerType = ST_UNKNOWN;
    is_ServerVersion = "";
 }
 
@@ -304,7 +304,7 @@ void  DMDivisorWorker::Load(string saveFileName)
       StripCRLF(line);
 
       if (!memcmp(line, "ServerType=", 11))
-         ii_ServerType = atol(line + 11);
+         ii_ServerType = static_cast<servertype_t>(atol(line+11));
       else if (!memcmp(line, "ServerVersion=", 14))
          is_ServerVersion = line + 14;
       else if (!memcmp(line, "Start WorkUnit", 14))

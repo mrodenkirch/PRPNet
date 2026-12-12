@@ -93,7 +93,7 @@ int   main(int argc, char *argv[])
 #endif
 
    gp_Globals = new globals_t;
-   gp_Globals->i_ServerType = 0;
+   gp_Globals->i_ServerType = ST_UNKNOWN;
    gp_Globals->i_PortID = 0;
    gp_Globals->b_NeedsDoubleCheck = false;
    gp_Globals->b_OneKPerInstance = false;
@@ -382,7 +382,7 @@ void  ProcessINIFile(string configFile, string &smtpServer)
       else if (!memcmp(line, "doublechecker=", 14))
          gp_Globals->i_DoubleChecker = atol(line+14);
       else if (!memcmp(line, "servertype=", 11))
-         gp_Globals->i_ServerType = atol(line+11);
+         gp_Globals->i_ServerType = static_cast<servertype_t>(atol(line+11));
       else if (!memcmp(line, "loglimit=", 9))
          gp_Globals->p_Log->SetLogLimit(atol(line+9));
       else if (!memcmp(line, "localtimelog=", 13))

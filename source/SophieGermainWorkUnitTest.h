@@ -5,7 +5,7 @@
 class SophieGermainWorkUnitTest : public PrimeWorkUnitTest
 {
 public:
-   SophieGermainWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+   SophieGermainWorkUnitTest(Log *theLog, servertype_t serverType, string workSuffix,
                     workunit_t *wu, TestingProgramFactory *testingProgramFactory,
                     sgtype_t sgType);
 

@@ -28,7 +28,7 @@ protected:
    string         is_SortLink;
    string         is_CSSLink;
    string         is_AdminPassword;
-   int32_t        ii_ServerType;
+   servertype_t   ii_ServerType;
 
    string         is_UserID;
    string         is_EmailID;

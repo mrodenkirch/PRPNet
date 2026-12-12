@@ -13,7 +13,7 @@ public:
 
    string   GetServerVersion(void) { return is_ServerVersion; };
 
-   int32_t  GetServerType(void) { return ii_ServerType; };
+   servertype_t  GetServerType(void) { return ii_ServerType; };
 
    int32_t  GetPortID(void) { return ii_PortID; };
 
@@ -22,5 +22,5 @@ private:
    int32_t  ii_PortID;
 
    string   is_ServerVersion;
-   int32_t  ii_ServerType;
+   servertype_t ii_ServerType;
 };

@@ -6,7 +6,7 @@
 #include "LengthCalculator.h"
 #include "SQLStatement.h"
 
-LengthCalculator::LengthCalculator(int32_t serverType, DBInterface *dbInterface, Log *theLog)
+LengthCalculator::LengthCalculator(servertype_t serverType, DBInterface *dbInterface, Log *theLog)
 {
    ip_PrimeTable = 0;
    ii_ServerType = serverType;

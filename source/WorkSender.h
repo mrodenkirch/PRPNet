@@ -25,7 +25,7 @@ protected:
    string      is_InstanceID;
    string      is_TeamID;
    int32_t     ii_MaxWorkUnits;
-   int32_t     ii_ServerType;
+   servertype_t ii_ServerType;
    bool        ib_BriefTestLog;
    bool        ib_NeedsDoubleCheck;
    bool        ib_NoNewWork;
