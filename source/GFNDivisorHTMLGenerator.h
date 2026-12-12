@@ -8,23 +8,21 @@
 class GFNDivisorHTMLGenerator : public HTMLGenerator
 {
 public:
-   GFNDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
+   explicit GFNDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
 
-   virtual ~GFNDivisorHTMLGenerator() {};
+   void     ServerStats(void) override;
 
 protected:
-   bool          SendSpecificPage(string thePage);
+   bool     SendSpecificPage(string thePage) override;
 
    void     PendingTests();
    void     DivisorsFound();
 
-   void     SendLinks(void);
+   void     SendLinks(void) override;
 
-   ServerHelper* GetServerHelper(void) { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
+   ServerHelper* GetServerHelper(void) override { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
 
 private:
-   void     ServerStats(void);
-
    void     ConvertToScientificNotation(int64_t valueInt, string& valueStr);
 };
 

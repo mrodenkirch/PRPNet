@@ -8,23 +8,21 @@
 class DMDivisorHTMLGenerator : public HTMLGenerator
 {
 public:
-   DMDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
+   explicit DMDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
 
-   virtual ~DMDivisorHTMLGenerator() {};
+   void     ServerStats(void) override;
 
 protected:
-   bool          SendSpecificPage(string thePage);
+   bool     SendSpecificPage(string thePage) override;
 
    void     PendingTests();
    void     DivisorsFound();
 
-   void     SendLinks(void);
+   void     SendLinks(void) override;
 
-   ServerHelper* GetServerHelper(void) { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
+   ServerHelper* GetServerHelper(void) override { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
 
 private:
-   void     ServerStats(void);
-
    void     ConvertToScientificNotation(int32_t n, int64_t valueInt, string& valueStr);
 };
 

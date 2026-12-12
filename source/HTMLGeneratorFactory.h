@@ -2,9 +2,7 @@
 
 #define _HTMLGeneratorFactory_
 
-#include "defs.h"
 #include "HTMLGenerator.h"
-#include "DBInterface.h"
 
 class HTMLGeneratorFactory
 {

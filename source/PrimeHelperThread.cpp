@@ -381,7 +381,7 @@ void      PrimeHelperThread::DeleteData(void)
    char  theValue[30];
    uint32_t rows;
 
-   deletePrimes;
+   deletePrimes = 'n';
 
    SQLStatement* sqlStatement;
 
@@ -397,7 +397,7 @@ void      PrimeHelperThread::DeleteData(void)
 
    if (sscanf(theMessage, "DELETE %c %s %c", &deleteWhich, theValue, &deletePrimes) != 4)
    {
-      ip_Socket->Send("Failed to parse mesasge %s", theMessage + 7);
+      ip_Socket->Send("Failed to parse message %s", theMessage + 7);
       ip_Socket->Send("End of Message");
       return;
    }
