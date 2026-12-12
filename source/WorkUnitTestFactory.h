@@ -1,5 +1,8 @@
 #pragma once
 
+#include <string>
+#include <utility>
+
 #include "Log.h"
 #include "WorkUnitTest.h"
 #include "TestingProgramFactory.h"
@@ -8,17 +11,14 @@
 class WorkUnitTestFactory
 {
 public:
-   WorkUnitTestFactory(Log *theLog, string workSuffix, TestingProgramFactory *testingProgramFactory);
+   WorkUnitTestFactory(Log *theLog, string workSuffix, TestingProgramFactory *testingProgramFactory) : ip_Log(theLog), ip_TestingProgramFactory(testingProgramFactory), is_WorkSuffix(std::move(workSuffix)) {};
 
-   ~WorkUnitTestFactory();
+   WorkUnitTest *BuildWorkUnitTestList(servertype_t serverType, workunit_t *wu) const;
 
-   WorkUnitTest *BuildWorkUnitTestList(servertype_t serverType, workunit_t *wu);
-
-   void     LoadWorkUnitTest(FILE *saveFile, servertype_t serverType,
-                             workunit_t *wu, int32_t specialThreshhold = 0);
+   void     LoadWorkUnitTest(FILE *saveFile, servertype_t serverType, workunit_t *wu) const;
 
 private:
    Log                     *ip_Log;
    TestingProgramFactory   *ip_TestingProgramFactory;
-   string                   is_WorkSuffix;
+   const string             is_WorkSuffix;
 };

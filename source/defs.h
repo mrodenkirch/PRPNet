@@ -9,7 +9,7 @@
 #define PRPNET_VERSION "6.0.0"
 
 #if defined(__unix__) || defined(__unix) || defined(__APPLE__)
-   #include <inttypes.h>
+   #include <cinttypes>
    #define UNIX
 #else
    #define PRId64 "I64d"

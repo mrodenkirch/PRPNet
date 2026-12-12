@@ -17,8 +17,8 @@ struct dmd_t {
 // ranges that can be done in no more than a day.
 // The smaller Mersenne Primes are in this table so divisors can be searched
 // with PRPNet as the time to rest ranges is in a few hours with dmdsievecl.  It is best
-// to search for divisors for those Mesenne Primes outside of PRPNet.
-dmd_t  dmdList[] = {
+// to search for divisors for those Mersenne Primes outside of PRPNet.
+inline dmd_t dmdList[] = {
    {       13,  9, 100000000000},   // 1e11
    {       17,  9, 100000000000},   // 1e11
    {       19,  9, 100000000000},   // 1e11

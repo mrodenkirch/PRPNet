@@ -1,5 +1,4 @@
 #include <signal.h>
-#include <cctype>
 
 #include "PrimeWorker.h"
 #include "PrimeWorkUnitTest.h"
@@ -110,10 +109,12 @@ bool     PrimeWorker::GetWork(void)
    readBuf = ip_Socket->Receive(60);
    while (readBuf && !endLoop)
    {
-      // Keepalive tells the client that the server is still searching for
-      // workunits to send.
+
       if (!memcmp(readBuf, "keepalive", 9))
-         ;
+      {
+         // Keepalive tells the client that the server is still searching for
+         // workunits to send.
+      }
       else if (!memcmp(readBuf, "ServerConfig: ", 13))
       {
          // This message is not used from the client as of 5.4, but we'll 
@@ -333,7 +334,7 @@ bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
    bool        accepted;
    PrimeWorkUnitTest *wuTest, *wuNext;
 
-   wuTest = (PrimeWorkUnitTest *) wu->m_FirstWorkUnitTest;
+   wuTest = dynamic_cast<PrimeWorkUnitTest *>(wu->m_FirstWorkUnitTest);
    ip_Socket->StartBuffering();
    
    if (ii_ServerType == ST_GENERIC)
@@ -347,7 +348,7 @@ bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
    {
       while (wuTest)
       {
-         wuNext = (PrimeWorkUnitTest *) wuTest->GetNextWorkUnitTest();
+         wuNext = dynamic_cast<PrimeWorkUnitTest *>(wuTest->GetNextWorkUnitTest());
          wuTest->SendResults(ip_Socket);
          wuTest = wuNext;
       }

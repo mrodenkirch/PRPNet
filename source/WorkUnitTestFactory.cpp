@@ -5,24 +5,11 @@
 #include "GFNDivisorWorkUnitTest.h"
 #include "DMDivisorWorkUnitTest.h"
 
-WorkUnitTestFactory::WorkUnitTestFactory(Log *theLog, string workSuffix, TestingProgramFactory *testingProgramFactory)
+WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(const servertype_t serverType, workunit_t *wu) const
 {
-   ip_Log = theLog;
-   ip_TestingProgramFactory = testingProgramFactory;
-   is_WorkSuffix = workSuffix;
-}
-
-WorkUnitTestFactory::~WorkUnitTestFactory()
-{
-}
-
-WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(const servertype_t serverType, workunit_t *wu)
-{
-   WorkUnitTest *wuFirst, *wuPrevious, *wuNext;
-
-   wuFirst = new MainWorkUnitTest(ip_Log, serverType, is_WorkSuffix, wu, ip_TestingProgramFactory);
-
-   wuPrevious = wuFirst;
+   WorkUnitTest *wuFirst = new MainWorkUnitTest(ip_Log, serverType, is_WorkSuffix, wu, ip_TestingProgramFactory);
+   WorkUnitTest *wuPrevious = wuFirst;
+   WorkUnitTest *wuNext;
 
    if (serverType == ST_TWIN || serverType == ST_TWINANDSOPHIE)
    {
@@ -45,15 +32,13 @@ WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(const servertype_t serv
    return wuFirst;
 }
 
-void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, const servertype_t serverType,
-                                            workunit_t *wu, int32_t specialThreshhold)
+void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, const servertype_t serverType, workunit_t *wu) const
 {
-   char          *line, *ptr;
    char           endWorkUnit[100], prefix[50];
    WorkUnitTest  *workUnitTest = nullptr, *previousWorkUnitTest = nullptr;
 
    wu->m_FirstWorkUnitTest = nullptr;
-   line = new char[BUFFER_SIZE];
+   const auto line = new char[BUFFER_SIZE];
    snprintf(endWorkUnit, 100, "End WorkUnit %" PRIu64" %s", wu->l_TestID, wu->s_Name);
 
    while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
@@ -63,7 +48,7 @@ void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, const servertype_t s
       if (!strcmp(line, endWorkUnit))
          break;
    
-      ptr = strstr(line, ": ");
+      char * const ptr = strstr(line, ": ");
       if (ptr)
       {
          *ptr = 0;
@@ -98,12 +83,13 @@ void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, const servertype_t s
       }
 
       if (!wu->m_FirstWorkUnitTest)
+      {
          wu->m_FirstWorkUnitTest = workUnitTest;
-	   else
-	   {
-	 	   if (previousWorkUnitTest != nullptr)
-			   previousWorkUnitTest->SetNextWorkUnitTest(workUnitTest);
-	   }
+      }
+      else if (previousWorkUnitTest != nullptr)
+      {
+         previousWorkUnitTest->SetNextWorkUnitTest(workUnitTest);
+      }
 
       previousWorkUnitTest = workUnitTest;
       workUnitTest->Load(saveFile, line, prefix);
