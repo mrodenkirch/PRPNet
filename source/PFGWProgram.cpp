@@ -2,13 +2,11 @@
 
 PFGWProgram::~PFGWProgram()
 {
-   gfndivisor_t   *gfnPtr;
-
    while (ip_FirstGFNDivisor)
    {
-      gfnPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
+      gfndivisor_t *gfndPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
       delete ip_FirstGFNDivisor;
-      ip_FirstGFNDivisor = gfnPtr;
+      ip_FirstGFNDivisor = gfndPtr;
    }
 }
 
@@ -19,21 +17,21 @@ void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWor
    theSocket->Send(GetStandardizedName().c_str());
 }
 
-testresult_t   PFGWProgram::Execute(testtype_t testType)
+testresult_t   PFGWProgram::Execute(const testtype_t testType)
 {
    char           command[200], sign, normalPriority[20], fftSize[20];
    char           affinity[20], newBase[20], primalityValue[20];
    char           pfgwArguments[200];
    testresult_t   testResult;
    FILE          *fp;
-   int32_t        tryCount, a;
+   int32_t a;
 
    unlink(is_InFileName.c_str());
    unlink("pfgw.ini");
 
    ip_FirstGFNDivisor = nullptr;
 
-   tryCount = 1;
+   int32_t tryCount = 1;
    while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -135,11 +133,10 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
    return testResult;
 }
 
-testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
+testresult_t   PFGWProgram::ParseTestResults(const testtype_t testType)
 {
-   char        line[250], fileName[30], *ptr, *pos, *endOfResidue = nullptr;
+   char        line[250], fileName[30], *ptr, *endOfResidue = nullptr;
    FILE       *fp;
-   testresult_t rCode;
    int         tryCount = 0;
    int32_t     theN;
    int64_t     theK;
@@ -204,14 +201,14 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
       fclose(fp);
       fp = fopen(fileName, "r");
       *line = 0;
-      rCode = TR_CANCELLED;
+      testresult_t rCode = TR_CANCELLED;
 
       do
       {
          if (strstr(line, "GFN testing completed"))
             rCode = TR_COMPLETED;
 
-         pos = strstr(line, "is a Factor of");
+         char *pos = strstr(line, "is a Factor of");
          if (pos)
          {
             sscanf(line, "%" PRId64"*2^%u+1", &theK, &theN);
@@ -302,9 +299,9 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
    return TR_COMPLETED;
 }
 
-void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
+void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, const char* divisor)
 {
-   gfndivisor_t* gfndPtr = new gfndivisor_t;
+   auto gfndPtr = new gfndivisor_t;
    gfndPtr->m_NextGFNDivisor = nullptr;
    strcpy(gfndPtr->s_Divisor, divisor);
 
@@ -314,7 +311,7 @@ void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
       return;
    }
 
-   gfndivisor_t* listPtr = ip_FirstGFNDivisor;
+   gfndivisor_t *listPtr = ip_FirstGFNDivisor;
 
    while (listPtr->m_NextGFNDivisor)
       listPtr = listPtr->m_NextGFNDivisor;
@@ -324,8 +321,7 @@ void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
 
 void  PFGWProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], *ptr1, *ptr2;
-   FILE *fp;
+   char  command[200], line[200];
 
    snprintf(command, 200, "%s -V 2> a.out", is_ExeName.c_str());
 
@@ -333,7 +329,7 @@ void  PFGWProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of PFGW being used.  File not found.\n");
@@ -354,14 +350,14 @@ void  PFGWProgram::DetermineVersion(void)
 
    // The first line should look like this:
    // PFGW Version 3.3.6.20101007.Win_Stable [GWNUM 25.14]
-   ptr1 = strstr(line, "Version");
+   char *ptr1 = strstr(line, "Version");
    if (!ptr1)
    {
       printf("Could not determine version of PFGW being used.  Missing version data\n");
       exit(0);
    }
 
-   ptr2 = strstr(ptr1+8, " ");
+   char *ptr2 = strstr(ptr1 + 8, " ");
    if (!ptr2)
    {
       printf("Could not determine version of PFGW being used.  Missing version data\n");
@@ -429,14 +425,13 @@ void  PFGWProgram::DetermineDecimalLength(void)
 testresult_t  PFGWProgram::PRPTest(const char *fileName)
 {
    char  command[200], line[200];
-   FILE* fp;
    bool  isCompleted = false;
 
    snprintf(command, 200, "%s %s", is_ExeName.c_str(), fileName);
 
    RunExternalCommand(command);
 
-   fp = fopen("pfgw.ini", "r");
+   FILE *fp = fopen("pfgw.ini", "r");
    if (!fp)
    {
       printf("Could not open pfgw.ini.  File not found.\n");

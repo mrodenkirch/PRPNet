@@ -26,11 +26,9 @@ PrimeWorkUnitTest::PrimeWorkUnitTest(Log *theLog, const servertype_t serverType,
 
 PrimeWorkUnitTest::~PrimeWorkUnitTest()
 {
-   gfndivisor_t   *gfnPtr;
-
    while (ip_FirstGFN)
    {
-      gfnPtr = ip_FirstGFN->m_NextGFNDivisor;
+      gfndivisor_t *gfnPtr = ip_FirstGFN->m_NextGFNDivisor;
       delete ip_FirstGFN;
       ip_FirstGFN = gfnPtr;
    }
@@ -38,11 +36,9 @@ PrimeWorkUnitTest::~PrimeWorkUnitTest()
 
 bool     PrimeWorkUnitTest::TestWorkUnit(WorkUnitTest *parentWorkUnit)
 {
-   result_t testResult;
-
    if (this != parentWorkUnit)
    {
-      testResult = parentWorkUnit->GetWorkUnitTestResult();
+      const result_t testResult = parentWorkUnit->GetWorkUnitTestResult();
       if (!PRP_OR_PRIME(testResult))
          return true;
    }
@@ -77,10 +73,7 @@ bool     PrimeWorkUnitTest::TestWorkUnit(WorkUnitTest *parentWorkUnit)
 // PRP test the given number
 testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
 {
-   TestingProgram   *testingProgram = nullptr;
-   testresult_t      testResult;
    bool              isNotDone = false, isInProgress = false;
-   Log              *testLog;
 
    // Skip this test if the test has been completed.
    if (is_Residue == "notdone")    isNotDone = true;
@@ -92,7 +85,8 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
       return TR_COMPLETED;
    }
 
-   testingProgram = ip_TestingProgramFactory->GetPRPTestingProgram(ii_ServerType, il_k, ii_b, ii_n, ii_d);
+   TestingProgram *testingProgram = ip_TestingProgramFactory->GetPRPTestingProgram(
+      ii_ServerType, il_k, ii_b, ii_n, ii_d);
 
    if (!testingProgram)
    {
@@ -103,7 +97,7 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
 
    is_Residue = "inprogress";
 
-   testResult = testingProgram->Execute(TT_PRP);
+   testresult_t testResult = testingProgram->Execute(TT_PRP);
 
    if (testResult == TR_CANCELLED)
       return TR_CANCELLED;
@@ -153,7 +147,7 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
       is_ProverVersion = testingProgram->GetProgramVersion();
    }
 
-   testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
+   const auto testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
    testLog->LogMessage("Server: %s, Candidate: %s  Program: %s  Residue: %s  Time: %.0lf seconds",
                         is_WorkSuffix.c_str(), is_ChildName.c_str(), is_Program.c_str(), is_Residue.c_str(), id_Seconds);
    delete testLog;
@@ -231,9 +225,6 @@ testresult_t   PrimeWorkUnitTest::DoPrimalityTest(void)
 // Check the number for GFN divisibility
 testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
 {
-   PFGWProgram      *testingProgram;
-   testresult_t      testResult;
-
    if (ii_b != 2 || il_c != 1 || ii_ServerType == ST_LEYLAND || ii_ServerType == ST_LIFCHITZ || ii_ServerType == ST_HYPERCW || ii_ServerType == ST_CAROLKYNEA)
    {
       ip_Log->Debug(DEBUG_WORK, "%s is not a Proth number (form k*2^n+1).  GFN divisibility check skipped", is_ChildName.c_str());
@@ -252,7 +243,7 @@ testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
       return TR_COMPLETED;
    }
 
-   testingProgram = ip_TestingProgramFactory->GetPFGWProgram();
+   PFGWProgram *testingProgram = ip_TestingProgramFactory->GetPFGWProgram();
 
    if (!testingProgram)
    {
@@ -260,7 +251,7 @@ testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
       return TR_COMPLETED;
    }
 
-   testResult = testingProgram->Execute(TT_GFN);
+   const testresult_t testResult = testingProgram->Execute(TT_GFN);
 
    if (testResult == TR_CANCELLED)
    {
@@ -275,9 +266,6 @@ testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
 
 void  PrimeWorkUnitTest::SendResults(Socket *theSocket)
 {
-   TestingProgram *testingProgram;
-   gfndivisor_t          *gfnPtr;
-
    // If this is not the main test, i.e. a sub-test, and the test wasn't done,
    // then don't return it to the server.
    if (GetResultPrefix() != MAIN_PREFIX && iwut_Result == R_UNKNOWN)
@@ -289,7 +277,7 @@ void  PrimeWorkUnitTest::SendResults(Socket *theSocket)
    // programs are configured
    if (ib_HadTestFailure)
    {
-      testingProgram = ip_TestingProgramFactory->GetGeneferProgram();
+      TestingProgram *testingProgram = ip_TestingProgramFactory->GetGeneferProgram();
       testingProgram->SendStandardizedName(theSocket, true);
    }
    else
@@ -302,7 +290,7 @@ void  PrimeWorkUnitTest::SendResults(Socket *theSocket)
       {
          theSocket->Send("GFN Test Done");
 
-         gfnPtr = ip_FirstGFN;
+         gfndivisor_t *gfnPtr = ip_FirstGFN;
          while (gfnPtr)
          {
             theSocket->Send("GFN: %s", gfnPtr->s_Divisor);
@@ -316,8 +304,6 @@ void  PrimeWorkUnitTest::SendResults(Socket *theSocket)
 
 void     PrimeWorkUnitTest::Save(FILE *saveFile)
 {
-   gfndivisor_t          *gfnPtr;
-
    fprintf(saveFile, "%s: %s %s %s %s %s %s %d %d %d %lf %d\n", GetResultPrefix().c_str(),
            is_ChildName.c_str(), is_Residue.c_str(),
            is_Program.c_str(), is_ProgramVersion.c_str(),
@@ -328,7 +314,7 @@ void     PrimeWorkUnitTest::Save(FILE *saveFile)
    if (!ip_FirstGFN)
       return;
 
-   gfnPtr = ip_FirstGFN;
+   gfndivisor_t *gfnPtr = ip_FirstGFN;
    while (gfnPtr)
    {
       fprintf(saveFile, "%s GFN: %s\n", GetResultPrefix().c_str(), gfnPtr->s_Divisor);
@@ -340,21 +326,20 @@ void     PrimeWorkUnitTest::Save(FILE *saveFile)
 
 void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
 {
-   gfndivisor_t   *gfnPrevious = nullptr, *gfnNext;
-   char     line[BUFFER_SIZE], temp[20], *ptr;
-   int      countScanned;
+   gfndivisor_t   *gfnPrevious = nullptr;
+   char     line[BUFFER_SIZE], temp[20];
    int      hasGFNs, searchedForGFNDivisors;
    char     childName[50], residue[50], program[50], programVersion[50];
    char     prover[50], proverVersion[50];
 
    strcpy(line, lineIn.c_str());
 
-   ptr = strstr(line, ": ");
+   const char *ptr = strstr(line, ": ");
 
-   countScanned = sscanf(ptr+2, "%s %s %s %s %s %s %d %d %d %lf %d",
-              childName, residue, program, programVersion, prover, proverVersion,
-              (int *) &iwut_State, (int *) &iwut_Result,
-              &searchedForGFNDivisors, &id_Seconds, &hasGFNs);
+   const int countScanned = sscanf(ptr + 2, "%s %s %s %s %s %s %d %d %d %lf %d",
+                             childName, residue, program, programVersion, prover, proverVersion,
+                             (int *) &iwut_State, (int *) &iwut_Result,
+                             &searchedForGFNDivisors, &id_Seconds, &hasGFNs);
 
    if (countScanned != 11)
    {
@@ -362,7 +347,7 @@ void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
       exit(-1);
    }
 
-   ib_SearchedForGFNDivisors = (searchedForGFNDivisors == 1 ? true : false);
+   ib_SearchedForGFNDivisors = searchedForGFNDivisors == 1;
    is_ChildName = childName;
    is_Residue = residue;
    is_Program = program;
@@ -386,7 +371,7 @@ void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
          exit(-1);
       }
 
-      gfnNext = new gfndivisor_t;
+      auto *gfnNext = new gfndivisor_t;
       if (!gfnPrevious)
          ip_FirstGFN = gfnNext;
       else

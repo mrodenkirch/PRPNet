@@ -3,11 +3,9 @@
 
 DMDivisorProgram::~DMDivisorProgram()
 {
-   dmdivisor_t* dmdPtr;
-
    while (ip_FirstDMDivisor)
    {
-      dmdPtr = ip_FirstDMDivisor->m_NextDMDivisor;
+      dmdivisor_t *dmdPtr = ip_FirstDMDivisor->m_NextDMDivisor;
       delete ip_FirstDMDivisor;
       ip_FirstDMDivisor = dmdPtr;
    }
@@ -18,10 +16,9 @@ void     DMDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t retu
    theSocket->Send(GetStandardizedName().c_str());
 }
 
-testresult_t   DMDivisorProgram::Execute(const servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK)
+testresult_t   DMDivisorProgram::Execute(const servertype_t serverType, const uint32_t n, const uint64_t minK, const uint64_t maxK)
 {
    char           command[200], line[200], rate[200];
-   testresult_t   testResult;
    FILE* fp;
 
    ii_ServerType = serverType;
@@ -77,7 +74,7 @@ testresult_t   DMDivisorProgram::Execute(const servertype_t serverType, uint32_t
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults();
+   const testresult_t testResult = ParseTestResults();
 
    return testResult;
 }
@@ -87,7 +84,6 @@ testresult_t   DMDivisorProgram::ParseTestResults()
 {
    char        line[250], fileName[30], *ptr;
    bool        isCompleted = false, testedForDivisors = false;
-   int32_t     tryCount;
    FILE* fp;
 
    id_Seconds = 0;
@@ -95,7 +91,7 @@ testresult_t   DMDivisorProgram::ParseTestResults()
    strcpy(fileName, "dmdsieve.log");
 
    Sleep(100);
-   tryCount = 1;
+   int32_t tryCount = 1;
    while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -184,14 +180,13 @@ testresult_t   DMDivisorProgram::ParseTestResults()
 
 void  DMDivisorProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], * ptr1, * ptr2 = nullptr;
-   FILE* fp;
+   char  command[200], line[200], * ptr2 = nullptr;
 
    snprintf(command, 200, "%s -h > dmd.out", is_ExeName.c_str());
 
    RunExternalCommand(command);
 
-   fp = fopen("dmd.out", "r");
+   FILE *fp = fopen("dmd.out", "r");
    if (!fp)
    {
       printf("Could not determine version of dmdsieve being used.  File not found.\n");
@@ -212,7 +207,7 @@ void  DMDivisorProgram::DetermineVersion(void)
 
    // The first line should look like this:
    //   dmdsieve v1.0, a program to find terms that are potential factors of 2^(2^n-1)-1
-   ptr1 = strstr(line, " v");
+   char *ptr1 = strstr(line, " v");
    if (ptr1)
       ptr2 = strchr(ptr1, ',');
 
@@ -230,9 +225,9 @@ void  DMDivisorProgram::DetermineVersion(void)
    is_ProgramName = line;
 }
 
-void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
+void  DMDivisorProgram::AddDMDivisorToList(const char* divisor)
 {
-   dmdivisor_t* dmdPtr = new dmdivisor_t;
+   auto dmdPtr = new dmdivisor_t;
    dmdPtr->m_NextDMDivisor = nullptr;
    strcpy(dmdPtr->s_Divisor, divisor);
 
@@ -242,7 +237,7 @@ void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
       return;
    }
 
-   dmdivisor_t* listPtr = ip_FirstDMDivisor;
+   dmdivisor_t *listPtr = ip_FirstDMDivisor;
 
    while (listPtr->m_NextDMDivisor)
       listPtr = listPtr->m_NextDMDivisor;

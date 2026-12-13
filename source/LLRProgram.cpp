@@ -8,9 +8,7 @@ void     LLRProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWork
 testresult_t   LLRProgram::Execute(testtype_t testType)
 {
    char           command[100];
-   testresult_t   testResult;
    FILE          *fp;
-   int            tryCount;
 
    id_Seconds = 0;
 
@@ -18,7 +16,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
    unlink("lresults.txt");
    unlink("llr.ini");
 
-   tryCount = 1;
+   int tryCount = 1;
    while ((fp = fopen("llr.ini", "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -39,7 +37,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
    fprintf(fp, "PgenOutputFile=%s\n", is_OutFileName.c_str());
    fprintf(fp, "PgenLine=1\n");
    fprintf(fp, "WorkDone=0\n");
-   if (is_CpuAffinity.length() > 0)
+   if (!is_CpuAffinity.empty())
       fprintf(fp, "Affinity=%s\n", is_CpuAffinity.c_str());
    fclose(fp);
 
@@ -49,7 +47,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults(testType);
+   const testresult_t testResult = ParseTestResults(testType);
 
    unlink(is_InFileName.c_str());
    unlink(is_OutFileName.c_str());
@@ -62,7 +60,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
 // Parse the output from LLR and determine if the candidate is PRP or prime
 testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], scale[200], *ptr, *endOfResidue;
+   char        line[250], scale[200];
    int32_t     part1, part2;
 
    id_Seconds = 0;
@@ -71,7 +69,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
       return TR_CANCELLED;
 
    // The time is typically in the format "Time : 144.499 ms".
-   ptr = strstr(line, "Time : ");
+   char *ptr = strstr(line, "Time : ");
    if (ptr)
    {
       if (sscanf(ptr, "Time : %d.%d %s", &part1, &part2, scale) == 3)
@@ -121,7 +119,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
 
    ptr += 7;
 
-   endOfResidue = strchr(ptr, ' ');
+   char *endOfResidue = strchr(ptr, ' ');
    if (!endOfResidue) endOfResidue = strchr(ptr, '.');
 
    if (endOfResidue == nullptr)
@@ -144,7 +142,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
    return TR_COMPLETED;
 }
 
-bool  LLRProgram::GetLineWithTestResult(char* line, uint32_t lineLength)
+bool  LLRProgram::GetLineWithTestResult(char* line, const uint32_t lineLength)
 {
    int   tryCount = 0;
    char  fileName[30];
@@ -239,8 +237,7 @@ bool  LLRProgram::GetLineWithTestResult(char* line, uint32_t lineLength)
 
 void  LLRProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], *ptr, *ptr2;
-   FILE *fp;
+   char  command[200], line[200];
 
    is_ProgramVersion = "";
 
@@ -250,7 +247,7 @@ void  LLRProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of LLR being used.  File not found.\n");
@@ -261,12 +258,12 @@ void  LLRProgram::DetermineVersion(void)
    {
       // We should find a line like this:
       // LLR Program - Version 4.0.3, using Gwnum Library Version 30.6
-      ptr = strstr(line, "Version");
+      char *ptr = strstr(line, "Version");
       if (ptr)
       {
          ptr += 8;
 
-         ptr2 = strchr(ptr, ',');
+         char *ptr2 = strchr(ptr, ',');
          if (ptr2) *ptr2 = 0;
 
          StripCRLF(ptr);

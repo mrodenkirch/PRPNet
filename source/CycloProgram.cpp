@@ -8,9 +8,7 @@ void     CycloProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWo
 testresult_t   CycloProgram::Execute(testtype_t testType)
 {
    char           command[200];
-   testresult_t   testResult;
    FILE          *fp;
-   int            tryCount;
 
    is_OutFileName = "Cyclo.log";
 
@@ -21,7 +19,7 @@ testresult_t   CycloProgram::Execute(testtype_t testType)
    unlink("results.out");
    unlink("phrot.ini");
 
-   tryCount = 1;
+   int tryCount = 1;
    while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -56,7 +54,7 @@ testresult_t   CycloProgram::Execute(testtype_t testType)
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults(testType);
+   testresult_t testResult = ParseTestResults(testType);
 
    // We do not remove the phrot.ckpt file as it can be used
    // to continue a previous test that was not completed
@@ -70,7 +68,7 @@ testresult_t   CycloProgram::Execute(testtype_t testType)
 // Parse the output from phrot and determine if the candidate is PRP
 testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], fileName[30], *ptr, *endOfTime, *endOfResidue;
+   char        line[250], fileName[30];
    FILE       *fp;
    int         tryCount = 0;
 
@@ -110,7 +108,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
    fclose(fp);
 
    // The time is typically in the format "(0.08s)".
-   ptr = strstr(line, " (");
+   char *ptr = strstr(line, " (");
    if (!ptr)
    {
       ip_Log->LogMessage("%s: Could not find time in [%s].  Is cyclo broken?", is_Suffix.c_str(), fileName);
@@ -118,7 +116,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
    }
 
    ptr += 2;
-   endOfTime = strstr(ptr, " ");
+   char *endOfTime = strstr(ptr, " ");
    *endOfTime = 0;
    if (sscanf(ptr, "%lf", &id_Seconds) != 1)
    {
@@ -141,7 +139,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
    }
    
    ptr += 5;
-   endOfResidue = strchr(ptr, ']');
+   char *endOfResidue = strchr(ptr, ']');
 
    if (!endOfResidue)
    {
@@ -159,8 +157,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
 void  CycloProgram::DetermineVersion(void)
 {
    char command[200], line[200];
-   char version[20], *ptr;
-   FILE *fp;
+   char version[20];
 
    snprintf(command, 200, "%s -v > a.out", is_ExeName.c_str());
 
@@ -168,7 +165,7 @@ void  CycloProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of cyclo being used.  File not found.\n");
@@ -195,8 +192,8 @@ void  CycloProgram::DetermineVersion(void)
       printf("Could not determine version of cyclo being used.  Missing version data\n");
       exit(0);
    }
-   
-   ptr = strchr(version, ')');
+
+   char *ptr = strchr(version, ')');
    if (ptr) *ptr = 0;
 
    is_ProgramVersion = version;

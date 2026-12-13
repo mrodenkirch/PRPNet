@@ -11,26 +11,23 @@ PrimeWorker::PrimeWorker(Log *theLog, TestingProgramFactory *testingProgramFacto
    is_ServerVersion = "";
 }
 
-bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, double &seconds)
+bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, const bool inProgressOnly, double &seconds)
 {
-   bool          wasCompleted;
-   workunit_t   *wu, *srWU;
-   WorkUnitTest *wuTest, *wuTestNext;
-   result_t      prpTestResult;
+   workunit_t *srWU;
 
    seconds = 0.0;
 
    specialsFound = 0;
 
-   wu = GetNextIncompleteWorkUnit(inProgressOnly);
+   workunit_t *wu = GetNextIncompleteWorkUnit(inProgressOnly);
    if (!wu) return false;
 
-   wuTest = wu->m_FirstWorkUnitTest;
+   WorkUnitTest *wuTest = wu->m_FirstWorkUnitTest;
    while (wuTest)
    {
-      wuTestNext = wuTest->GetNextWorkUnitTest();
+      WorkUnitTest *wuTestNext = wuTest->GetNextWorkUnitTest();
 
-      wasCompleted = wuTest->TestWorkUnit(wu->m_FirstWorkUnitTest);
+      bool wasCompleted = wuTest->TestWorkUnit(wu->m_FirstWorkUnitTest);
 
       if (!wasCompleted)
       {
@@ -45,7 +42,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
 
    wuTest = wu->m_FirstWorkUnitTest;
 
-   prpTestResult = wuTest->GetWorkUnitTestResult();
+   result_t prpTestResult = wuTest->GetWorkUnitTestResult();
 
    wu->i_DecimalLength = wuTest->GetDecimalLength();
 
@@ -85,10 +82,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
 
 bool     PrimeWorker::GetWork(void)
 {
-   char       *readBuf;
-   int32_t     endLoop;
    int32_t     toScan, wasScanned;
-   workunit_t *wu;
 
    if (ii_CurrentWorkUnits)
       return false;
@@ -104,9 +98,9 @@ bool     PrimeWorker::GetWork(void)
    ip_Socket->Send("End of Message");
 
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
-   endLoop = false;
+   int32_t endLoop = false;
 
-   readBuf = ip_Socket->Receive(60);
+   char *readBuf = ip_Socket->Receive(60);
    while (readBuf && !endLoop)
    {
 
@@ -122,7 +116,7 @@ bool     PrimeWorker::GetWork(void)
       }
       else if (!memcmp(readBuf, "WorkUnit: ", 10))
       {
-         wu = new workunit_t;
+         auto wu = new workunit_t;
          wu->m_FirstWorkUnitTest = nullptr;
          wu->l_k = 0;
          wu->i_b = 0;
@@ -267,29 +261,25 @@ bool     PrimeWorker::GetWork(void)
    return true;
 }
 
-void  PrimeWorker::ReturnWork(uint32_t returnOption)
+void  PrimeWorker::ReturnWork(const uint32_t returnOption)
 {
-   char       *readBuf;
-   bool        completed, accepted;
-   workunit_t *wu, *wuNext;
-
    ip_Log->LogMessage("%s: Returning work to server %s at port %d",
-                     is_WorkSuffix.c_str(), ip_Socket->GetServerName().c_str(), ip_Socket->GetPortID());
+                      is_WorkSuffix.c_str(), ip_Socket->GetServerName().c_str(), ip_Socket->GetPortID());
 
-   wu = ip_FirstWorkUnit;
+   workunit_t *wu = ip_FirstWorkUnit;
 
    ip_FirstWorkUnit = nullptr;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
 
    ip_Socket->Send("RETURNWORK %s", PRPNET_VERSION);
 
-   accepted = true;
+   bool accepted = true;
    while (wu)
    {
-      wuNext = wu->m_NextWorkUnit;
+      workunit_t *wuNext = wu->m_NextWorkUnit;
       wu->m_NextWorkUnit = nullptr;
 
-      completed = IsWorkUnitCompleted(wu);
+      bool completed = IsWorkUnitCompleted(wu);
 
       // If the workunit is not completed and we are to only report
       // completed workunits, then add this one back to the list
@@ -314,7 +304,7 @@ void  PrimeWorker::ReturnWork(uint32_t returnOption)
 
    ip_Socket->Send("End of Message");
 
-   readBuf = ip_Socket->Receive(2);
+   char *readBuf = ip_Socket->Receive(2);
 
    while (readBuf)
    {
@@ -328,13 +318,9 @@ void  PrimeWorker::ReturnWork(uint32_t returnOption)
 }
 
 // Return a single work unit to the server
-bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
+bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, const bool completed)
 {
-   char       *theMessage;
-   bool        accepted;
-   PrimeWorkUnitTest *wuTest, *wuNext;
-
-   wuTest = dynamic_cast<PrimeWorkUnitTest *>(wu->m_FirstWorkUnitTest);
+   auto *wuTest = dynamic_cast<PrimeWorkUnitTest *>(wu->m_FirstWorkUnitTest);
    ip_Socket->StartBuffering();
    
    if (ii_ServerType == ST_GENERIC)
@@ -344,11 +330,10 @@ bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
 
    if (!completed || wu->b_SRSkipped)
       ip_Socket->Send("Test Abandoned");
-   else
-   {
+   else {
       while (wuTest)
       {
-         wuNext = dynamic_cast<PrimeWorkUnitTest *>(wuTest->GetNextWorkUnitTest());
+         auto *wuNext = dynamic_cast<PrimeWorkUnitTest *>(wuTest->GetNextWorkUnitTest());
          wuTest->SendResults(ip_Socket);
          wuTest = wuNext;
       }
@@ -357,14 +342,14 @@ bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
    ip_Socket->Send("End of WorkUnit: %s %" PRIu64"", wu->s_Name, wu->l_TestID);
    ip_Socket->SendBuffer();
 
-   theMessage = ip_Socket->Receive(10);
+   char *theMessage = ip_Socket->Receive(10);
 
    if (!theMessage)
       return false;
 
    ip_Log->LogMessage("%s: %s", is_WorkSuffix.c_str(), theMessage);
 
-   accepted = false;
+   bool accepted = false;
 
    if (!memcmp(theMessage, "INFO", 4) && strstr(theMessage, wu->s_Name))
       accepted = true;
@@ -375,27 +360,24 @@ bool  PrimeWorker::ReturnWorkUnit(workunit_t *wu, bool completed)
 // Save the current status
 void  PrimeWorker::Save(FILE *fPtr)
 {
-   workunit_t *wu, *wuNext;
-   WorkUnitTest *wuTest, *wuTestNext;
-
    fprintf(fPtr, "ServerVersion=%s\n", is_ServerVersion.c_str());
    fprintf(fPtr, "ServerType=%d\n", ii_ServerType);
 
    ii_CurrentWorkUnits = ii_CompletedWorkUnits = 0;
-   wu = ip_FirstWorkUnit;
+   workunit_t *wu = ip_FirstWorkUnit;
    ip_FirstWorkUnit = nullptr;
    while (wu)
    {
       fprintf(fPtr, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %+" PRId64" %d %d %d\n",
          wu->l_TestID, wu->s_Name, wu->l_k, wu->i_b, wu->i_n, wu->l_c, wu->i_d, wu->b_SRSkipped, wu->i_DecimalLength);
 
-      wuNext = wu->m_NextWorkUnit;
+      workunit_t *wuNext = wu->m_NextWorkUnit;
       wu->m_NextWorkUnit = nullptr;
 
-      wuTest = wu->m_FirstWorkUnitTest;
+      WorkUnitTest *wuTest = wu->m_FirstWorkUnitTest;
       while (wuTest)
       {
-         wuTestNext = wuTest->GetNextWorkUnitTest();
+         WorkUnitTest *wuTestNext = wuTest->GetNextWorkUnitTest();
          wuTest->Save(fPtr);
          wuTest = wuTestNext;
       }
@@ -413,7 +395,6 @@ void  PrimeWorker::Load(string saveFileName)
 {
    FILE          *fPtr;
    char           line[2000];
-   int32_t        countScanned;
    workunit_t    *wu = nullptr;
 
    if ((fPtr = fopen(saveFileName.c_str(), "r")) == nullptr)
@@ -438,8 +419,9 @@ void  PrimeWorker::Load(string saveFileName)
 
          wu = new workunit_t;
          wu->m_FirstWorkUnitTest = nullptr;
-         countScanned = sscanf(line, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %" PRId64" %d %d %d",
-            &wu->l_TestID, wu->s_Name, &wu->l_k, &wu->i_b, &wu->i_n, &wu->l_c, &wu->i_d, (int *) &wu->b_SRSkipped, &wu->i_DecimalLength);
+         int32_t countScanned = sscanf(line, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %" PRId64" %d %d %d",
+                                       &wu->l_TestID, wu->s_Name, &wu->l_k, &wu->i_b, &wu->i_n, &wu->l_c, &wu->i_d,
+                                       (int *) &wu->b_SRSkipped, &wu->i_DecimalLength);
 
          if (countScanned != 9)
          {
@@ -470,8 +452,6 @@ void  PrimeWorker::Load(string saveFileName)
 
 bool  PrimeWorker::IsWorkUnitCompleted(workunit_t *wu)
 {
-   WorkUnitTest *wuTest;
-
    if (wu->b_SRSkipped)
    {
       ip_Log->Debug(DEBUG_WORK, "%s: IsWorkUnitCompleted for %s.  Returning true (skipped)",
@@ -479,7 +459,7 @@ bool  PrimeWorker::IsWorkUnitCompleted(workunit_t *wu)
       return true;
    }
 
-   wuTest = wu->m_FirstWorkUnitTest;
+   WorkUnitTest *wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() != WUT_COMPLETED)
    {
@@ -513,8 +493,6 @@ bool  PrimeWorker::IsWorkUnitCompleted(workunit_t *wu)
 
 bool  PrimeWorker::IsWorkUnitInProgress(workunit_t *wu)
 {
-   WorkUnitTest *wuTest;
-
    if (wu->b_SRSkipped)
    {
       ip_Log->Debug(DEBUG_WORK, "%s: IsWorkUnitInProgress for %s.  Returning false (skipped)",
@@ -522,7 +500,7 @@ bool  PrimeWorker::IsWorkUnitInProgress(workunit_t *wu)
       return false;
    }
 
-   wuTest = wu->m_FirstWorkUnitTest;
+   WorkUnitTest *wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() == WUT_INPROGRESS)
    {

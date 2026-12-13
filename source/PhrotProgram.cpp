@@ -5,12 +5,10 @@ void     PhrotProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWo
    theSocket->Send("phrot");
 }
 
-testresult_t   PhrotProgram::Execute(testtype_t testType)
+testresult_t   PhrotProgram::Execute(const testtype_t testType)
 {
    char           command[200];
-   testresult_t   testResult;
    FILE          *fp;
-   int            tryCount;
 
    // We do not remove the phrot.ckpt file as it can be used
    // to continue a previous test that was not completed
@@ -19,7 +17,7 @@ testresult_t   PhrotProgram::Execute(testtype_t testType)
    unlink("results.out");
    unlink("phrot.ini");
 
-   tryCount = 1;
+   int tryCount = 1;
    while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -57,7 +55,7 @@ testresult_t   PhrotProgram::Execute(testtype_t testType)
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults(testType);
+   const testresult_t testResult = ParseTestResults(testType);
 
    // We do not remove the phrot.ckpt file as it can be used
    // to continue a previous test that was not completed
@@ -72,7 +70,7 @@ testresult_t   PhrotProgram::Execute(testtype_t testType)
 // Parse the output from phrot and determine if the candidate is PRP
 testresult_t   PhrotProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], fileName[30], *ptr, *endOfResidue;
+   char        line[250], fileName[30];
    FILE       *fp;
    int         tryCount = 0;
 
@@ -112,7 +110,7 @@ testresult_t   PhrotProgram::ParseTestResults(testtype_t testType)
    fclose(fp);
 
    // The time is typically in the format "(t=0.08s)".
-   ptr = strstr(line, "s)");
+   char *ptr = strstr(line, "s)");
    if (ptr)
    {
       *ptr = 0;
@@ -143,7 +141,7 @@ testresult_t   PhrotProgram::ParseTestResults(testtype_t testType)
    }
 
    ptr += 6;
-   endOfResidue = strchr(ptr, '.');
+   char *endOfResidue = strchr(ptr, '.');
 
    if (!endOfResidue)
    {
@@ -160,8 +158,7 @@ testresult_t   PhrotProgram::ParseTestResults(testtype_t testType)
 
 void  PhrotProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], *ptr1, *ptr2;
-   FILE *fp;
+   char  command[200], line[200];
 
    snprintf(command, 200, "%s 2> a.out", is_ExeName.c_str());
 
@@ -169,14 +166,14 @@ void  PhrotProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of phrot being used.  File not found.\n");
       exit(0);
    }
 
-   if (fgets(line, sizeof(line), fp) == 0)
+   if (fgets(line, sizeof(line), fp) == nullptr)
    {
       fclose(fp);
       unlink("a.out");
@@ -190,8 +187,8 @@ void  PhrotProgram::DetermineVersion(void)
 
    // The first line should look like this:
    // Phil Carmody's Phrot (0.72)
-   ptr1 = strstr(line, "(");
-   ptr2 = strstr(line, ")");
+   const char *ptr1 = strstr(line, "(");
+   char *ptr2 = strstr(line, ")");
    if (!ptr1 || !ptr2)
    {
       printf("Could not determine version of phrot being used.  Missing version data\n");

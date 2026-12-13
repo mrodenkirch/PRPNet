@@ -898,7 +898,6 @@ void  RemoveTempFiles(string filter)
 {
    char     command[200], fileName[500];
    int32_t  rc;
-   FILE    *fPtr;
 
    snprintf(command, 200, "%s %s > file_list.out", LIST_COMMAND, filter.c_str());
 
@@ -906,7 +905,7 @@ void  RemoveTempFiles(string filter)
       TerminateWithError("Could not generate list of temporary files");
    }
 
-   fPtr = fopen("file_list.out", "r");
+   FILE* fPtr = fopen("file_list.out", "r");
 
    if (!fPtr)
       return;

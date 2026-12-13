@@ -9,7 +9,6 @@ void     GFNDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t ret
 testresult_t   GFNDivisorProgram::Execute(const servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK)
 {
    char           command[200], line[200], rate[200];
-   testresult_t   testResult;
    FILE          *fp;
 
    ii_ServerType = serverType;
@@ -68,7 +67,7 @@ testresult_t   GFNDivisorProgram::Execute(const servertype_t serverType, uint32_
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults();
+   const testresult_t testResult = ParseTestResults();
 
    return testResult;
 }
@@ -77,14 +76,12 @@ testresult_t   GFNDivisorProgram::Execute(const servertype_t serverType, uint32_
 testresult_t   GFNDivisorProgram::ParseTestResults()
 {
    char        line[250], fileName[30];
-   bool        isCompleted;
-   int32_t     tryCount;
    FILE* fp;
 
    strcpy(fileName, "gfndsieve.log");
 
    Sleep(100);
-   tryCount = 1;
+   int32_t tryCount = 1;
    while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -106,7 +103,7 @@ testresult_t   GFNDivisorProgram::ParseTestResults()
       }
    }
 
-   isCompleted = false;
+   bool isCompleted = false;
    while (fgets(line, sizeof(line), fp))
    {
       if (strstr(line, "Stopped due to removal rate"))
@@ -140,14 +137,13 @@ testresult_t   GFNDivisorProgram::ParseTestResults()
 
 void  GFNDivisorProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], * ptr1, * ptr2 = nullptr;
-   FILE* fp;
+   char  command[200], line[200], * ptr2 = nullptr;
 
    snprintf(command, 200, "%s -h > gfnd.out", is_ExeName.c_str());
 
    RunExternalCommand(command);
 
-   fp = fopen("gfnd.out", "r");
+   FILE *fp = fopen("gfnd.out", "r");
    if (!fp)
    {
       printf("Could not determine version of gfndsieve being used.  File not found.\n");
@@ -169,7 +165,7 @@ void  GFNDivisorProgram::DetermineVersion(void)
 
    // The first line should look like this:
    //   gfndsieve v1.0, a program to find factors of k*2^n+1 numbers for variable k and n
-   ptr1 = strstr(line, " v");
+   char *ptr1 = strstr(line, " v");
    if (ptr1)
       ptr2 = strchr(ptr1, ',');
 

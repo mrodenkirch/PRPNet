@@ -5,10 +5,9 @@ void     PRSTProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWor
    theSocket->Send(GetStandardizedName().c_str());
 }
 
-testresult_t   PRSTProgram::Execute(testtype_t testType)
+testresult_t   PRSTProgram::Execute(const testtype_t testType)
 {
    char           command[100];
-   testresult_t   testResult;
 
    id_Seconds = 0;
 
@@ -23,7 +22,7 @@ testresult_t   PRSTProgram::Execute(testtype_t testType)
 
    RunExternalCommand(command);
 
-   testResult = ParseTestResults(testType);
+   const testresult_t testResult = ParseTestResults(testType);
 
    unlink("result.txt");
 
@@ -33,7 +32,7 @@ testresult_t   PRSTProgram::Execute(testtype_t testType)
 // Parse the output from LLR and determine if the candidate is PRP or prime
 testresult_t   PRSTProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], fileName[30], *ptr, *endOfResidue;
+   char        line[250], fileName[30];
    FILE       *fp;
    int         tryCount = 0;
    testresult_t testResult = TR_CANCELLED;
@@ -86,7 +85,7 @@ testresult_t   PRSTProgram::ParseTestResults(testtype_t testType)
          return testResult;
       }
 
-      ptr = strstr(line, "ime: ");
+      char *ptr = strstr(line, "ime: ");
       if (ptr)
          sscanf(ptr, "ime: %lf s", &id_Seconds);
 
@@ -114,7 +113,7 @@ testresult_t   PRSTProgram::ParseTestResults(testtype_t testType)
          continue;
 
       ptr += 7;
-      endOfResidue = strchr(ptr, ',');
+      char *endOfResidue = strchr(ptr, ',');
 
       if (!endOfResidue)
       {
@@ -132,8 +131,7 @@ testresult_t   PRSTProgram::ParseTestResults(testtype_t testType)
 
 void  PRSTProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], * ptr, * ptr2;
-   FILE* fp;
+   char  command[200], line[200];
 
    is_ProgramVersion = "";
 
@@ -143,7 +141,7 @@ void  PRSTProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of PRST being used.  File not found.\n");
@@ -154,12 +152,12 @@ void  PRSTProgram::DetermineVersion(void)
    {
       // We should find a line like this:
       // LLR Program - Version 4.0.3, using Gwnum Library Version 30.6
-      ptr = strstr(line, "version");
+      char *ptr = strstr(line, "version");
       if (ptr)
       {
          ptr += 8;
 
-         ptr2 = strchr(ptr, ',');
+         char *ptr2 = strchr(ptr, ',');
          if (ptr2) *ptr2 = 0;
 
          StripCRLF(ptr);
@@ -171,7 +169,7 @@ void  PRSTProgram::DetermineVersion(void)
    fclose(fp);
    unlink("a.out");
 
-   if (is_ProgramVersion.size() == 0) {
+   if (is_ProgramVersion.empty()) {
       printf("Could not determine version of PRST being used.  Missing version data\n");
       exit(0);
    }

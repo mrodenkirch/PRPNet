@@ -3,19 +3,17 @@
 
 void     GeneferProgram::AddProgram(string programName)
 {
-   int32_t  index;
-
    if (ii_ProgramCount >= MAX_GENEFERS)
       return;
 
-   if (!programName.length())
+   if (programName.empty())
       return;
 
    is_ProgramList[ii_ProgramCount] = programName;
 
    ii_ProgramCount++;
 
-   for (index=0; index<MAX_GENEFERS; index++)
+   for (int32_t index = 0; index<MAX_GENEFERS; index++)
       ii_RunIndex[index] = 99;
 }
 
@@ -38,17 +36,14 @@ void     GeneferProgram::SendStandardizedName(Socket *theSocket, uint32_t return
 testresult_t   GeneferProgram::Execute(testtype_t testType)
 {
    char           command[200];
-   testresult_t   testResult;
-   int32_t        index;
    FILE          *fp;
-   int            tryCount;
 
    // We do not remove the genefer.ckpt file as it can be used
    // to continue a previous test that was not completed
    unlink(is_InFileName.c_str());
    unlink(is_OutFileName.c_str());
 
-   tryCount = 1;
+   int tryCount = 1;
    while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -70,9 +65,9 @@ testresult_t   GeneferProgram::Execute(testtype_t testType)
 
    fclose(fp);
 
-   testResult = TR_CANCELLED;
+   testresult_t testResult = TR_CANCELLED;
 
-   for (index=0; index<MAX_GENEFERS; index++)
+   for (int32_t index = 0; index<MAX_GENEFERS; index++)
    {
       unlink("genefer.log");
       unlink("genefer.ini");
@@ -119,18 +114,17 @@ testresult_t   GeneferProgram::Execute(testtype_t testType)
 // Parse the output from phrot and determine if the candidate is PRP
 testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], line2[250], fileName[30], *ptr, *endOfResidue;
+   char        line[250], line2[250], fileName[30];
    int32_t     hours, minutes, seconds;
    FILE       *fp;
-   int         tryCount;
-  
+
    ib_DeleteCheckpoint = true;
    id_Seconds = 0;
 
    strcpy(fileName, "genefer.log");
 
    Sleep(100);
-   tryCount = 1;
+   int tryCount = 1;
    while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
@@ -153,7 +147,7 @@ testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
       }
    }
 
-   ptr = nullptr;
+   char *ptr = nullptr;
 
    while (!ptr)
    {
@@ -202,7 +196,7 @@ testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
    }
 
    ptr += 4;
-   endOfResidue = strchr(ptr, ')');
+   char *endOfResidue = strchr(ptr, ')');
 
    if (!endOfResidue)
    {
@@ -232,12 +226,9 @@ testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
 uint32_t GeneferProgram::ValidateExe(void)
 {
    struct stat buf;
-   int32_t  index;
-   uint32_t lower;
-   char     command[150], *pos;
-   FILE    *fPtr;
+   char     command[150];
 
-   for (index=0; index<ii_ProgramCount; index++)
+   for (int32_t index = 0; index<ii_ProgramCount; index++)
    {
       if (stat(is_ProgramList[index].c_str(), &buf) == -1)
       {
@@ -251,7 +242,7 @@ uint32_t GeneferProgram::ValidateExe(void)
 
       RunExternalCommand(command);
 
-      fPtr = fopen("a.out", "r");
+      FILE *fPtr = fopen("a.out", "r");
       if (!fPtr)
       {
          printf("Unable to determine version from '%s'\n", is_ProgramList[index].c_str());
@@ -264,11 +255,11 @@ uint32_t GeneferProgram::ValidateExe(void)
       fclose(fPtr);
       unlink("a.out");
 
-      for (lower=0; lower<strlen(command); lower++)
+      for (uint32_t lower = 0; lower<strlen(command); lower++)
          command[lower] = (char) tolower(command[lower]);
 
-      pos = strchr(command, ' ');
-      if (pos == 0 || pos - command > 20)
+      char *pos = strchr(command, ' ');
+      if (pos == nullptr || pos - command > 20)
       {
          printf("Unable to determine version from '%s'\n", is_ProgramList[index].c_str());
          return false;
@@ -307,7 +298,6 @@ void  GeneferProgram::DetermineVersion(void)
 {
    char command[200], line[200];
    char version[24];
-   FILE *fp;
 
    snprintf(command, 200, "%s -v > a.out", is_ExeName.c_str());
 
@@ -315,7 +305,7 @@ void  GeneferProgram::DetermineVersion(void)
 
    RunExternalCommand(command);
 
-   fp = fopen("a.out", "r");
+   FILE *fp = fopen("a.out", "r");
    if (!fp)
    {
       printf("Could not determine version of Genefer being used.  File not found.\n");
