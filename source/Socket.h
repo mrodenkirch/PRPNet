@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstdarg>
 #include <ctime>
+#include <utility>
 #include <sys/stat.h>
 #include "defs.h"
 #include "Log.h"
@@ -35,18 +36,13 @@
 class Socket
 {
 public:
-   Socket(Log *theLog, string socketDescription) : Socket(theLog, socketDescription, false) {};
-
-   ~Socket(void);
-
-   // Open a socket.  If necessary override in classees that inherit
-   bool     Open(void) { return false; };
+   virtual ~Socket(void);
 
    // Close a socket connection to the server
    void     Close(void);
 
    // Return a flag indicating if the socket is open
-   bool     GetIsOpen(void) const { return ib_IsOpen; };
+   [[nodiscard]] bool     GetIsOpen(void) const { return ib_IsOpen; };
 
    // Send a string of data to the server
    bool     Send(const char* fmt, ...);
@@ -63,24 +59,24 @@ public:
    // Clear the communication buffer
    void     ClearBuffer(void);
 
-   int32_t  GetSocketID(void) const { return (int32_t) ii_SocketID; };
+   [[nodiscard]] int32_t  GetSocketID(void) const { return (int32_t) ii_SocketID; };
 
    void     SetAutoNewLine(bool autoNewLine) { ib_AutoNewLine = autoNewLine; };
 
-   void     SetSocketDescription(string socketDescription) { is_SocketDescription = socketDescription; };
+   void     SetSocketDescription(const string &socketDescription) { is_SocketDescription = socketDescription; };
 
-   void     SendNewLine(void);
+   void     SendNewLine(void) const;
 
    SharedMemoryItem  *GetThreadWaiter(void);
 
 protected:
-   Socket(Log *theLog, string socketDescription, const bool isMail);
+   Socket(Log *theLog, string socketDescription, bool isMail = false);
 
    // Get the IP address for the server name
-   int32_t  GetAddress(string serverName);
+   int32_t  GetAddress(const string& serverName);
 
    // Receive information from the server via the socket
-   char    *GetNextMessageFromReadBuffer(void);
+   char    *GetNextMessageFromReadBuffer();
 
    // Send the buffered messages
    bool     SendBuffer(char *theBuffer);

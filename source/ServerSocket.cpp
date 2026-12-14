@@ -1,10 +1,5 @@
 #include "ServerSocket.h"
 
-ServerSocket::ServerSocket(Log *theLog, int32_t portID) : Socket(theLog, "server")
-{
-   ii_PortID = portID;
-}
-
 bool     ServerSocket::Open()
 {
    struct sockaddr_in   sin;
@@ -33,9 +28,9 @@ bool     ServerSocket::Open()
    memset(&sin, 0x00, sizeof(sin));
    sin.sin_family       = AF_INET;
    sin.sin_addr.s_addr  = inet_addr("0.0.0.0");
-   sin.sin_port         = htons((unsigned short) ii_PortID);
+   sin.sin_port         = htons(static_cast<unsigned short>(ii_PortID));
 
-   if (bind(ii_SocketID, (struct sockaddr *) &sin, sizeof(sin)) != 0)
+   if (bind(ii_SocketID, reinterpret_cast<struct sockaddr *>(&sin), sizeof(sin)) != 0)
    {
       ip_Log->LogMessage("Port %d: bind on socket failed", ii_PortID);
       return false;
@@ -66,7 +61,7 @@ bool     ServerSocket::AcceptMessage(sock_t &clientSocketID, string &clientAddre
 #endif
 
    sinlen = sizeof(struct sockaddr);
-   socketID = accept(ii_SocketID, (struct sockaddr *) &sin, &sinlen);
+   socketID = accept(ii_SocketID, reinterpret_cast<struct sockaddr *>(&sin), &sinlen);
 
 #ifdef WIN32
    if (socketID == INVALID_SOCKET)

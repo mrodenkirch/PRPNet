@@ -7,9 +7,9 @@
 class ServerSocket : public Socket
 {
 public:
-   ServerSocket(Log *theLog, int32_t portID);
+   ServerSocket(Log *theLog, const int32_t portID) : Socket(theLog, "server"), ii_PortID(portID) {};
 
-   bool     Open(void);
+   bool     Open();
 
    // Listen for a message
    bool     AcceptMessage(sock_t &clientSocketID, string &clientAddress);

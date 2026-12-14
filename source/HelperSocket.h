@@ -8,9 +8,9 @@ class HelperSocket : public Socket
 public:
    HelperSocket(Log *theLog, sock_t socketID, string fromAddress, string socketDescription);
 
-   string   GetFromAddress(void) { return is_FromAddress; };
+   [[nodiscard]] string   GetFromAddress(void) const { return is_FromAddress; };
 
 private:
-   string   is_FromAddress;
+   const string is_FromAddress;
 
 };

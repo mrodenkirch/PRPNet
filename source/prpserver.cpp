@@ -195,8 +195,7 @@ int   main(int argc, char *argv[])
    signal(SIGINT, SetQuitting);
    signal(SIGPIPE, SIG_IGN);
 
-   int lockFile;
-   lockFile = open("server.lock", O_WRONLY | O_CREAT | O_EXCL, 0600);
+   const int lockFile = open("server.lock", O_WRONLY | O_CREAT | O_EXCL, 0600);
    if (lockFile <= 0)
    {
       printf("Only one copy of the PRPNet server can be run from this folder at a time.\n");
@@ -222,7 +221,7 @@ int   main(int argc, char *argv[])
    
    serverHelper = ServerHelperFactory::GetServerHelper(gp_Globals, timerDBInterface);
 
-   if (abcFile.length() > 0)
+   if (!abcFile.empty())
       serverHelper->LoadABCFile(abcFile);
 
    serverHelper->UpdateCandidateGroupIds();

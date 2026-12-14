@@ -1,26 +1,22 @@
 #pragma once
 
+#include <utility>
+
 #include "Socket.h"
 
 class ClientSocket : public Socket
 {
 public:
-   ClientSocket(Log *theLog, string serverName, int32_t portID, string socketDescription);
+   ClientSocket(Log *theLog, string serverName, const int32_t portID, string socketDescription, const bool isMail = false)
+      : Socket(theLog, std::move(socketDescription), isMail), is_ServerName(std::move(serverName)), ii_PortID(portID) {};
 
-   bool     Open(string emailID, string userID, string machineID, string instanceID, string teamID);
+   [[nodiscard]] string   GetServerName() const { return is_ServerName; };
 
-   string   GetServerName(void) { return is_ServerName; };
+   [[nodiscard]] int32_t  GetPortID() const { return ii_PortID; }
 
-   string   GetServerVersion(void) { return is_ServerVersion; };
+protected:
+   bool     OpenClientSocket();
 
-   servertype_t  GetServerType(void) { return ii_ServerType; };
-
-   int32_t  GetPortID(void) { return ii_PortID; };
-
-private:
-   string   is_ServerName;
-   int32_t  ii_PortID;
-
-   string   is_ServerVersion;
-   servertype_t ii_ServerType;
+   const string   is_ServerName;
+   const int32_t  ii_PortID;
 };

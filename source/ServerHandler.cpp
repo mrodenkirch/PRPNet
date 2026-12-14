@@ -45,7 +45,7 @@ ServerHandler::ServerHandler(globals_t *globals, string serverConfiguration)
    is_ServerVersion = "";
 
    is_SaveWorkFileName = "work_" + is_WorkSuffix + ".save";
-   ip_Socket = new ClientSocket(ip_Log, is_ServerName.c_str(), ii_PortID, is_WorkSuffix.c_str());
+   ip_Socket = new PRPClientSocket(ip_Log, is_ServerName.c_str(), ii_PortID, is_WorkSuffix.c_str());
 
    Load();
 }
@@ -147,7 +147,7 @@ void  ServerHandler::ReturnWork(uint32_t quitOption)
 void  ServerHandler::Load(void)
 {
    FILE          *fp;
-   ClientSocket  *theSocket;
+   PRPClientSocket  *theSocket;
    Worker        *theWorker;
    char           line[2000];
    int32_t        portID = 0;
@@ -191,7 +191,7 @@ void  ServerHandler::Load(void)
       ip_Log->LogMessage("%s: server (%s) and port (%ld).  Attempting to notify correct server of work done.",
                          is_WorkSuffix.c_str(), is_ServerName.c_str(), ii_PortID);
 
-      theSocket = new ClientSocket(ip_Log, serverName, portID, is_WorkSuffix);
+      theSocket = new PRPClientSocket(ip_Log, serverName, portID, is_WorkSuffix);
 
       if (theSocket->Open(is_EmailID, is_UserID, is_MachineID, is_InstanceID, is_TeamID))
       {

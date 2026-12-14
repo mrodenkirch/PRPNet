@@ -6,7 +6,7 @@ class PrimeWorker : public Worker
 {
 public:
    PrimeWorker(Log *theLog, TestingProgramFactory *testingProgramFactory,
-               ClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix);;
+               PRPClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix);;
 
    bool     ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, double &seconds);
 

@@ -1,8 +1,9 @@
 #include "HelperSocket.h"
 
-HelperSocket::HelperSocket(Log *theLog, sock_t socketID, string fromAddress, string description) : Socket(theLog, description)
+#include <utility>
+
+HelperSocket::HelperSocket(Log *theLog, const sock_t socketID, string fromAddress, string socketDescription) : Socket(theLog, std::move(socketDescription)), is_FromAddress(std::move(fromAddress))
 {
    ib_IsOpen = true;
    ii_SocketID = socketID;
-   is_FromAddress = fromAddress;
 }

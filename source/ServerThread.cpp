@@ -37,17 +37,13 @@ DWORD WINAPI ServerThreadEntryPoint(LPVOID threadInfo)
 static void  *ServerThreadEntryPoint(void *threadInfo)
 #endif
 {
-   globals_t    *globals;
-   ServerSocket *serverSocket;
-   HelperSocket *helperSocket;
-   sock_t        clientSocketID;
-   int32_t       quitting, clientsConnected;
+   sock_t clientSocketID;
    string        clientAddress;
    char          socketDescription[50];
    HelperThread *helperThread;
 
-   globals = (globals_t *) threadInfo;
-   serverSocket = globals->p_ServerSocket;
+   auto *globals = static_cast<globals_t *>(threadInfo);
+   ServerSocket *serverSocket = globals->p_ServerSocket;
 
    serverSocket->Open();
 
@@ -56,8 +52,8 @@ static void  *ServerThreadEntryPoint(void *threadInfo)
       if (!serverSocket->AcceptMessage(clientSocketID, clientAddress))
          continue;
 
-      quitting = (int32_t) globals->p_Quitting->GetValueNoLock();
-      clientsConnected = (int32_t) globals->p_ClientCounter->GetValueNoLock();
+      const auto quitting = static_cast<int32_t>(globals->p_Quitting->GetValueNoLock());
+      const auto clientsConnected = static_cast<int32_t>(globals->p_ClientCounter->GetValueNoLock());
 
       // If quitting, then break out of the loop
       if (quitting > 0)
@@ -66,8 +62,8 @@ static void  *ServerThreadEntryPoint(void *threadInfo)
       // If this is a client, generate a thread to handle it
       if (clientSocketID)
       {
-         snprintf(socketDescription, 50, "%d", (int32_t) clientSocketID);
-         helperSocket = new HelperSocket(globals->p_Log, clientSocketID, clientAddress, socketDescription);
+         snprintf(socketDescription, 50, "%d", static_cast<int32_t>(clientSocketID));
+         auto *helperSocket = new HelperSocket(globals->p_Log, clientSocketID, clientAddress, socketDescription);
 
          if (clientsConnected >= globals->i_MaxClients)
          {
@@ -95,6 +91,6 @@ static void  *ServerThreadEntryPoint(void *threadInfo)
 #ifdef WIN32
    return 0;
 #else
-   pthread_exit(0);
+   pthread_exit(nullptr);
 #endif
 }

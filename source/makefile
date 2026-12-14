@@ -23,7 +23,7 @@ HTMLOBJECTS=HTMLGeneratorFactory.o $(patsubst %.cpp,%.o,$(wildcard *HTMLGenerato
 STATSOBJECTS=StatsUpdaterFactory.o $(patsubst %.cpp,%.o,$(wildcard *StatsUpdater.cpp))
 MAILOBJECTS=MailFactory.o $(patsubst %.cpp,%.o,$(wildcard *Mail.cpp))
 HELPEROBJECTS=ServerHelperFactory.o $(patsubst %.cpp,%.o,$(wildcard *ServerHelper.cpp))
-SOCKETOBJECTS=Socket.o ServerSocket.o MailSocket.o HelperSocket.o
+SOCKETOBJECTS=Socket.o ClientSocket.o ServerSocket.o MailSocket.o HelperSocket.o
 DBOBJECTS=DBInterface.o SQLStatement.o
 THREADOBJECTS=SharedMemoryItem.o ServerThread.o CandidateTestResult.o KeepAliveThread.o \
 	$(patsubst %.cpp,%.o,$(wildcard *WorkSender.cpp)) $(patsubst %.cpp,%.o,$(wildcard *WorkReceiver.cpp)) \
@@ -33,8 +33,8 @@ WORKEROBJECTS=ServerHandler.o $(patsubst %.cpp,%.o,$(wildcard *Worker.cpp))
 WORKUNITOBJECTS=WorkUnitTestFactory.o $(patsubst %.cpp,%.o,$(wildcard *WorkUnitTest.cpp))
 
 
-ADMINOBJECTS=prpadmin.o Log.o Socket.o ClientSocket.o ABCParser.o SharedMemoryItem.o
-CLIENTOBJECTS=prpclient.o Log.o Socket.o ClientSocket.o SharedMemoryItem.o \
+ADMINOBJECTS=prpadmin.o Log.o Socket.o ClientSocket.o PRPClientSocket.o ABCParser.o SharedMemoryItem.o
+CLIENTOBJECTS=prpclient.o Log.o Socket.o ClientSocket.o PRPClientSocket.o SharedMemoryItem.o \
    $(PROGRAMOBJECTS) $(WORKUNITOBJECTS) $(WORKEROBJECTS)
 SERVEROBJECTS=prpserver.o Log.o ABCParser.o LengthCalculator.o \
    $(DBOBJECTS) $(THREADOBJECTS) $(HTMLOBJECTS) $(STATSOBJECTS) $(SOCKETOBJECTS) $(HELPEROBJECTS) $(MAILOBJECTS)

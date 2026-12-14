@@ -4,7 +4,7 @@
 #include "DMDivisorWorkUnitTest.h"
 
 DMDivisorWorker::DMDivisorWorker(Log* theLog, TestingProgramFactory* testingProgramFactory,
-   ClientSocket* theSocket, int32_t maxWorkUnits, string workSuffix)
+   PRPClientSocket* theSocket, int32_t maxWorkUnits, string workSuffix)
    : Worker(theLog, testingProgramFactory, theSocket, maxWorkUnits, workSuffix)
 {
    ii_ServerType = ST_UNKNOWN;

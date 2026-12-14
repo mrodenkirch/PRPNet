@@ -1,23 +1,13 @@
 #include "ClientSocket.h"
 
-ClientSocket::ClientSocket(Log *theLog, string serverName, int32_t portID, string socketDescription)
-               : Socket(theLog, socketDescription)
-{
-   is_ServerName = serverName;
-   ii_PortID = portID;
-}
-
-bool     ClientSocket::Open(string emailID, string userID, string machineID, string instanceID, string teamID)
+bool     ClientSocket::OpenClientSocket()
 {
    struct sockaddr_in   sin;
-   uint32_t             addr;
-   char                *readBuf;
-   char                 serverVersion[50];
 
    if (ib_IsOpen)
       return true;
 
-   addr = GetAddress(is_ServerName);
+   const uint32_t addr = GetAddress(is_ServerName);
    if (!addr)
       return false;
 
@@ -35,9 +25,9 @@ bool     ClientSocket::Open(string emailID, string userID, string machineID, str
    memset(&sin, 0x00, sizeof(sin));
    sin.sin_family       = AF_INET;
    sin.sin_addr.s_addr  = addr;
-   sin.sin_port         = htons((unsigned short) ii_PortID);
+   sin.sin_port         = htons(static_cast<unsigned short>(ii_PortID));
 
-   if (connect(ii_SocketID, (struct sockaddr *) &sin, sizeof(sin)) != 0)
+   if (connect(ii_SocketID, reinterpret_cast<struct sockaddr *>(&sin), sizeof(sin)) != 0)
    {
       ip_Log->LogMessage("%s:%d connect to socket failed with error %d", is_ServerName.c_str(), ii_PortID, GetSocketError());
       Close();
@@ -45,29 +35,6 @@ bool     ClientSocket::Open(string emailID, string userID, string machineID, str
    }
 
    ib_IsOpen = true;
-
-   Send("FROM %s %s %s %s %s %s", PRPNET_VERSION, emailID.c_str(), machineID.c_str(), userID.c_str(), teamID.c_str(), instanceID.c_str());
-
-   // Verify that we have connected to the server
-   readBuf = Receive();
-
-   if (!readBuf || memcmp(readBuf, "Connected to server", 19))
-   {
-      if (readBuf && !memcmp(readBuf, "ERROR", 5))
-         ip_Log->LogMessage(readBuf);
-      else
-         ip_Log->LogMessage("Could not verify connection to %s.  Will try again later.", is_ServerName.c_str());
-      Close();
-      return false;
-   }
-
-   if (sscanf(readBuf, "Connected to server %s %d", serverVersion, &ii_ServerType) != 2)
-   {
-      ip_Log->LogMessage("Could not determine server type for %s.  Will try again later.", is_ServerName.c_str());
-      return false;
-   }
-   
-   is_ServerVersion = serverVersion;
 
    return true;
 }

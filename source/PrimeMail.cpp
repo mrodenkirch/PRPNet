@@ -8,8 +8,6 @@ PrimeMail::PrimeMail(const globals_t * const globals, const string &serverName, 
 
 void  PrimeMail::MailSpecialResults(void)
 {
-   SQLStatement *selectStatement;
-   SQLStatement *updateStatement;
    char     candidateName[NAME_LENGTH+1], emailID[ID_LENGTH+1];
    double   decimalLength;
    int64_t  testID = 0;
@@ -27,13 +25,13 @@ void  PrimeMail::MailSpecialResults(void)
                             " where CandidateName = ? " \
                             "   and TestId = ?";
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   auto *selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindSelectedColumn(candidateName, NAME_LENGTH);
    selectStatement->BindSelectedColumn(&decimalLength);
    selectStatement->BindSelectedColumn(&testID);
    selectStatement->BindSelectedColumn(emailID, ID_LENGTH);
 
-   updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
+   auto *updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
    updateStatement->BindInputParameter(candidateName, NAME_LENGTH, false);
    updateStatement->BindInputParameter(testID);
 
@@ -58,7 +56,7 @@ void  PrimeMail::MailSpecialResults(void)
 
 void  PrimeMail::MailLowWorkNotification(const int32_t daysLeft)
 {
-   const bool success = NewMessage(is_FromEmailID.c_str(), "PRPNet Running Dry");
+   const bool success = NewMessage(is_FromEmailID, "PRPNet Running Dry");
    if (success)
    {
       ip_Socket->StartBuffering();
@@ -74,8 +72,6 @@ void  PrimeMail::MailLowWorkNotification(const int32_t daysLeft)
 bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName,
                             const int64_t testID, const double decimalLength)
 {
-   SQLStatement *testStatment;
-   SQLStatement *srStatement;
    const char   *resultText;
    char     machineID[ID_LENGTH+1], instanceID[ID_LENGTH+1], whichTest[NAME_LENGTH+1];
    char     testedNumber[NAME_LENGTH+1];
@@ -101,26 +97,26 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
                                " where k = ? and b = ? and c = ? " \
                                "   and prpsAndPrimesFound = 0";
 
-   testStatment = new SQLStatement(ip_Log, ip_DBInterface, testResultSelect);
-   testStatment->BindInputParameter(candidateName, NAME_LENGTH);
-   testStatment->BindInputParameter(testID);
-   testStatment->BindSelectedColumn(&theK);
-   testStatment->BindSelectedColumn(&theB);
-   testStatment->BindSelectedColumn(&theC);
-   testStatment->BindSelectedColumn(machineID, ID_LENGTH);
-   testStatment->BindSelectedColumn(instanceID, ID_LENGTH);
-   testStatment->BindSelectedColumn(&testIndex);
-   testStatment->BindSelectedColumn(whichTest, NAME_LENGTH);
-   testStatment->BindSelectedColumn(testedNumber, NAME_LENGTH);
-   testStatment->BindSelectedColumn(&testResult);
-   testStatment->BindSelectedColumn(prpingProgram, NAME_LENGTH);
-   testStatment->BindSelectedColumn(provingProgram, NAME_LENGTH);
-   testStatment->BindSelectedColumn(&secondsForTest);
-   testStatment->BindSelectedColumn(&checkedGFNDivisibility);
+   auto *testStatement = new SQLStatement(ip_Log, ip_DBInterface, testResultSelect);
+   testStatement->BindInputParameter(candidateName, NAME_LENGTH);
+   testStatement->BindInputParameter(testID);
+   testStatement->BindSelectedColumn(&theK);
+   testStatement->BindSelectedColumn(&theB);
+   testStatement->BindSelectedColumn(&theC);
+   testStatement->BindSelectedColumn(machineID, ID_LENGTH);
+   testStatement->BindSelectedColumn(instanceID, ID_LENGTH);
+   testStatement->BindSelectedColumn(&testIndex);
+   testStatement->BindSelectedColumn(whichTest, NAME_LENGTH);
+   testStatement->BindSelectedColumn(testedNumber, NAME_LENGTH);
+   testStatement->BindSelectedColumn(&testResult);
+   testStatement->BindSelectedColumn(prpingProgram, NAME_LENGTH);
+   testStatement->BindSelectedColumn(provingProgram, NAME_LENGTH);
+   testStatement->BindSelectedColumn(&secondsForTest);
+   testStatement->BindSelectedColumn(&checkedGFNDivisibility);
 
-   if (!testStatment->FetchRow(false))
+   if (!testStatement->FetchRow(false))
    {
-      delete testStatment;
+      delete testStatement;
       return false;
    }
 
@@ -131,7 +127,7 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
 
    if (!NewMessage(toEmailID, "Candidate %s was found to be %s by PRPNet!", candidateName.c_str(), resultText))
    {
-      delete testStatment;
+      delete testStatement;
       return false;
    }
 
@@ -159,13 +155,13 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
                               provingProgram);
    }
 
-   if (is_ProjectName.length())
+   if (!is_ProjectName.empty())
       AppendLine(0, "If adding to the Prime Pages don't forget to include project \"%s\" in the credits.",
                  is_ProjectName.c_str());
 
    AppendGFNDivisibilityData(theB, theC, checkedGFNDivisibility, candidateName, testedNumber);
 
-   while (testStatment->FetchRow(false))
+   while (testStatement->FetchRow(false))
    {
       if (!strcmp(whichTest, TWIN_PREFIX))
       {
@@ -205,7 +201,7 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
       {
          AppendLine(2, "This prime eliminates k=%" PRIu64" for %s base %d", theK, (theC == 1 ? "Sierpinski" : "Riesel"), theB);
 
-         srStatement = new SQLStatement(ip_Log, ip_DBInterface, srStatSelect);
+         auto *srStatement = new SQLStatement(ip_Log, ip_DBInterface, srStatSelect);
          srStatement->BindInputParameter(theK);
          srStatement->BindInputParameter(theB);
          srStatement->BindInputParameter(theC);
@@ -230,7 +226,7 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
 
    SendMessage();
 
-   delete testStatment;
+   delete testStatement;
 
    return true;
 }
@@ -239,8 +235,6 @@ void  PrimeMail::AppendGFNDivisibilityData(const int32_t theB, const int64_t the
                                            const int32_t checkedGFNDivisibility,
                                            const string &candidateName, const string &testedNumber)
 {
-   SQLStatement *gfnStatement;
-   bool     foundGFNDivisor;
    char     gfn[50];
    const string gfnDivisorSelect = "select GFN from CandidateGFNDivisor " \
                                    " where CandidateName = ? " \
@@ -251,12 +245,12 @@ void  PrimeMail::AppendGFNDivisibilityData(const int32_t theB, const int64_t the
 
    if (checkedGFNDivisibility)
    {
-      gfnStatement = new SQLStatement(ip_Log, ip_DBInterface, gfnDivisorSelect);
+      auto *gfnStatement = new SQLStatement(ip_Log, ip_DBInterface, gfnDivisorSelect);
       gfnStatement->BindInputParameter(candidateName, NAME_LENGTH);
       gfnStatement->BindInputParameter(testedNumber, NAME_LENGTH);
       gfnStatement->BindSelectedColumn(gfn, sizeof(gfn));
 
-      foundGFNDivisor = false;
+      bool foundGFNDivisor = false;
       if (gfnStatement->FetchRow(false))
       {
          if (!foundGFNDivisor)

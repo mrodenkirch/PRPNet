@@ -2,16 +2,16 @@
 
 #ifndef WIN32
 #include <netinet/tcp.h>
+
+#include <utility>
 #endif
 
 #define TEMP_BUFFER_SIZE    4000
 #define SEND_BUFFER_SIZE    4000
 #define READ_BUFFER_SIZE   10000
 
-Socket::Socket(Log *theLog, string socketDescription, const bool isMail) : ib_IsMail(isMail)
+Socket::Socket(Log *theLog, string socketDescription, const bool isMail) : ip_Log(theLog), ib_IsMail(isMail), is_SocketDescription(std::move(socketDescription))
 {
-   ip_Log = theLog;
-
    ib_IsOpen = false;
    ib_IsReadBuffering = false;
    ib_IsSendBuffering = false;
@@ -30,8 +30,6 @@ Socket::Socket(Log *theLog, string socketDescription, const bool isMail) : ib_Is
    is_ReadBuffer[0] = 0;
 
    ib_AutoNewLine = true;
-
-   is_SocketDescription = socketDescription;
 }
 
 Socket::~Socket()
@@ -52,7 +50,7 @@ SharedMemoryItem  *Socket::GetThreadWaiter(void)
 {
    char   id[10];
 
-   snprintf(id, 10, "TW %d", (int32_t) ii_SocketID);
+   snprintf(id, 10, "TW %d", static_cast<int32_t>(ii_SocketID));
 
    if (!ip_ThreadWaiter)
       ip_ThreadWaiter = new SharedMemoryItem(id);
@@ -70,7 +68,7 @@ void  Socket::Close()
    closesocket(ii_SocketID);
 
    ClearBuffer();
-   ib_IsOpen = 0;
+   ib_IsOpen = false;
 }
 
 void  Socket::ClearBuffer()
@@ -83,16 +81,13 @@ void  Socket::ClearBuffer()
    ii_SendMessageSize = 0;
 }
 
-int32_t  Socket::GetAddress(string serverName)
+int32_t  Socket::GetAddress(const string& serverName)
 {
    uint32_t        addr;
-   struct hostent *hp;
-   int             host_alias;
-   int             i;
 
-   if ((int) (addr = inet_addr(serverName.c_str())) == -1)
+   if (static_cast<int>(addr = inet_addr(serverName.c_str())) == -1)
    {
-      hp = gethostbyname(serverName.c_str());
+      const struct hostent *hp = gethostbyname(serverName.c_str());
       if (!hp)
       {
          perror("gethostbyname");
@@ -104,12 +99,12 @@ int32_t  Socket::GetAddress(string serverName)
          return 0;
       }
 
-      host_alias = 0;
-      for (i=0; hp->h_addr_list[i]; i++)
+      int host_alias = 0;
+      for (int i = 0; hp->h_addr_list[i]; i++)
          if (i > 0)
             host_alias = rand() % i;
 
-      memcpy((void *) &addr, (void *) hp->h_addr_list[host_alias], sizeof(addr));
+      memcpy(&addr, hp->h_addr_list[host_alias], sizeof(addr));
    }
 
    return addr;
@@ -120,12 +115,10 @@ int32_t  Socket::GetAddress(string serverName)
 // after the \n.
 char    *Socket::GetNextMessageFromReadBuffer(void)
 {
-   char *pos;
-
    strcpy(is_TempReadBuffer, is_ReadBuffer);
 
    // Each part of the message is terminated with a \n
-   pos = strchr(is_ReadBuffer, '\n');
+   const char *pos = strchr(is_ReadBuffer, '\n');
 
    if (!pos)
    {
@@ -165,12 +158,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
 {
    struct timeval tv;
    fd_set   readfds, errorfds;
-   time_t   theTime;
-   int32_t  rc, noSelectCount;
-   bool     quit;
-   bool     clientDisconnected;
-   int32_t  totalBytesReceived;
-   char    *ptr;
+   int32_t  rc;
 
    if (!ib_IsOpen)
       return nullptr;
@@ -178,17 +166,18 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
    if (ib_IsReadBuffering)
       return GetNextMessageFromReadBuffer();
 
-   theTime = time(nullptr);
+   time_t theTime = time(nullptr);
 
-   totalBytesReceived = 0;
+   int32_t totalBytesReceived = 0;
    is_ReadBuffer[0] = 0;
    is_TempSendBuffer[0] = 0;
-   noSelectCount = 0;
+   int32_t noSelectCount = 0;
 
    tv.tv_sec = 0;
    tv.tv_usec = 1;
 
-   clientDisconnected = quit = false;
+   bool clientDisconnected = false;
+   bool quit = false;
    while (!quit)
    {
       noSelectCount = 0;
@@ -258,7 +247,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
             if (rc + totalBytesReceived > ii_ReadBufferSize)
             {
                ii_ReadBufferSize += READ_BUFFER_SIZE;
-               ptr = new char[ii_ReadBufferSize];
+               const auto ptr = new char[ii_ReadBufferSize];
 
                strcpy(ptr, is_ReadBuffer);
                delete [] is_ReadBuffer;
@@ -296,8 +285,6 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
 // Format a string and either send it across the socket or buffer it
 bool     Socket::Send(const char* fmt, ...)
 {
-   bool     didSend;
-   int32_t  messageSize;
    va_list  args;
 
    va_start(args, fmt);
@@ -311,8 +298,8 @@ bool     Socket::Send(const char* fmt, ...)
 
    if (ib_IsSendBuffering)
    {
-      didSend = true;
-      messageSize = (int32_t) strlen(is_TempSendBuffer);
+      bool didSend = true;
+      const auto messageSize = static_cast<int32_t>(strlen(is_TempSendBuffer));
 
       if (ii_SendMessageSize + messageSize > SEND_BUFFER_SIZE)
          didSend = SendBuffer(is_SendBuffer);
@@ -327,7 +314,7 @@ bool     Socket::Send(const char* fmt, ...)
    return SendBuffer(is_TempSendBuffer);
 }
 
-void     Socket::SendNewLine(void)
+void     Socket::SendNewLine(void) const
 {
    if (ib_IsMail && ib_IsSendBuffering)
    {
@@ -350,22 +337,20 @@ bool     Socket::SendBuffer(void)
 }
 
 // Send a buffer of data across the socket
-bool     Socket::SendBuffer(char *buffer)
+bool     Socket::SendBuffer(char *theBuffer)
 {
-   char    *ptr;
    bool     haveError = false;
-   int32_t  bytesSent;
 
    if (!ib_IsOpen)
       return false;
 
-   if (!strlen(buffer))
+   if (!strlen(theBuffer))
       return true;
 
-   ptr = buffer;
-   while ((ptr != buffer+strlen(buffer)) && !haveError)
+   const char *ptr = theBuffer;
+   while ((ptr != theBuffer+strlen(theBuffer)) && !haveError)
    {
-      bytesSent = send(ii_SocketID, ptr, (int32_t) strlen(ptr), 0);
+      int32_t bytesSent = send(ii_SocketID, ptr, static_cast<int32_t>(strlen(ptr)), 0);
       if (bytesSent == -1)
       {
          if (GetSocketError() == BLOCKING_ERROR)
@@ -377,7 +362,7 @@ bool     Socket::SendBuffer(char *buffer)
          ptr += bytesSent;
    }
 
-   *buffer = 0;
+   *theBuffer = 0;
    ii_SendMessageSize = 0;
 
    return !haveError;

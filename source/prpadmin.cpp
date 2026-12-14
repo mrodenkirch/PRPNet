@@ -14,7 +14,7 @@
 #endif
 
 #include "Log.h"
-#include "ClientSocket.h"
+#include "PRPClientSocket.h"
 
 #define  RECORDS_PER_CONFIRM  100
 
@@ -26,7 +26,7 @@ static debuglevel_t g_DebugLevel;
 static char       g_Password[100];
 static uint32_t   g_Quit;
 static Log       *g_Log;
-static ClientSocket *g_Socket;
+static PRPClientSocket *g_Socket;
 
 // procedure declarations
 static void     AdminMenu(void);
@@ -342,7 +342,7 @@ bool     OpenAdminSocket(void)
    const string instanceID = "admin_instance";
    const string teamID = "admin_team";
 
-   g_Socket = new ClientSocket(g_Log, g_ServerName, g_PortID, "admin");
+   g_Socket = new PRPClientSocket(g_Log, g_ServerName, g_PortID, "admin");
 
    if (g_Socket->Open(g_EmailID, userID, machineID, instanceID, teamID))
       return true;

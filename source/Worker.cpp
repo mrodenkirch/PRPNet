@@ -5,7 +5,7 @@
 #include "WorkUnitTest.h"
 
 Worker::Worker(Log *theLog, TestingProgramFactory *testingProgramFactory,
-               ClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix)
+               PRPClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix)
 {
    ip_Log = theLog;
    ip_Socket = theSocket;
@@ -154,9 +154,9 @@ bool  Worker::HaveInProgressTest(void)
    return false;
 }
 
-void  Worker::ReturnWork(uint32_t returnOption, ClientSocket *theSocket)
+void  Worker::ReturnWork(uint32_t returnOption, PRPClientSocket *theSocket)
 {
-   ClientSocket *temp;
+   PRPClientSocket *temp;
 
    temp = ip_Socket;
    ip_Socket = theSocket;

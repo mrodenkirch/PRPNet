@@ -1,20 +1,19 @@
 #pragma once
 
 #include "defs.h"
-#include "Socket.h"
+#include "ClientSocket.h"
 
-class MailSocket : public Socket
+#include <utility>
+
+class MailSocket : public ClientSocket
 {
 public:
-   MailSocket(Log *theLog, string serverName, int32_t portID, string emailID);
+   MailSocket(Log *theLog, string serverName, const int32_t portID, string emailID) :
+      ClientSocket(theLog, std::move(serverName), portID, "mail", true),
+      is_EmailID(std::move(emailID)) {};
 
-   bool     Open(void);
-
-   void     AppendNewLine(void);
+   bool     Open() { return OpenClientSocket(); };
 
 private:
-   const string     is_ServerName;
-   const int32_t    ii_PortID;
-
    const string     is_EmailID;
 };

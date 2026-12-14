@@ -8,7 +8,7 @@
 
 #include "Log.h"
 #include "Socket.h"
-#include "ClientSocket.h"
+#include "PRPClientSocket.h"
 #include "TestingProgramFactory.h"
 #include "WorkUnitTestFactory.h"
 #include "workunit.h"
@@ -24,7 +24,7 @@ class Worker
 {
 public:
    Worker(Log *theLog, TestingProgramFactory *testingProgramFactory,
-          ClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix);
+          PRPClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix);
 
    virtual ~Worker();
 
@@ -34,7 +34,7 @@ public:
    // Process another work unit
    virtual bool ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, double &seconds) { return false; };
 
-   void     ReturnWork(uint32_t returnOption, ClientSocket *theSocket);
+   void     ReturnWork(uint32_t returnOption, PRPClientSocket *theSocket);
 
    virtual bool GetWork(void) { return false; };
    virtual void ReturnWork(uint32_t returnOption) {};
@@ -50,7 +50,7 @@ public:
 
 protected:
    Log     *ip_Log;
-   ClientSocket *ip_Socket;
+   PRPClientSocket *ip_Socket;
    TestingProgramFactory *ip_TestingProgramFactory;
    WorkUnitTestFactory *ip_WorkUnitTestFactory;
 

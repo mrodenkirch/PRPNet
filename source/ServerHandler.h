@@ -7,7 +7,7 @@
 #include <ctime>
 
 #include "client.h"
-#include "ClientSocket.h"
+#include "PRPClientSocket.h"
 #include "TestingProgramFactory.h"
 #include "Worker.h"
 
@@ -42,7 +42,7 @@ public:
    bool     ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly);
 
 protected:
-   ClientSocket *ip_Socket;
+   PRPClientSocket *ip_Socket;
    TestingProgramFactory *ip_TestingProgramFactory;
    Log     *ip_Log;
    Worker  *ip_Worker;
@@ -68,7 +68,7 @@ protected:
    int32_t  ii_CompletedWorkUnits;
 
    bool     GetWork(Socket *theSocket);
-   void     ReturnWork(ClientSocket *theSocket, uint32_t returnOption);
+   void     ReturnWork(PRPClientSocket *theSocket, uint32_t returnOption);
    Worker  *AllocateWorker(servertype_t serverType);
 
    void     Load(void);
