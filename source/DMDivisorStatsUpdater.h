@@ -1,6 +1,4 @@
-#ifndef _DMDivisorStatsUpdater_
-
-#define _DMDivisorStatsUpdater_
+#pragma once
 
 #include "StatsUpdater.h"
 
@@ -30,5 +28,3 @@ protected:
    virtual bool   RollupTeamStats(void) { return false; };
 };
 
-
-#endif // #ifndef _DMDivisorStatsUpdater_

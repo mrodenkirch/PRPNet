@@ -1,6 +1,4 @@
-#ifndef _PrimeHTMLGenerator_
-
-#define _PrimeHTMLGenerator_
+#pragma once
 
 #include <string>
 #include "HTMLGenerator.h"
@@ -36,5 +34,3 @@ protected:
 
    void     SendLinks() override;
 };
-
-#endif // #ifndef _PrimeHTMLGenerator_

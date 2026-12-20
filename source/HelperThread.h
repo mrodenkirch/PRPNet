@@ -1,6 +1,4 @@
-#ifndef _HelperThread_
-
-#define _HelperThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -44,5 +42,3 @@ protected:
    void           AdminStatsUpdate(bool userStats);
    virtual void   ProcessRequest(string theMessage) {};
 };
-
-#endif // #ifndef _HelperThread_

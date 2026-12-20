@@ -1,6 +1,4 @@
-#ifndef _SophieGermainWorkUnitTest_
-
-#define _SophieGermainWorkUnitTest_
+#pragma once
 
 #include "PrimeWorkUnitTest.h"
 
@@ -19,5 +17,3 @@ private:
 
    sgtype_t isg_Type;
 };
-
-#endif // #ifndef _SophieGermainWorkUnitTest_

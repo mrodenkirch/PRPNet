@@ -1,6 +1,4 @@
-#ifndef _PrimeServerHelper_
-
-#define _PrimeServerHelper_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -25,5 +23,3 @@ public:
 
    void     UpdateCandidateGroupIds(void);
 };
-
-#endif // #ifndef _PrimeServerHelper_

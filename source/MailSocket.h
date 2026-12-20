@@ -1,6 +1,4 @@
-#ifndef _MailSocket_
-
-#define _MailSocket_
+#pragma once
 
 #include "defs.h"
 #include "Socket.h"
@@ -20,5 +18,3 @@ private:
 
    const string     is_EmailID;
 };
-
-#endif // #ifndef _MailSocket_

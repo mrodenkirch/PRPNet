@@ -1,6 +1,4 @@
-#ifndef _DMDivisorHelperThread_
-
-#define _DMDivisorHelperThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -18,5 +16,3 @@ protected:
    void        ProcessRequest(string theMessage);
    void        ExpireWorkunitTest(void);
 };
-
-#endif // #ifndef _DMDivisorHelperThread_

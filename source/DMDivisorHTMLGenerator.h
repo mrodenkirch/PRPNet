@@ -1,6 +1,4 @@
-#ifndef _DMDivisorHTMLGenerator_
-
-#define _DMDivisorHTMLGenerator_
+#pragma once
 
 #include "HTMLGenerator.h"
 #include "DMDivisorServerHelper.h"
@@ -26,5 +24,3 @@ private:
    void     ConvertToScientificNotation(int32_t n, int64_t valueInt, string& valueStr);
 };
 
-
-#endif // #ifndef _DMDivisorHTMLGenerator_

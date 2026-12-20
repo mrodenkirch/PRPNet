@@ -1,6 +1,4 @@
-#ifndef _PrimeWorkUnitTest_
-
-#define _PrimeWorkUnitTest_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -62,5 +60,3 @@ private:
    testresult_t   DoPrimalityTest(void);
    testresult_t   CheckForGFNDivisibility(void);
 };
-
-#endif // #ifndef _PrimeWorkUnitTest_

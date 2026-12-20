@@ -1,6 +1,4 @@
-#ifndef _CycloProgram_
-
-#define _CycloProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -21,5 +19,3 @@ public:
 private:
    testresult_t   ParseTestResults(testtype_t testType);
 };
-
-#endif // #ifndef _CycloProgram_

@@ -1,6 +1,4 @@
-#ifndef _DMDivisorWorkUnitTest_
-
-#define _DMDivisorWorkUnitTest_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -40,5 +38,3 @@ protected:
 private:
    dmdivisor_t* ip_FirstDMDivisor;
 };
-
-#endif // #ifndef _DMDivisorWorkUnitTest_

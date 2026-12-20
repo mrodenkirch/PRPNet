@@ -1,6 +1,4 @@
-#ifndef _WorkSender_
-
-#define _WorkSender_
+#pragma once
 
 #include <string>
 #include "defs.h"
@@ -40,5 +38,3 @@ protected:
 
    void        SendGreeting(string fileName);
 };
-
-#endif // #ifdef _WorkSender_

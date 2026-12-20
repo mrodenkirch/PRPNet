@@ -1,6 +1,4 @@
-#ifndef _WORKUNIT_
-
-#define _WORKUNIT_
+#pragma once
 
 class WorkUnitTest;
 
@@ -23,5 +21,3 @@ typedef struct workunit_t
    WorkUnitTest *m_FirstWorkUnitTest;
    struct workunit_t   *m_NextWorkUnit;
 } workunit_t;
-
-#endif // _WORKUNIT_

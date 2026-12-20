@@ -1,6 +1,4 @@
-#ifndef _client_
-
-#define _client_
+#pragma once
 
 #include "defs.h"
 #include "Log.h"
@@ -23,5 +21,3 @@ typedef struct
    string   s_InstanceID;
    string   s_TeamID;
 } globals_t;
-
-#endif // #ifndef _client_

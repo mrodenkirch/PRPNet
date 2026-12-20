@@ -1,6 +1,4 @@
-#ifndef _GFNDivisorWorkUnitTest_
-
-#define _GFNDivisorWorkUnitTest_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -40,5 +38,3 @@ protected:
    gfndivisor_t* ip_FirstGFNDivisor;
 private:
 };
-
-#endif // #ifndef _GFNDivisorWorkUnitTest_

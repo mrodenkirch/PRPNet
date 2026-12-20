@@ -1,6 +1,4 @@
-#ifndef _GeneferProgram_
-
-#define _GeneferProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -33,5 +31,3 @@ private:
 
    int32_t     ii_RunIndex[MAX_GENEFERS];
 };
-
-#endif // #ifndef _GeneferProgram_

@@ -1,6 +1,4 @@
-#ifndef _HelperSocket_
-
-#define _HelperSocket_
+#pragma once
 
 #include "defs.h"
 #include "Socket.h"
@@ -16,5 +14,3 @@ private:
    string   is_FromAddress;
 
 };
-
-#endif // #ifndef _HelperSocket_

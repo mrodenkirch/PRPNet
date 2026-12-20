@@ -1,6 +1,4 @@
-#ifndef _WorkSocket_
-
-#define _WorkSocket_
+#pragma once
 
 #include "Socket.h"
 
@@ -26,5 +24,3 @@ private:
    string   is_ServerVersion;
    int32_t  ii_ServerType;
 };
-
-#endif // #ifndef _WorkSocket_

@@ -1,6 +1,4 @@
-#ifndef _KeepAliveThread_
-
-#define _KeepAliveThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -21,5 +19,3 @@ private:
    static DWORD WINAPI EntryPoint(LPVOID threadInfo);
 #endif
 };
-
-#endif // #ifndef _KeepAliveThread_

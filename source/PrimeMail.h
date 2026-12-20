@@ -1,6 +1,4 @@
-#ifndef _PrimeMail_
-
-#define _PrimeMail_
+#pragma once
 
 #include "Mail.h"
 
@@ -22,5 +20,3 @@ private:
                                       const string &testedNumber);
 
 };
-
-#endif // #ifndef _PrimeMail_

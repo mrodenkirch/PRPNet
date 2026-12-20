@@ -1,6 +1,4 @@
-#ifndef _Socket_
-
-#define _Socket_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -119,5 +117,3 @@ protected:
    // This allows multiple threads to use the same socket
    SharedMemoryItem *ip_ThreadWaiter;
 };
-
-#endif // #ifndef _Socket_

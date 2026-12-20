@@ -1,6 +1,4 @@
-#ifndef _GFNDivisorServerHelper_
-
-#define _GFNDivisorServerHelper_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -23,5 +21,3 @@ public:
 
    void     LoadABCFile(string abcFile) {};
 };
-
-#endif // #ifndef _GFNDivisorServerHelper_

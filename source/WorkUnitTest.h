@@ -1,6 +1,4 @@
-#ifndef _WorkUnitTest_
-
-#define _WorkUnitTest_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -63,5 +61,3 @@ protected:
    WorkUnitTest          *ip_NextWorkUnitTest;
    TestingProgramFactory *ip_TestingProgramFactory;
 };
-
-#endif // #ifndef _WorkUnitTest_

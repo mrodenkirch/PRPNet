@@ -1,6 +1,4 @@
-#ifndef _GFNDProgram_
-
-#define _GFNDProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -30,5 +28,3 @@ private:
 
    string         is_ProgramName;
 };
-
-#endif // #ifndef _GFNDProgram_

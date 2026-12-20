@@ -1,6 +1,4 @@
-#ifndef _DMDivisorWorkSender_
-
-#define _DMDivisorWorkSender_
+#pragma once
 
 #include <string>
 #include "WorkSender.h"
@@ -21,5 +19,3 @@ private:
    bool        ReserveRange(int32_t n, int64_t kMin, int64_t kMax);
    bool        SendWork(int32_t n, int64_t kMin, int64_t kMax);
 };
-
-#endif // #ifdef _DMDivisorWorkSender_

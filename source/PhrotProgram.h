@@ -1,6 +1,4 @@
-#ifndef _PhrotProgram_
-
-#define _PhrotProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -21,5 +19,3 @@ public:
 private:
    testresult_t   ParseTestResults(testtype_t testType);
 };
-
-#endif // #ifndef _PhrotProgram_

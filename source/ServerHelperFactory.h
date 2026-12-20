@@ -1,6 +1,4 @@
-#ifndef _ServerHelperFactory_
-
-#define _ServerHelperFactory_
+#pragma once
 
 #include "defs.h"
 #include "ServerHelper.h"
@@ -11,5 +9,3 @@ class ServerHelperFactory
 public:
    static ServerHelper   *GetServerHelper(globals_t *globals, DBInterface *dbInterface);
 };
-
-#endif // #ifndef _ServerHelperFactory_

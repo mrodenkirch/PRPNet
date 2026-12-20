@@ -1,6 +1,4 @@
-#ifndef _TestingProgram_
-
-#define _TestingProgram_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -111,5 +109,3 @@ protected:
 
    gfndivisor_t      *ip_FirstGFNDivisor;
 };
-
-#endif // #ifndef _TestingProgram_

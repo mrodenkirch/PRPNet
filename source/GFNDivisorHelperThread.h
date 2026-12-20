@@ -1,6 +1,4 @@
-#ifndef _GFNDivisorHelperThread_
-
-#define _GFNDivisorHelperThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -18,5 +16,3 @@ protected:
    void        ProcessRequest(string theMessage);
    void        ExpireWorkunitTest(void);
 };
-
-#endif // #ifndef _GFNDivisorHelperThread_

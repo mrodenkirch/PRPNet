@@ -1,6 +1,4 @@
-#ifndef _SierpinskiRieselHTML_
-
-#define _SierpinskiRieselHTML_
+#pragma once
 
 #include "PrimeHTMLGenerator.h"
 
@@ -12,5 +10,3 @@ public:
 private:
    void     ServerStats(void);
 };
-
-#endif // #ifndef _SierpinskiRieselHTML_

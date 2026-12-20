@@ -1,6 +1,4 @@
-#ifndef _DMDivisorWorkReceiver_
-
-#define _DMDivisorWorkReceiver_
+#pragma once
 
 #include "WorkReceiver.h"
 
@@ -32,5 +30,3 @@ private:
    char     ic_Program[50];
    char     ic_ProgramVersion[50];
 };
-
-#endif // #ifndef _DMDivisorWorkReceiver_

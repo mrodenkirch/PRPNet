@@ -1,6 +1,4 @@
-#ifndef _dmdivisor_
-
-#define _dmdivisor_
+#pragma once
 
 typedef struct
 {
@@ -9,5 +7,3 @@ typedef struct
    uint64_t    k;
    char        s_Divisor[100];
 } dmdivisor_t;
-
-#endif // #ifndef _dmdivisor_

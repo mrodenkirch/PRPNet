@@ -1,6 +1,4 @@
-#ifndef _SimplePrimeHTML_
-
-#define _SimplePrimeHTML_
+#pragma once
 
 #include "PrimeHTMLGenerator.h"
 
@@ -16,5 +14,3 @@ private:
 
    const sss_t    summarizedBy;
 };
-
-#endif // #ifndef _SimplePrimeHTML_

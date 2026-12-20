@@ -1,6 +1,4 @@
-#ifndef _PFGWProgram_
-
-#define _PFGWProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -29,5 +27,3 @@ private:
 
    void        DetermineDecimalLength(void);
 };
-
-#endif // #ifndef _PFGWProgram_

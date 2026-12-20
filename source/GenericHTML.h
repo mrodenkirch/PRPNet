@@ -1,6 +1,4 @@
-#ifndef _GenericHTML_
-
-#define _GenericHTML_
+#pragma once
 
 #include "PrimeHTMLGenerator.h"
 
@@ -14,5 +12,3 @@ public:
 private:
    void     ServerStatsHeader() const;
 };
-
-#endif // #ifndef _GenericHTML_

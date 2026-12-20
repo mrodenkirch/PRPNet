@@ -1,6 +1,4 @@
-#ifndef _ServerThread_
-
-#define _ServerThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -14,5 +12,3 @@ public:
 private:
 
 };
-
-#endif // #ifndef _ServerThread_

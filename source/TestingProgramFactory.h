@@ -1,6 +1,4 @@
-#ifndef _TestingProgramFactory_
-
-#define _TestingProgramFactory_
+#pragma once
 
 #include "Log.h"
 #include "Socket.h"
@@ -52,5 +50,3 @@ private:
    GFNDivisorProgram *ip_GFNDivisorProgram;
    DMDivisorProgram  *ip_DMDivisorProgram;
 };
-
-#endif // #ifndef _TestingProgramFactory_

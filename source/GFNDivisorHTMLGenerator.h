@@ -1,6 +1,4 @@
-#ifndef _GFNDivisorHTMLGenerator_
-
-#define _GFNDivisorHTMLGenerator_
+#pragma once
 
 #include "HTMLGenerator.h"
 #include "GFNDivisorServerHelper.h"
@@ -26,5 +24,3 @@ private:
    void     ConvertToScientificNotation(int64_t valueInt, string& valueStr);
 };
 
-
-#endif // #ifndef _GFNDivisorHTMLGenerator_

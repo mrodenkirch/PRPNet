@@ -1,6 +1,4 @@
-#ifndef _LLRProgram_
-
-#define _LLRProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -23,5 +21,3 @@ private:
 
    testresult_t   ParseTestResults(testtype_t testType);
 };
-
-#endif // #ifndef _LLRProgram_

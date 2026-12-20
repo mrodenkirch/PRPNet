@@ -1,6 +1,4 @@
-#ifndef _server_
-
-#define _server_
+#pragma once
 
 #include "defs.h"
 #include "Log.h"
@@ -71,5 +69,3 @@ typedef struct
    bool     b_NoExpire;
    bool     b_NoNewWork;
 } globals_t;
-
-#endif // #ifndef _server_
