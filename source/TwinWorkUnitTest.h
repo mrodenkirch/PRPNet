@@ -1,6 +1,4 @@
-#ifndef _TwinWorkUnitTest_
-
-#define _TwinWorkUnitTest_
+#pragma once
 
 #include "PrimeWorkUnitTest.h"
 
@@ -16,5 +14,3 @@ private:
    void     LogMessage(WorkUnitTest *masterWorkUnit);
    string   GetResultPrefix(void) { return TWIN_PREFIX; };
 };
-
-#endif // #ifndef _TwinWorkUnitTest_

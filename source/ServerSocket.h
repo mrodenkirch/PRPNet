@@ -1,6 +1,4 @@
-#ifndef _ServerSocket_
-
-#define _ServerSocket_
+#pragma once
 
 #include "defs.h"
 #include "Socket.h"
@@ -19,5 +17,3 @@ public:
 private:
    int32_t  ii_PortID;
 };
-
-#endif // #ifndef _ServerSocket_

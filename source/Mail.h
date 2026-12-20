@@ -1,6 +1,4 @@
-#ifndef _Mail_
-
-#define _Mail_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -64,5 +62,3 @@ private:
 
    bool     ib_SMTPVerification;
 };
-
-#endif // #ifndef _Mail_

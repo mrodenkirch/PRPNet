@@ -1,6 +1,4 @@
-#ifndef _CandidateTestResult_
-
-#define _CandidateTestResult_
+#pragma once
 
 #include "defs.h"
 #include "DBInterface.h"
@@ -80,5 +78,3 @@ private:
                                        string prover, string residue, string doubleCheck,
                                        string inResidue, string form);
 };
-
-#endif // #ifndef _CandidateTestResult_

@@ -1,6 +1,4 @@
-#ifndef _DMDivisorWorker_
-
-#define _DMDivisorWorker_
+#pragma once
 
 #include "Worker.h"
 
@@ -32,5 +30,3 @@ private:
    int32_t  ii_ServerType;
    string   is_ServerVersion;
 };
-
-#endif // #ifndef _DMDivisorWorker_

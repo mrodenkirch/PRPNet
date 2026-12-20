@@ -1,6 +1,4 @@
-#ifndef _StatsUpdater_
-
-#define _StatsUpdater_
+#pragma once
 
 #include "defs.h"
 #include "DBInterface.h"
@@ -33,5 +31,3 @@ protected:
    virtual bool   RollupUserTeamStats(void) { return false; };
    virtual bool   RollupTeamStats(void) { return false; };
 };
-
-#endif // #ifndef _StatsUpdater_

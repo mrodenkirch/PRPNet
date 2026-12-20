@@ -1,11 +1,7 @@
-#ifndef _gfn_
-
-#define _gfn_
+#pragma once
 
 typedef struct
 {
    void    *m_NextGFN;
    string   s_Divisor;
 } gfn_t;
-
-#endif // #ifndef _gfn_

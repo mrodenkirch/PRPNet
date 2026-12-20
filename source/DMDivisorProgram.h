@@ -1,6 +1,4 @@
-#ifndef _DMDProgram_
-
-#define _DMDProgram_
+#pragma once
 
 #include "TestingProgram.h"
 #include "dmdivisor.h"
@@ -35,5 +33,3 @@ private:
    string         is_ProgramName;
    dmdivisor_t   *ip_FirstDMDivisor;
 };
-
-#endif // #ifndef _DMDProgram_

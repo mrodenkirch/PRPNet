@@ -1,6 +1,4 @@
-#ifndef _Candidate_
-
-#define _Candidate_
+#pragma once
 
 #include "Mail.h"
 #include "Socket.h"
@@ -188,5 +186,3 @@ private:
    // This is a list of GFN divisors
    gfn_t    *m_FirstGFN;
 };
-
-#endif // #ifndef _Candidate_

@@ -1,6 +1,4 @@
-#ifndef _ABCParser_
-
-#define _ABCParser_
+#pragma once
 
 #include "Socket.h"
 
@@ -100,5 +98,3 @@ private:
 
    bool             ParseCandidateLine(const string abcLine);
 };
-
-#endif // #ifndef _ABCParser_

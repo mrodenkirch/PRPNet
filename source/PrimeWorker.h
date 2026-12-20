@@ -1,6 +1,4 @@
-#ifndef _PrimeWorker_
-
-#define _PrimeWorker_
+#pragma once
 
 #include "Worker.h"
 
@@ -34,5 +32,3 @@ private:
    int32_t  ii_ServerType;
    string   is_ServerVersion;
 };
-
-#endif // #ifndef _PrimeWorker_

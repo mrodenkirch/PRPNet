@@ -1,6 +1,4 @@
-#ifndef _DMDivisorServerHelper_
-
-#define _DMDivisorServerHelper_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -23,5 +21,3 @@ public:
 
    void     LoadABCFile(string abcFile) {};
 };
-
-#endif // #ifndef _DMDivisorServerHelper_

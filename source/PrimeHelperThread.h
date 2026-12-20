@@ -1,6 +1,4 @@
-#ifndef _PrimeHelperThread_
-
-#define _PrimeHelperThread_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -20,5 +18,3 @@ protected:
    void        ExpireWorkunitTest(void);
    void        DeleteData(void);
 };
-
-#endif // #ifndef _PrimeHelperThread_

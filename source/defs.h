@@ -4,9 +4,7 @@
 #include <crtdbg.h>
 #endif
 
-#ifndef _defs_
-
-#define _defs_
+#pragma once
 
 #define PRPNET_VERSION "6.0.0"
 
@@ -130,5 +128,3 @@ inline void  StripCRLF(char *string)
       x--;
    }
 }
-
-#endif // _defs_

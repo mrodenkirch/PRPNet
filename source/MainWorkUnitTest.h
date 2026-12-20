@@ -1,6 +1,4 @@
-#ifndef _MainWorkUnitTest_
-
-#define _MainWorkUnitTest_
+#pragma once
 
 #include "PrimeWorkUnitTest.h"
 
@@ -16,5 +14,3 @@ private:
    void     LogMessage(WorkUnitTest *masterWorkUnit);
    string   GetResultPrefix(void) { return MAIN_PREFIX; };
 };
-
-#endif // #ifndef _MainWorkUnitTest_

@@ -1,6 +1,4 @@
-#ifndef _WorkReceiver_
-
-#define _WorkReceiver_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -50,5 +48,3 @@ protected:
 
    virtual int32_t  ReceiveWorkUnit(string theMessage) { return 0; };
 };
-
-#endif // #ifndef _WorkReceiver_

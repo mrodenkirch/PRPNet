@@ -1,6 +1,4 @@
-#ifndef _MailFactory_
-
-#define _MailFactory_
+#pragma once
 
 #include "defs.h"
 #include "server.h"
@@ -13,5 +11,3 @@ public:
 
    Mail   *GetInstance(const globals_t * const globals, const string &smtpServer, const int32_t smtpPort) const;
 };
-
-#endif // #ifndef _MailFactory_

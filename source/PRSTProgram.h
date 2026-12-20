@@ -1,6 +1,4 @@
-#ifndef _PRSTProgram_
-
-#define _PRSTProgram_
+#pragma once
 
 #include "TestingProgram.h"
 
@@ -23,5 +21,3 @@ private:
 
    bool        IsPerformingProthTest(void);
 };
-
-#endif // #ifndef _PRSTProgram_

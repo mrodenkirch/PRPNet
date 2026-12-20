@@ -1,6 +1,4 @@
-#ifndef _Log_
-
-#define _Log_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -72,5 +70,3 @@ private:
 
    SharedMemoryItem *ip_FileLock;
 };
-
-#endif // #ifndef _Log_

@@ -1,6 +1,4 @@
-#ifndef _PRPNetUpgrader_
-
-#define _PRPNetUpgrader_
+#pragma once
 
 #include "defs.h"
 #include "Log.h"
@@ -30,5 +28,3 @@ private:
    void      LoadCandidates(char *saveFileName);
    int32_t   AddCandidate(Candidate *theCandidate);
 };
-
-#endif // #ifndef _PRPNetUpgrader_

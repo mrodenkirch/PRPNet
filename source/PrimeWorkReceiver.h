@@ -1,6 +1,4 @@
-#ifndef _PrimeWorkReceiver_
-
-#define _PrimeWorkReceiver_
+#pragma once
 
 #include "WorkReceiver.h"
 #include "CandidateTestResult.h"
@@ -38,5 +36,3 @@ private:
   
    bool        BadProgramVersion(string version);
 };
-
-#endif // #ifndef _PrimeWorkReceiver_

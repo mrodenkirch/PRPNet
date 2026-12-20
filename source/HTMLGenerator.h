@@ -1,6 +1,4 @@
-#ifndef _HTMLGenerator_
-
-#define _HTMLGenerator_
+#pragma once
 
 #include <string>
 #include "defs.h"
@@ -78,5 +76,3 @@ protected:
 private:
    void           SendHeader(string pageTitle);
 };
-
-#endif // #ifndef _HTMLGenerator_

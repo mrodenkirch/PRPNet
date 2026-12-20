@@ -1,6 +1,4 @@
-#ifndef _WorkUnitTestFactory_
-
-#define _WorkUnitTestFactory_
+#pragma once
 
 #include "Log.h"
 #include "WorkUnitTest.h"
@@ -24,5 +22,3 @@ private:
    TestingProgramFactory   *ip_TestingProgramFactory;
    string                   is_WorkSuffix;
 };
-
-#endif // #ifndef _WorkUnitTestFactory_

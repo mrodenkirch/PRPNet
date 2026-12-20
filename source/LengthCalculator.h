@@ -1,6 +1,4 @@
-#ifndef _LengthCalculator_
-
-#define _LengthCalculator_
+#pragma once
 
 #include "DBInterface.h"
 #include "Log.h"
@@ -26,5 +24,3 @@ private:
 
    void       InitializePrimeSieve(void);
 };
-
-#endif // #ifndef _LengthCalculator_

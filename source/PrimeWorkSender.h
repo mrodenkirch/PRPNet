@@ -1,6 +1,4 @@
-#ifndef _PrimeWorkSender_
-
-#define _PrimeWorkSender_
+#pragma once
 
 #include <string>
 #include "WorkSender.h"
@@ -45,5 +43,3 @@ private:
    bool        SendWork(string candidateName, int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
    bool        UpdateGroupStats(string candidateName);
 };
-
-#endif // #ifdef _PrimeWorkSender_

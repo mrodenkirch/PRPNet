@@ -1,6 +1,4 @@
-#ifndef _PrimeStatsUpdater_
-
-#define _PrimeStatsUpdater_
+#pragma once
 
 #include "StatsUpdater.h"
 
@@ -62,5 +60,3 @@ private:
 
    virtual string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) { return ""; };
 };
-
-#endif // #ifndef _PrimeStatsUpdater_

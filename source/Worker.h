@@ -1,6 +1,4 @@
-#ifndef _Worker_
-
-#define _Worker_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -77,5 +75,3 @@ protected:
    virtual bool IsWorkUnitCompleted(workunit_t *wu) { return false; };
    virtual bool IsWorkUnitInProgress(workunit_t *wu) { return false; };
 };
-
-#endif // #ifndef _Work_

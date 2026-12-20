@@ -1,6 +1,4 @@
-#ifndef _GenericStatsUpdater_
-
-#define _GenericStatsUpdater_
+#pragma once
 
 #include "PrimeStatsUpdater.h"
 
@@ -20,5 +18,3 @@ private:
 
    string is_GroupName = "n/a";
 };
-
-#endif // #ifndef _GenericStatsUpdater_

@@ -1,6 +1,4 @@
-#ifndef _ServerHandler_
-
-#define _ServerHandler_
+#pragma once
 
 #include <cstdio>
 #include <cstring>
@@ -76,5 +74,3 @@ protected:
    void     Load(void);
    void     Save(void);
 };
-
-#endif // #ifndef _ServerHandler_

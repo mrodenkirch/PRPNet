@@ -1,6 +1,4 @@
-#ifndef _StatsUpdaterFactory_
-
-#define _StatsUpdaterFactory_
+#pragma once
 
 #include "defs.h"
 #include "StatsUpdater.h"
@@ -14,5 +12,3 @@ public:
 
    StatsUpdater   *GetInstance(DBInterface *dbInterface, Log *theLog, int32_t serverType, bool needsDoubleCheck);
 };
-
-#endif // #ifndef _StatsUpdaterFactory_
