@@ -81,7 +81,7 @@ int   main(int argc, char *argv[])
    tmpFlag &= ~_CRTDBG_CHECK_CRT_DF;
    //tmpFlag |= _CRTDBG_CHECK_CRT_DF;
 
-   // Turn Off (AND) - DO NOT Keep freed memory blocks in the heap’s linked list and mark them as freed
+   // Turn Off (AND) - DO NOT Keep freed memory blocks in the heap's linked list and mark them as freed
    tmpFlag &= ~_CRTDBG_DELAY_FREE_MEM_DF;
 
    // Turn Off (AND) - Do NOT perform leak check at end of program run.
