@@ -894,7 +894,7 @@ bool     PrimeWorkSender::UpdateGroupStats(string candidateName)
                            "   set CountInProgress = CountInProgress + 1 " \
                            " where k = %" PRIu64 " " \
                            "   and b = %d " \
-                           "   and c = %d ";
+                           "   and c = %d " \
                            "   and d = %d ";
 
 
@@ -912,7 +912,7 @@ bool     PrimeWorkSender::UpdateGroupStats(string candidateName)
    if (!success)
       return false;
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, theK, theB, theC);
+   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, theK, theB, theC, theD);
 
    // It is okay if no rows are updated as we don't want CountInProgress to go negative
    success = sqlStatement->Execute();
