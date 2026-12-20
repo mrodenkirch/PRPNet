@@ -292,10 +292,8 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
 
 void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
 {
-   gfndivisor_t   *gfndPtr, *listPtr;
-
-   gfndPtr = (gfndivisor_t *) malloc(sizeof(gfndivisor_t));
-   gfndPtr->m_NextGFNDivisor = 0;
+   gfndivisor_t* gfndPtr = new gfndivisor_t;
+   gfndPtr->m_NextGFNDivisor = nullptr;
    strcpy(gfndPtr->s_Divisor, divisor);
 
    if (!ip_FirstGFNDivisor)
@@ -304,10 +302,10 @@ void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
       return;
    }
 
-   listPtr = ip_FirstGFNDivisor;
+   gfndivisor_t* listPtr = ip_FirstGFNDivisor;
 
    while (listPtr->m_NextGFNDivisor)
-      listPtr = (gfndivisor_t *) listPtr->m_NextGFNDivisor;
+      listPtr = listPtr->m_NextGFNDivisor;
 
    listPtr->m_NextGFNDivisor = gfndPtr;
 }

@@ -50,7 +50,7 @@ bool  DMDivisorWorker::ProcessWorkUnit(int32_t& specialsFound, bool inProgressOn
    while (dmdPtr)
    {
       specialsFound++;
-      dmdPtr = (dmdivisor_t*)dmdPtr->m_NextDMDivisor;
+      dmdPtr = dmdPtr->m_NextDMDivisor;
    }
 
    seconds = wuTest->GetSeconds();

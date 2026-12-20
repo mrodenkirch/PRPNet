@@ -25,7 +25,7 @@ public:
 
    inline TestingProgram() {};
 
-   virtual ~TestingProgram() {};
+   virtual ~TestingProgram();
 
    bool     IsPRP(void) { return ib_IsPRP; };
 

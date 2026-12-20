@@ -91,7 +91,7 @@ using namespace std;
    #define Sleep(x) usleep((x)*1000)
 #endif
 
-typedef struct
+struct user_t
 {
    char      userID[80];
    uint32_t  testsPerformed;
@@ -99,7 +99,7 @@ typedef struct
    uint32_t  primesFound;
    uint32_t  gfnDivisorsFound;
    double    totalScore;
-} user_t;
+};
 
 #define PRP_OR_PRIME(x) ((x) == R_PRP || (x) == R_PRIME)
 

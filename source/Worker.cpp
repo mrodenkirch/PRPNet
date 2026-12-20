@@ -28,7 +28,7 @@ Worker::~Worker()
    wu = ip_FirstWorkUnit;
    while (wu)
    {
-      wuNext = (workunit_t *) wu->m_NextWorkUnit;
+      wuNext = wu->m_NextWorkUnit;
       DeleteWorkUnit(wu);
       wu = wuNext;
    }
@@ -72,7 +72,7 @@ workunit_t  *Worker::GetNextIncompleteWorkUnit(bool inProgressOnly)
             break;
       }
 
-      wu = (workunit_t *) wu->m_NextWorkUnit;
+      wu = wu->m_NextWorkUnit;
 
       if (!wu)
       {
@@ -106,7 +106,7 @@ void  Worker::AddWorkUnitToList(workunit_t *wu)
    {
       wuNext = ip_FirstWorkUnit;
       while (wuNext->m_NextWorkUnit)
-         wuNext = (workunit_t *) wuNext->m_NextWorkUnit;
+         wuNext = wuNext->m_NextWorkUnit;
 
       wuNext->m_NextWorkUnit = wu;
    }
@@ -126,7 +126,7 @@ bool  Worker::CanDoAnotherTest(void)
          return true;
       }
 
-      wu = (workunit_t *) wu->m_NextWorkUnit;
+      wu = wu->m_NextWorkUnit;
    };
 
    ip_Log->Debug(DEBUG_WORK, "%s: CanDoAnotherTest.  Returning false (all done)", is_WorkSuffix.c_str());
@@ -147,7 +147,7 @@ bool  Worker::HaveInProgressTest(void)
          return true;
       }
 
-      wu = (workunit_t *) wu->m_NextWorkUnit;
+      wu = wu->m_NextWorkUnit;
    };
 
    ip_Log->Debug(DEBUG_WORK, "%s: CanDoAnotherTest.  Returning false (none in progress)", is_WorkSuffix.c_str());

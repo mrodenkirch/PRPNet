@@ -1,6 +1,18 @@
 #include <cstdlib>
 #include "DMDivisorProgram.h"
 
+DMDivisorProgram::~DMDivisorProgram()
+{
+   dmdivisor_t* dmdPtr;
+
+   while (ip_FirstDMDivisor)
+   {
+      dmdPtr = ip_FirstDMDivisor->m_NextDMDivisor;
+      delete ip_FirstDMDivisor;
+      ip_FirstDMDivisor = dmdPtr;
+   }
+}
+
 void     DMDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit)
 {
    theSocket->Send(GetStandardizedName().c_str());
@@ -220,10 +232,8 @@ void  DMDivisorProgram::DetermineVersion(void)
 
 void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
 {
-   dmdivisor_t* dmdPtr, * listPtr;
-
-   dmdPtr = (dmdivisor_t*)malloc(sizeof(dmdivisor_t));
-   dmdPtr->m_NextDMDivisor = 0;
+   dmdivisor_t* dmdPtr = new dmdivisor_t;
+   dmdPtr->m_NextDMDivisor = nullptr;
    strcpy(dmdPtr->s_Divisor, divisor);
 
    if (!ip_FirstDMDivisor)
@@ -232,10 +242,10 @@ void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
       return;
    }
 
-   listPtr = ip_FirstDMDivisor;
+   dmdivisor_t* listPtr = ip_FirstDMDivisor;
 
    while (listPtr->m_NextDMDivisor)
-      listPtr = (dmdivisor_t*)listPtr->m_NextDMDivisor;
+      listPtr = listPtr->m_NextDMDivisor;
 
    listPtr->m_NextDMDivisor = dmdPtr;
 }

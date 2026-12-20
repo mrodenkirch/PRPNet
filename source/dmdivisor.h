@@ -1,9 +1,9 @@
 #pragma once
 
-typedef struct
+struct dmdivisor_t
 {
-   void       *m_NextDMDivisor;
-   uint32_t    n;
-   uint64_t    k;
-   char        s_Divisor[100];
-} dmdivisor_t;
+   dmdivisor_t *m_NextDMDivisor;
+   uint32_t     n;
+   uint64_t     k;
+   char         s_Divisor[100];
+};

@@ -10,7 +10,7 @@
 #define RO_COMPLETED       2           // Return workunits that are done
 #define RO_IFDONE          3           // Return all only if all workunits are completed
 
-typedef struct
+struct globals_t
 {
    Log     *p_Log;
    TestingProgramFactory *p_TestingProgramFactory;
@@ -20,4 +20,4 @@ typedef struct
    string   s_MachineID;
    string   s_InstanceID;
    string   s_TeamID;
-} globals_t;
+};

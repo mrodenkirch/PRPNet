@@ -50,7 +50,7 @@ bool  GFNDivisorWorker::ProcessWorkUnit(int32_t& specialsFound, bool inProgressO
    while (gfndPtr)
    {
       specialsFound++;
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 
    seconds = wuTest->GetSeconds();

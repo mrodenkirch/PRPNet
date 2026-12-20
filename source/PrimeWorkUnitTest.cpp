@@ -30,7 +30,7 @@ PrimeWorkUnitTest::~PrimeWorkUnitTest()
 
    while (ip_FirstGFN)
    {
-      gfnPtr = (gfndivisor_t *) ip_FirstGFN->m_NextGFNDivisor;
+      gfnPtr = ip_FirstGFN->m_NextGFNDivisor;
       delete ip_FirstGFN;
       ip_FirstGFN = gfnPtr;
    }
@@ -306,7 +306,7 @@ void  PrimeWorkUnitTest::SendResults(Socket *theSocket)
          while (gfnPtr)
          {
             theSocket->Send("GFN: %s", gfnPtr->s_Divisor);
-            gfnPtr = (gfndivisor_t *) gfnPtr->m_NextGFNDivisor;
+            gfnPtr = gfnPtr->m_NextGFNDivisor;
          }
       }
    }
@@ -332,7 +332,7 @@ void     PrimeWorkUnitTest::Save(FILE *saveFile)
    while (gfnPtr)
    {
       fprintf(saveFile, "%s GFN: %s\n", GetResultPrefix().c_str(), gfnPtr->s_Divisor);
-      gfnPtr = (gfndivisor_t *) gfnPtr->m_NextGFNDivisor;
+      gfnPtr = gfnPtr->m_NextGFNDivisor;
    }
 
    fprintf(saveFile, "End GFN\n");

@@ -75,7 +75,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
                }
             }
 
-            srWU = (workunit_t *) srWU->m_NextWorkUnit;
+            srWU = srWU->m_NextWorkUnit;
          };
       }
    }
@@ -388,7 +388,7 @@ void  PrimeWorker::Save(FILE *fPtr)
       fprintf(fPtr, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %+" PRId64" %d %d %d\n",
          wu->l_TestID, wu->s_Name, wu->l_k, wu->i_b, wu->i_n, wu->l_c, wu->i_d, wu->b_SRSkipped, wu->i_DecimalLength);
 
-      wuNext = (workunit_t *) wu->m_NextWorkUnit;
+      wuNext = wu->m_NextWorkUnit;
       wu->m_NextWorkUnit = 0;
 
       wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;

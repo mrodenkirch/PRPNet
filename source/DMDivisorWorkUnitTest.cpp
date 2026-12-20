@@ -24,7 +24,7 @@ DMDivisorWorkUnitTest::~DMDivisorWorkUnitTest()
 
    while (ip_FirstDMDivisor)
    {
-      dmdPtr = (dmdivisor_t*)ip_FirstDMDivisor->m_NextDMDivisor;
+      dmdPtr = ip_FirstDMDivisor->m_NextDMDivisor;
       delete ip_FirstDMDivisor;
       ip_FirstDMDivisor = dmdPtr;
    }
@@ -68,7 +68,7 @@ bool  DMDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
    while (dmdPtr)
    {
       testLog->LogMessage("Server: %s, Found: %s divides 2^(2^%u-1)-1", is_WorkSuffix.c_str(), dmdPtr->s_Divisor, ii_n);
-      dmdPtr = (dmdivisor_t*)dmdPtr->m_NextDMDivisor;
+      dmdPtr = dmdPtr->m_NextDMDivisor;
    }
 
    delete testLog;
@@ -83,7 +83,7 @@ void  DMDivisorWorkUnitTest::SendResults(Socket* theSocket)
    while (dmdPtr)
    {
       theSocket->Send("DMDivisor: %s", dmdPtr->s_Divisor);
-      dmdPtr = (dmdivisor_t*)dmdPtr->m_NextDMDivisor;
+      dmdPtr = dmdPtr->m_NextDMDivisor;
    }
 }
 
@@ -96,7 +96,7 @@ void     DMDivisorWorkUnitTest::Save(FILE* saveFile)
    while (dmdPtr)
    {
       divisorCount++;
-      dmdPtr = (dmdivisor_t*)dmdPtr->m_NextDMDivisor;
+      dmdPtr = dmdPtr->m_NextDMDivisor;
    }
 
    fprintf(saveFile, "%u %" PRIu64" %" PRIu64": %s %s %u %lf %u\n",
@@ -110,7 +110,7 @@ void     DMDivisorWorkUnitTest::Save(FILE* saveFile)
    while (dmdPtr)
    {
       fprintf(saveFile, "DMDivisor: %u %" PRIu64" %s\n", dmdPtr->n, dmdPtr->k, dmdPtr->s_Divisor);
-      dmdPtr = (dmdivisor_t*)dmdPtr->m_NextDMDivisor;
+      dmdPtr = dmdPtr->m_NextDMDivisor;
    }
 }
 

@@ -171,10 +171,21 @@ Candidate::~Candidate()
    tPtr = m_Test;
    while (m_Test)
    {
-      m_Test = (test_t *) tPtr->m_Next;
+      m_Test = tPtr->m_Next;
 
       delete tPtr;
       tPtr = m_Test;
+   }
+
+   gfn_t *gfnPtr;
+
+   gfnPtr = m_FirstGFN;
+   while (m_FirstGFN)
+   {
+      m_FirstGFN = gfnPtr->m_NextGFN;
+
+      delete gfnPtr;
+      gfnPtr = m_FirstGFN;
    }
 }
 
@@ -225,17 +236,17 @@ int32_t   Candidate::AddTest(uint64_t testID, char *program, char *residue,
          if (strcmp(tPtr->s_Residue, "inprogress") && !strcmp(residue, tPtr->s_Residue))
             b_NeedsDoubleCheck = false;
 
-         tPtr = (test_t *) tPtr->m_Next;
+         tPtr = tPtr->m_Next;
       }
 
       if (!tPtr)
       {
          tPtr = m_Test;
          while (tPtr->m_Next)
-            tPtr = (test_t *) tPtr->m_Next;
+            tPtr = tPtr->m_Next;
 
          tPtr->m_Next = new test_t;
-         tPtr = (test_t *) tPtr->m_Next;
+         tPtr = tPtr->m_Next;
          tPtr->m_Next = 0;
       }
    }
@@ -313,7 +324,7 @@ int32_t  Candidate::AddGeneferROE(char *geneferList)
             return RC_SUCCESS;
          }
 
-         tPtr = (test_t *) tPtr->m_Next;
+         tPtr = tPtr->m_Next;
       }
    }
 
@@ -332,7 +343,7 @@ uint32_t Candidate::TestedByPersonAndClient(char *emailID, char *clientID)
           !strcmp(clientID, tPtr->s_ClientID))
          return true;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    return false;
@@ -349,7 +360,7 @@ uint32_t Candidate::TestedByPerson(char *emailID)
       if (!strcmp(emailID, tPtr->s_EmailID))
          return true;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    return false;
@@ -366,7 +377,7 @@ uint32_t Candidate::TestedByClient(char *clientID)
       if (!strcmp(clientID, tPtr->s_ClientID))
          return true;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    return false;
@@ -507,7 +518,7 @@ void    Candidate::LogCompletedTest(test_t *theTest, char *inetAddress)
             b_NeedsDoubleCheck = false;
       }
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 }
 
@@ -532,7 +543,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
           !strcmp(fromClientID, tPtr->s_ClientID))
          break;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    *prover = 0;
@@ -635,7 +646,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
    while (gfnPtr)
    {
       gfnLog->LogMessage("%s: %s (found by %s)", s_Name, gfnPtr->s_Divisor, fromEmailID);
-      gfnPtr = (gfn_t *) gfnPtr->m_NextGFN;
+      gfnPtr = gfnPtr->m_NextGFN;
    }
    delete gfnLog;
 
@@ -651,7 +662,7 @@ void  Candidate::SendPRPFoundEmail(Mail *theMail, char *toEmailID, uint32_t dupl
    tPtr = m_Test;
    while (strcmp(tPtr->s_Residue, "PRP") && strcmp(tPtr->s_Residue, "PRIME"))
    {
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    isPrime = !strcmp(tPtr->s_Residue, "PRIME");
@@ -695,7 +706,7 @@ void  Candidate::SendPRPFoundEmail(Mail *theMail, char *toEmailID, uint32_t dupl
                   while (gfnPtr)
                   {
                      theMail->AppendLine("   %s", gfnPtr->s_Divisor);
-                     gfnPtr = (gfn_t *) gfnPtr->m_NextGFN;
+                     gfnPtr = gfnPtr->m_NextGFN;
                   }
                }
             }
@@ -737,17 +748,15 @@ void    Candidate::Save(FILE *saveFilePtr)
       if (strlen(tPtr->s_GeneferROE) > 0)
          fprintf(saveFilePtr, "%s R %llu %s\n", s_Name, tPtr->l_TestID, tPtr->s_GeneferROE);
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 }
 
 // Add the GFN to the linked list of the given work unit
 void  Candidate::AddGFNToList(char *divisor)
 {
-   gfn_t   *gfnPtr, *listPtr;
-
-   gfnPtr = (gfn_t *) malloc(sizeof(gfn_t));
-   gfnPtr->m_NextGFN = 0;
+   gfn_t* gfnPtr = new gfn_t;
+   gfnPtr->m_NextGFN = nullptr;
    strcpy(gfnPtr->s_Divisor, divisor);
    i_GFNDivisors++;
 
@@ -757,10 +766,10 @@ void  Candidate::AddGFNToList(char *divisor)
       return;
    }
 
-   listPtr = m_FirstGFN;
+   gfn_t* listPtr = m_FirstGFN;
 
    while (listPtr->m_NextGFN)
-      listPtr = (gfn_t *) listPtr->m_NextGFN;
+      listPtr = listPtr->m_NextGFN;
 
    listPtr->m_NextGFN = gfnPtr;
 }
@@ -775,7 +784,7 @@ uint32_t  Candidate::HasPendingTest(void)
       if (!strcmp(tPtr->s_Residue, "inprogress"))
          return true;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    return false;
@@ -796,7 +805,7 @@ void  Candidate::ExpireOldTests(uint64_t cutoffTime)
            m_Log->Debug(DEBUG_ALL, "%s: Test %llu < %llu (time %u)", s_Name, tPtr->l_TestID, cutoffTime, time(nullptr));
         }
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 }
 
@@ -815,7 +824,7 @@ uint32_t  Candidate::HadRoundoffError(char *geneferName)
       if (strstr(geneferROE, nameToFind) > 0)
          return true;
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 
    return false;
@@ -844,7 +853,7 @@ void     Candidate::SendPendingTestHTML(Socket *theSocket)
                          s_Name, tPtr->s_UserID, tPtr->s_ClientID, dtString, hours, minutes);
       }
 
-      tPtr = (test_t *) tPtr->m_Next;
+      tPtr = tPtr->m_Next;
    }
 }
 
@@ -862,7 +871,7 @@ int32_t   Candidate::WriteToDB(DBInterface *dbInterface)
    {
       if (!strcmp(t1->s_Residue, "inprogress"))
       {
-         t2 = (test_t *) t1->m_Next;
+         t2 = t1->m_Next;
          while (t2)
          {
             if (!strcmp(t1->s_Residue, t1->s_Residue))
@@ -878,7 +887,7 @@ int32_t   Candidate::WriteToDB(DBInterface *dbInterface)
       if (t1->i_SearchedForGFNDivisors)
          searchedGFN = true;
 
-      t1 = (test_t *) t1->m_Next;
+      t1 = t1->m_Next;
    }
 
    sqlStatement = new SQLStatement(m_Log, dbInterface);
@@ -926,7 +935,7 @@ int32_t   Candidate::WriteToDB(DBInterface *dbInterface)
          return false;
       }
 
-      gfn = (gfn_t *) gfn->m_NextGFN;
+      gfn = gfn->m_NextGFN;
    }
 
    if (gen64)
@@ -995,7 +1004,7 @@ int32_t   Candidate::WriteToDB(DBInterface *dbInterface)
          return false;
       }
 
-      t1 = (test_t *) t1->m_Next;
+      t1 = t1->m_Next;
    }
 
    delete sqlStatement;

@@ -1,7 +1,9 @@
 #pragma once
 
-typedef struct
+#include "defs.h"
+
+struct gfn_t
 {
-   void    *m_NextGFN;
-   string   s_Divisor;
-} gfn_t;
+   gfn_t *m_NextGFN;
+   string s_Divisor;
+};
