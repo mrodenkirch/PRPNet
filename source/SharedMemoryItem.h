@@ -4,8 +4,7 @@
    
 */
 
-#ifndef  _SharedMemoryItem_
-#define  _SharedMemoryItem_
+#pragma once
 
 #include <string>
 #include "defs.h"
@@ -62,5 +61,3 @@ private:
    pthread_cond_t      ih_Condition;
 #endif
 };
-
-#endif

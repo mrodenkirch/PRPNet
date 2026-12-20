@@ -1,10 +1,10 @@
+#pragma once
+
 #if defined(_MSC_VER) && defined(MEMLEAK)
 #define _CRTDBG_MAP_ALLOC
 #include <cstdlib>
 #include <crtdbg.h>
 #endif
-
-#pragma once
 
 #define PRPNET_VERSION "6.0.0"
 

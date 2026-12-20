@@ -1,5 +1,4 @@
-#ifndef  _ServerHelper_
-#define  _ServerHelper_
+#pragma once
 
 #include <string>
 #include "defs.h"
@@ -42,5 +41,3 @@ protected:
    int32_t       ii_ServerType;
    bool          ib_NeedsDoubleCheck;
 };
-
-#endif
