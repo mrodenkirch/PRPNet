@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 #include "DBInterface.h"
 #include "Log.h"
 #include "Socket.h"
@@ -7,20 +9,18 @@
 class LengthCalculator
 {
 public:
-   LengthCalculator(servertype_t serverType, DBInterface *dbInterface, Log *theLog);
+   LengthCalculator(const servertype_t serverType, DBInterface *dbInterface, Log *theLog)
+       : ii_ServerType(serverType), ip_DBInterface(dbInterface), ip_Log(theLog) {};
 
-   ~LengthCalculator();
-
-   double     CalculateDecimalLength(int64_t intK, int32_t intB, int32_t intN, int32_t intD);
+   [[nodiscard]] double     CalculateDecimalLength(int64_t intK, int32_t intB, int32_t intN, int32_t intD) const;
    void       CalculateDecimalLengths(Socket *theSocket);
 
 private:
-   servertype_t ii_ServerType;
+   const servertype_t ii_ServerType;
    DBInterface *ip_DBInterface;
    Log         *ip_Log;
 
-   int32_t   *ip_PrimeTable;
-   int32_t    ii_PrimesInPrimeTable;
+   vector<int32_t> ip_PrimeTable;
 
    void       InitializePrimeSieve(void);
 };
