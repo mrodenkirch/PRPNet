@@ -13,10 +13,22 @@ TestingProgram::TestingProgram(Log *theLog, string programName)
    is_ProgramVersion = "unknown";
    ib_IsPRP = ib_IsPrime = ib_TestFailure = false;
    is_Residue.clear();
-   ip_FirstGFNDivisor = 0;
+   ip_FirstGFNDivisor = nullptr;
    is_CpuAffinity = "";
    ii_NormalPriority = 0;
    ii_GpuAffinity = -1;
+}
+
+TestingProgram::~TestingProgram()
+{
+   gfndivisor_t   *gfnPtr;
+
+   while (ip_FirstGFNDivisor)
+   {
+      gfnPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
+      delete ip_FirstGFNDivisor;
+      ip_FirstGFNDivisor = gfnPtr;
+   }
 }
 
 void  TestingProgram::SetNumber(int32_t serverType, string suffix, string workUnitName,

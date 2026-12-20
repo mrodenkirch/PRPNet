@@ -75,7 +75,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
                }
             }
 
-            srWU = (workunit_t *) srWU->m_NextWorkUnit;
+            srWU = srWU->m_NextWorkUnit;
          };
       }
    }
@@ -388,7 +388,7 @@ void  PrimeWorker::Save(FILE *fPtr)
       fprintf(fPtr, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %+" PRId64" %d %d %d\n",
          wu->l_TestID, wu->s_Name, wu->l_k, wu->i_b, wu->i_n, wu->l_c, wu->i_d, wu->b_SRSkipped, wu->i_DecimalLength);
 
-      wuNext = (workunit_t *) wu->m_NextWorkUnit;
+      wuNext = wu->m_NextWorkUnit;
       wu->m_NextWorkUnit = 0;
 
       wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
@@ -415,7 +415,7 @@ void  PrimeWorker::Load(string saveFileName)
    int32_t        countScanned;
    workunit_t    *wu = 0;
 
-   if ((fPtr = fopen(saveFileName.c_str(), "r")) == NULL)
+   if ((fPtr = fopen(saveFileName.c_str(), "r")) == nullptr)
    {
       printf("Unable to open save file %s\n", saveFileName.c_str());
       exit(-1);
@@ -423,7 +423,7 @@ void  PrimeWorker::Load(string saveFileName)
 
    ii_ServerType = 0;
 
-   while (fgets(line, BUFFER_SIZE, fPtr) != NULL)
+   while (fgets(line, BUFFER_SIZE, fPtr) != nullptr)
    {
       StripCRLF(line);
 

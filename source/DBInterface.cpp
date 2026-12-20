@@ -156,7 +156,7 @@ int32_t  DBInterface::Connect(int32_t clientID)
 
       ip_Log->Debug(DEBUG_DATABASE, "%d: ODBC Connection via a driver: <%s>", ii_ClientID, connectString.c_str());
 
-      rCode = SQLDriverConnect(ip_SQLConnectionHandle, NULL, (SQLCHAR *) connectString.c_str(),
+      rCode = SQLDriverConnect(ip_SQLConnectionHandle, nullptr, (SQLCHAR *) connectString.c_str(),
                                (SQLSMALLINT) connectString.length(),
                                (unsigned char *) temp, 511, &size, SQL_DRIVER_NOPROMPT);
    }
@@ -209,13 +209,13 @@ void     DBInterface::ProcessIniFile(string iniFileName)
    FILE *fp;
    char  line[201];
 
-   if ((fp = fopen(iniFileName.c_str(), "r")) == NULL)
+   if ((fp = fopen(iniFileName.c_str(), "r")) == nullptr)
    {
       printf("Database ini file '%s' was not found or could not be opened", iniFileName.c_str());
       return;
    }
 
-   while (fgets(line, 200, fp) != NULL)
+   while (fgets(line, 200, fp) != nullptr)
    {
       StripCRLF(line);
 

@@ -88,13 +88,13 @@ void  Log::Write(string fileName, const char *logMessage, int32_t toConsole, int
    char        newFileName[400];
    char        oldFileName[400];
 
-   if ((fp = fopen(fileName.c_str(), "at")) == NULL)
+   if ((fp = fopen(fileName.c_str(), "at")) == nullptr)
    {
       // couldn't open for appending
       if (stat(fileName.c_str(), &buf) == -1)
       {
          // File doesn't exist
-         if ((fp = fopen(fileName.c_str(), "wt")) == NULL)
+         if ((fp = fopen(fileName.c_str(), "wt")) == nullptr)
          {
             fprintf(stderr, "Couldn't create file [%s].\n", fileName.c_str());
             return;
@@ -156,7 +156,7 @@ char *Log::Time()
 
    while (true)
    {
-     timenow = time(NULL);
+     timenow = time(nullptr);
 
      if (ib_UseLocalTime)
 		ltm = localtime(&timenow);

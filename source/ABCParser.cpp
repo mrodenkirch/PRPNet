@@ -204,7 +204,7 @@ abctype_t   ABCParser::DetermineABCFormat(void)
       return ABC_UNKNOWN;
    }
 
-   if (fgets(abcLine, sizeof(abcLine), ip_ABCFile) == NULL)
+   if (fgets(abcLine, sizeof(abcLine), ip_ABCFile) == nullptr)
    {
       printf("ABC file [%s] is empty or could not be read\n", is_ABCFile.c_str());
       return ABC_UNKNOWN;
@@ -306,7 +306,7 @@ abctype_t   ABCParser::DetermineABCFormat(const string abcHeader)
    // d != 1 is not supportd for any forms below
    ii_theD = 1;
 
-   if (strstr(tempHeader, "$b") == NULL)
+   if (strstr(tempHeader, "$b") == nullptr)
    {
       // Cullen/Woodall form (fixed base), typically from gcwsieve
       if (sscanf(tempHeader, cwfb_string, &ii_theB, &il_theC) == 2)
@@ -467,7 +467,7 @@ rowtype_t  ABCParser::GetNextCandidate(string &theName, int64_t &theK, int32_t &
    {
       if (ip_ABCFile)
       {
-         if (fgets(abcLine, sizeof(abcLine), ip_ABCFile) == NULL)
+         if (fgets(abcLine, sizeof(abcLine), ip_ABCFile) == nullptr)
          {
             fclose(ip_ABCFile);
             ip_ABCFile = nullptr;

@@ -16,7 +16,7 @@ void  KeepAliveThread::StartThread(Socket *theSocket)
                 0,                        // execute immediately
                 0);                       // don't care about the thread ID
 #else
-   pthread_create(&ih_thread, NULL, &KeepAliveThreadEntryPoint, theSocket);
+   pthread_create(&ih_thread, nullptr, &KeepAliveThreadEntryPoint, theSocket);
    pthread_detach(ih_thread);
 #endif
 }

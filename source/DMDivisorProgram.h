@@ -10,6 +10,8 @@ public:
       TestingProgram(theLog, programName) {
    };
 
+   ~DMDivisorProgram() override;
+
    void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
 
    string      GetStandardizedName(void) { return "dmdsieve"; };

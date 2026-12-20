@@ -1,7 +1,7 @@
 #pragma once
 
-typedef struct
+struct gfndivisor_t
 {
-   void       *m_NextGFNDivisor;
-   char        s_Divisor[100];
-} gfndivisor_t;
+   gfndivisor_t *m_NextGFNDivisor;
+   char          s_Divisor[100];
+};

@@ -5,7 +5,7 @@
 #include "gfn.h"
 #include "DBInterface.h"
 
-typedef struct
+struct test_t
 {
    uint64_t l_TestID;
    char     s_Program[50];
@@ -19,8 +19,8 @@ typedef struct
    char     s_ClientID[200];
    char     s_GeneferROE[100];
    uint32_t i_SearchedForGFNDivisors;
-   void    *m_Next;
-} test_t;
+   test_t  *m_Next;
+};
 
 #define ERROR_DUPLICATE -10
 #define ERROR_INVALID -11

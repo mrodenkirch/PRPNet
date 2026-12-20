@@ -2,7 +2,7 @@
 
 void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit)
 {
-   ip_FirstGFNDivisor = NULL;
+   ip_FirstGFNDivisor = nullptr;
 
    theSocket->Send(GetStandardizedName().c_str());
 }
@@ -19,10 +19,10 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
    unlink(is_InFileName.c_str());
    unlink("pfgw.ini");
 
-   ip_FirstGFNDivisor = NULL;
+   ip_FirstGFNDivisor = nullptr;
 
    tryCount = 1;
-   while ((fp = fopen(is_InFileName.c_str(), "wt")) == NULL)
+   while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -138,7 +138,7 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
 
    Sleep(100);
    tryCount = 1;
-   while ((fp = fopen(fileName, "r")) == NULL)
+   while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -214,7 +214,7 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
       fclose(fp);
       
       if (rCode == TR_CANCELLED)
-         ip_FirstGFNDivisor = NULL;
+         ip_FirstGFNDivisor = nullptr;
       return rCode;
    }
 
@@ -292,10 +292,8 @@ testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
 
 void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
 {
-   gfndivisor_t   *gfndPtr, *listPtr;
-
-   gfndPtr = (gfndivisor_t *) malloc(sizeof(gfndivisor_t));
-   gfndPtr->m_NextGFNDivisor = 0;
+   gfndivisor_t* gfndPtr = new gfndivisor_t;
+   gfndPtr->m_NextGFNDivisor = nullptr;
    strcpy(gfndPtr->s_Divisor, divisor);
 
    if (!ip_FirstGFNDivisor)
@@ -304,10 +302,10 @@ void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, char* divisor)
       return;
    }
 
-   listPtr = ip_FirstGFNDivisor;
+   gfndivisor_t* listPtr = ip_FirstGFNDivisor;
 
    while (listPtr->m_NextGFNDivisor)
-      listPtr = (gfndivisor_t *) listPtr->m_NextGFNDivisor;
+      listPtr = listPtr->m_NextGFNDivisor;
 
    listPtr->m_NextGFNDivisor = gfndPtr;
 }
@@ -383,7 +381,7 @@ void  PFGWProgram::DetermineDecimalLength(void)
 
    Sleep(100);
    tryCount = 1;
-   while ((fp = fopen(fileName, "r")) == NULL)
+   while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)

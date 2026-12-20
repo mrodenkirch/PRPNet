@@ -22,7 +22,7 @@ testresult_t   CycloProgram::Execute(testtype_t testType)
    unlink("phrot.ini");
 
    tryCount = 1;
-   while ((fp = fopen(is_InFileName.c_str(), "wt")) == NULL)
+   while ((fp = fopen(is_InFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -80,7 +80,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
 
    Sleep(100);
    tryCount = 1;
-   while ((fp = fopen(fileName, "r")) == NULL)
+   while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)

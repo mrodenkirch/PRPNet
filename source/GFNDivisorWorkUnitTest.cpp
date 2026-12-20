@@ -24,7 +24,7 @@ GFNDivisorWorkUnitTest::~GFNDivisorWorkUnitTest()
 
    while (ip_FirstGFNDivisor)
    {
-      gfndPtr = (gfndivisor_t*)ip_FirstGFNDivisor->m_NextGFNDivisor;
+      gfndPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
       delete ip_FirstGFNDivisor;
       ip_FirstGFNDivisor = gfndPtr;
    }
@@ -108,7 +108,7 @@ bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
    while (gfndPtr)
    {
       testLog->LogMessage("Server: %s, Found: %s", is_WorkSuffix.c_str(), gfndPtr->s_Divisor);
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 
    delete testLog;
@@ -132,7 +132,7 @@ void  GFNDivisorWorkUnitTest::SendResults(Socket* theSocket)
    while (gfndPtr)
    {
       theSocket->Send("GFNDivisor: %s", gfndPtr->s_Divisor);
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 }
 
@@ -145,7 +145,7 @@ void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
    while (gfndPtr)
    {
       divisorCount++;
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 
    fprintf(saveFile, "%u %" PRIu64" %" PRIu64": %s %s %u %lf %u\n",
@@ -159,7 +159,7 @@ void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
    while (gfndPtr)
    {
       fprintf(saveFile, "GFNDivisor: %s\n", gfndPtr->s_Divisor);
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 }
 
@@ -197,7 +197,7 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
    if (!divisorCount)
       return;
 
-   while (fgets(line, BUFFER_SIZE, saveFile) != NULL)
+   while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
    {
       if (memcmp(line, "GFNDivisor: ", 12))
       {
@@ -206,7 +206,7 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
       }
 
       gfndNext = new gfndivisor_t;
-      gfndNext->m_NextGFNDivisor = NULL;
+      gfndNext->m_NextGFNDivisor = nullptr;
 
       if (!ip_FirstGFNDivisor)
          ip_FirstGFNDivisor = gfndNext;

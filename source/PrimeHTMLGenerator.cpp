@@ -84,7 +84,7 @@ void     PrimeHTMLGenerator::PendingTests(void)
    sqlStatement->BindSelectedColumn(instanceID, ID_LENGTH);
    sqlStatement->BindSelectedColumn(teamID, ID_LENGTH);
 
-   currentTime = time(NULL);
+   currentTime = time(nullptr);
 
    ip_Socket->Send("<article>");
 
@@ -800,7 +800,7 @@ bool     PrimeHTMLGenerator::CanCheckForGFNs(void)
    const char    *selectSQL = "select b from CandidateGroupStats where c = 1 and b > 0";
 
    // This will check no more than once every ten minutes
-   if (time(NULL) - lastCheck < 600)
+   if (time(nullptr) - lastCheck < 600)
       return doesGFNChecks;
 
    doesGFNChecks = true;
@@ -824,7 +824,7 @@ bool     PrimeHTMLGenerator::CanCheckForGFNs(void)
    sqlStatement->CloseCursor();
    delete sqlStatement;
 
-   lastCheck = time(NULL);
+   lastCheck = time(nullptr);
    return doesGFNChecks;
 }
 

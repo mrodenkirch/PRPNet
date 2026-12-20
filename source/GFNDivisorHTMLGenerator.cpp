@@ -60,7 +60,7 @@ void     GFNDivisorHTMLGenerator::PendingTests(void)
    sqlStatement->BindSelectedColumn(machineID, ID_LENGTH);
    sqlStatement->BindSelectedColumn(instanceID, ID_LENGTH);
 
-   currentTime = time(NULL);
+   currentTime = time(nullptr);
 
    ip_Socket->Send("<article><h2>Pending Work</h2>");
 

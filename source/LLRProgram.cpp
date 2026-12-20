@@ -19,7 +19,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
    unlink("llr.ini");
 
    tryCount = 1;
-   while ((fp = fopen("llr.ini", "wt")) == NULL)
+   while ((fp = fopen("llr.ini", "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -98,7 +98,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
    ptr = strstr(line, "RES64:");
    if (!ptr) ptr = strstr(line, "Res64:");
 
-   if (ptr == NULL)
+   if (ptr == nullptr)
    {
       if (strstr(line, "small factor"))
       {
@@ -113,7 +113,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
       }
    }
 
-   if (ptr == NULL)
+   if (ptr == nullptr)
    {
       ip_Log->LogMessage("%s: Could not find RES64 residue lresults.txt.  Is llr broken?", is_Suffix.c_str());
       exit(0);
@@ -124,7 +124,7 @@ testresult_t   LLRProgram::ParseTestResults(testtype_t testType)
    endOfResidue = strchr(ptr, ' ');
    if (!endOfResidue) endOfResidue = strchr(ptr, '.');
 
-   if (endOfResidue == NULL)
+   if (endOfResidue == nullptr)
    {
       ip_Log->LogMessage("%s: Could not find terminator for the residue in lresults.txt.  Is LLR broken?",
                          is_Suffix.c_str());
@@ -155,7 +155,7 @@ bool  LLRProgram::GetLineWithTestResult(char* line, uint32_t lineLength)
 
    Sleep(100);
    tryCount = 1;
-   while ((fp = fopen(fileName, "r")) == NULL)
+   while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -195,7 +195,7 @@ bool  LLRProgram::GetLineWithTestResult(char* line, uint32_t lineLength)
 
    // If we find "Fermat PRP", then LLR might do another PRP test, so look
    // for that line as the candidate might actually be composite.
-   if (strstr(line, "Fermat PRP") == NULL)
+   if (strstr(line, "Fermat PRP") == nullptr)
    {
       fclose(fp);
       return line;
@@ -209,7 +209,7 @@ bool  LLRProgram::GetLineWithTestResult(char* line, uint32_t lineLength)
 
    // If there is another line in the file and it has "Starting Lucas" in it, then look for
    // the results from that test.
-   if (strstr(nextLine, "Starting Lucas") == NULL)
+   if (strstr(nextLine, "Starting Lucas") == nullptr)
    {
       fclose(fp);
       return true;

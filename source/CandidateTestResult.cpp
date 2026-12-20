@@ -401,7 +401,7 @@ void     CandidateTestResult::InsertUserPrime(double decimalLength, bool showOnW
          return;
    }
 
-   theTime = time(NULL);
+   theTime = time(nullptr);
 
    if (!ib_HaveSQLError)
    {

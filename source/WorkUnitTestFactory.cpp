@@ -50,13 +50,13 @@ void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, int32_t serverType,
 {
    char          *line, *ptr;
    char           endWorkUnit[100], prefix[50];
-   WorkUnitTest  *workUnitTest = NULL, *previousWorkUnitTest = NULL;
+   WorkUnitTest  *workUnitTest = nullptr, *previousWorkUnitTest = nullptr;
 
-   wu->m_FirstWorkUnitTest = NULL;
+   wu->m_FirstWorkUnitTest = nullptr;
    line = new char[BUFFER_SIZE];
    snprintf(endWorkUnit, 100, "End WorkUnit %" PRIu64" %s", wu->l_TestID, wu->s_Name);
 
-   while (fgets(line, BUFFER_SIZE, saveFile) != NULL)
+   while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
    {
       StripCRLF(line);
 
@@ -71,7 +71,7 @@ void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, int32_t serverType,
          *ptr = ':';
       }
 
-      workUnitTest = NULL;
+      workUnitTest = nullptr;
       if (serverType == ST_GFNDIVISOR)
          workUnitTest = new GFNDivisorWorkUnitTest(ip_Log, serverType, is_WorkSuffix, wu, ip_TestingProgramFactory);
       else if (serverType == ST_DMDIVISOR)
@@ -101,7 +101,7 @@ void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, int32_t serverType,
          wu->m_FirstWorkUnitTest = workUnitTest;
 	   else
 	   {
-	 	   if (previousWorkUnitTest != NULL)
+	 	   if (previousWorkUnitTest != nullptr)
 			   previousWorkUnitTest->SetNextWorkUnitTest(workUnitTest);
 	   }
 

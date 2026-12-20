@@ -18,15 +18,15 @@
 #define DC_DIFFMACHINE 3
 #define DC_ANY         4
 
-typedef struct
+struct delay_t
 {
    double    minLength;
    double    maxLength;
    int64_t   doubleCheckDelay;
    int64_t   expireDelay;
-} delay_t;
+};
 
-typedef struct
+struct globals_t
 {
    int32_t  i_PortID;
    int32_t  i_ServerType;
@@ -68,4 +68,4 @@ typedef struct
    SharedMemoryItem *p_Locker;
    bool     b_NoExpire;
    bool     b_NoNewWork;
-} globals_t;
+};

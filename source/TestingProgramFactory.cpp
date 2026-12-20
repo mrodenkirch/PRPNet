@@ -19,7 +19,7 @@ TestingProgramFactory::TestingProgramFactory(Log *theLog, string configFile)
    fp = fopen(configFile.c_str(), "r");
 
    // Extract the email ID and count the number of servers on this pass
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -252,10 +252,10 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(int32_t server
             return 0;
 
          if (theD > 1) {
-            if (ip_PFGWProgram != NULL)  return ip_PFGWProgram;
+            if (ip_PFGWProgram != nullptr)  return ip_PFGWProgram;
          } else {
-            if (ip_PRSTProgram != NULL)  return ip_PRSTProgram;
-            if (ip_PFGWProgram != NULL)  return ip_PFGWProgram;
+            if (ip_PRSTProgram != nullptr)  return ip_PRSTProgram;
+            if (ip_PFGWProgram != nullptr)  return ip_PFGWProgram;
          }
          break;
       case ST_SIERPINSKIRIESEL:
@@ -265,13 +265,13 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(int32_t server
          if (theD != 1)
             return 0;
 
-         if (ip_PRSTProgram != NULL)  return ip_PRSTProgram;
-         if (ip_PFGWProgram != NULL)  return ip_PFGWProgram;
+         if (ip_PRSTProgram != nullptr)  return ip_PRSTProgram;
+         if (ip_PFGWProgram != nullptr)  return ip_PFGWProgram;
          break;
       default:
          if (theC > 1 || theC < -1)
             return 0;
-         if (ip_PFGWProgram != NULL)
+         if (ip_PFGWProgram != nullptr)
             return ip_PFGWProgram;
    }
 

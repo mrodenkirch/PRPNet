@@ -2,11 +2,11 @@
 
 #include <cstdint>
 
-typedef struct {
+struct dmd_t {
    uint32_t n;
    uint32_t e;
    uint64_t rangeSize;
-} dmd_t;
+};
 
 // This is a list of Mersenne Primes supported by PRPNet for Double-Mersenne divisor
 // servers.  This table has defaults for the range sizes per Mersenne Prime.  The

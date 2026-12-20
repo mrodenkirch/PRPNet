@@ -163,7 +163,7 @@ int32_t  PrimeWorkSender::SendWorkToClient(int32_t sendWorkUnits, bool doubleChe
    if (doubleCheckOnly)
    {
       ip_Log->Debug(DEBUG_WORK, "%d: Looking for double-check work", ip_Socket->GetSocketID());
-      currentTime = (int64_t) time(NULL);
+      currentTime = (int64_t) time(nullptr);
 
       for (idx=0; idx<ii_DelayCount-1; idx++)
       {
@@ -816,7 +816,7 @@ bool     PrimeWorkSender::SendWork(string candidateName, int64_t theK, int32_t t
                            "( CandidateName, TestID, EmailID, MachineID, InstanceID, UserID, TeamID, EmailSent ) " \
                            "values ( ?,?,?,?,?,?,?,0 )";
 
-   lastUpdateTime = (int64_t) time(NULL);
+   lastUpdateTime = (int64_t) time(nullptr);
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
@@ -894,7 +894,7 @@ bool     PrimeWorkSender::UpdateGroupStats(string candidateName)
                            "   set CountInProgress = CountInProgress + 1 " \
                            " where k = %" PRIu64 " " \
                            "   and b = %d " \
-                           "   and c = %d ";
+                           "   and c = %d " \
                            "   and d = %d ";
 
 
@@ -912,7 +912,7 @@ bool     PrimeWorkSender::UpdateGroupStats(string candidateName)
    if (!success)
       return false;
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, theK, theB, theC);
+   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, theK, theB, theC, theD);
 
    // It is okay if no rows are updated as we don't want CountInProgress to go negative
    success = sqlStatement->Execute();

@@ -318,14 +318,14 @@ char* PromptForValue(const char* prompt, uint32_t verifyFile)
    // Do a lot of pre-validation so that the client doesn't send garbage data to the server
    // The server will re-validate, but this will help reduce wasted bandwidth in case the
    // file is unusable.
-   if ((fPtr = fopen(response, "r")) == NULL)
+   if ((fPtr = fopen(response, "r")) == nullptr)
    {
       printf("File [%s] could not be opened.\n", response);
       response[0] = 0;
       return response;
    }
 
-   if (fgets(readBuf, BUFFER_SIZE, fPtr) == NULL)
+   if (fgets(readBuf, BUFFER_SIZE, fPtr) == nullptr)
    {
       printf("File [%s] is empty.\n", response);
       response[0] = 0;
@@ -402,7 +402,7 @@ void  SendABCFile(const char *abcFileName)
 
    fPtr = fopen(abcFileName, "r");
 
-   if (fgets(readBuf, BUFFER_SIZE, fPtr) == NULL)
+   if (fgets(readBuf, BUFFER_SIZE, fPtr) == nullptr)
    {
       g_Socket->Send("End of File");
       fclose(fPtr);
@@ -437,7 +437,7 @@ void  SendABCFile(const char *abcFileName)
    g_Socket->StartBuffering();
 
    // Send the entire file and have the server parse it
-   while (fgets(readBuf, BUFFER_SIZE, fPtr) != NULL)
+   while (fgets(readBuf, BUFFER_SIZE, fPtr) != nullptr)
    {
       if (countSent && countSent % RECORDS_PER_CONFIRM == 0)
       {
@@ -528,7 +528,7 @@ void  SendFactorFile(const char *factorFileName)
    g_Socket->StartBuffering();
 
    // Send the entire file and have the server parse it
-   while (fgets(readBuf, BUFFER_SIZE, fPtr) != NULL)
+   while (fgets(readBuf, BUFFER_SIZE, fPtr) != nullptr)
    {
       if (countSent && countSent % RECORDS_PER_CONFIRM == 0)
       {
@@ -700,8 +700,8 @@ int main(int argc, char *argv[])
    int    deleteIt;
 
    hLogFile = CreateFile("prpadmin_memleak.txt", GENERIC_WRITE, 
-      FILE_SHARE_WRITE, NULL, CREATE_ALWAYS, 
-      FILE_ATTRIBUTE_NORMAL, NULL);
+      FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS,
+      FILE_ATTRIBUTE_NORMAL, nullptr);
 
    _CrtSetReportMode( _CRT_WARN, _CRTDBG_MODE_FILE);
    _CrtSetReportFile( _CRT_WARN, hLogFile);
@@ -727,7 +727,7 @@ int main(int argc, char *argv[])
    tmpFlag &= ~_CRTDBG_CHECK_CRT_DF;
    //tmpFlag |= _CRTDBG_CHECK_CRT_DF;
 
-   // Turn Off (AND) - DO NOT Keep freed memory blocks in the heap’s linked list and mark them as freed
+   // Turn Off (AND) - DO NOT Keep freed memory blocks in the heap's linked list and mark them as freed
    tmpFlag &= ~_CRTDBG_DELAY_FREE_MEM_DF;
 
    // Turn Off (AND) - Do NOT perform leak check at end of program run.

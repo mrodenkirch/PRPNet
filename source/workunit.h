@@ -3,7 +3,7 @@
 class WorkUnitTest;
 
 // This represents what the server sent and a few other client side pieces of information
-typedef struct workunit_t
+struct workunit_t
 {
    int64_t     l_TestID;
    char        s_Name[50];
@@ -19,5 +19,5 @@ typedef struct workunit_t
    int32_t     i_DecimalLength;
    bool        b_SRSkipped;
    WorkUnitTest *m_FirstWorkUnitTest;
-   struct workunit_t   *m_NextWorkUnit;
-} workunit_t;
+   workunit_t   *m_NextWorkUnit;
+};

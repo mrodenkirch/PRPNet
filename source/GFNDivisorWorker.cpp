@@ -50,7 +50,7 @@ bool  GFNDivisorWorker::ProcessWorkUnit(int32_t& specialsFound, bool inProgressO
    while (gfndPtr)
    {
       specialsFound++;
-      gfndPtr = (gfndivisor_t*)gfndPtr->m_NextGFNDivisor;
+      gfndPtr = gfndPtr->m_NextGFNDivisor;
    }
 
    seconds = wuTest->GetSeconds();
@@ -293,13 +293,13 @@ void  GFNDivisorWorker::Load(string saveFileName)
    int32_t        countScanned;
    workunit_t* wu = 0;
 
-   if ((fPtr = fopen(saveFileName.c_str(), "r")) == NULL)
+   if ((fPtr = fopen(saveFileName.c_str(), "r")) == nullptr)
    {
       printf("Could not open file [%s] for reading\n", saveFileName.c_str());
       exit(-1);
    }
 
-   while (fgets(line, BUFFER_SIZE, fPtr) != NULL)
+   while (fgets(line, BUFFER_SIZE, fPtr) != nullptr)
    {
       StripCRLF(line);
 

@@ -194,7 +194,7 @@ bool     DMDivisorWorkSender::SendWork(int32_t n, int64_t kMin, int64_t kMax)
       "( n, kMin, kMax, TestID, EmailID, MachineID, InstanceID, UserID ) " \
       "values ( ?,?,?,?,?,?,?,? )";
 
-   lastUpdateTime = (int64_t)time(NULL);
+   lastUpdateTime = (int64_t)time(nullptr);
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
    sqlStatement->BindInputParameter(n);

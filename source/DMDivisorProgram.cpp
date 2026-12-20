@@ -1,6 +1,18 @@
 #include <cstdlib>
 #include "DMDivisorProgram.h"
 
+DMDivisorProgram::~DMDivisorProgram()
+{
+   dmdivisor_t* dmdPtr;
+
+   while (ip_FirstDMDivisor)
+   {
+      dmdPtr = ip_FirstDMDivisor->m_NextDMDivisor;
+      delete ip_FirstDMDivisor;
+      ip_FirstDMDivisor = dmdPtr;
+   }
+}
+
 void     DMDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit)
 {
    theSocket->Send(GetStandardizedName().c_str());
@@ -15,11 +27,11 @@ testresult_t   DMDivisorProgram::Execute(int32_t serverType, uint32_t n, uint64_
    ii_ServerType = serverType;
    rate[0] = 0;
 
-   if ((fp = fopen("dm_rates.txt", "r")) != NULL)
+   if ((fp = fopen("dm_rates.txt", "r")) != nullptr)
    {
       uint32_t dmN, factorsPerSecond, secondsPerFactor, minutesForRate;
 
-      while (fgets(line, 2000, fp) != NULL)
+      while (fgets(line, 2000, fp) != nullptr)
       {
          if (memcmp(line, "rate=", 5))
             continue;
@@ -84,7 +96,7 @@ testresult_t   DMDivisorProgram::ParseTestResults()
 
    Sleep(100);
    tryCount = 1;
-   while ((fp = fopen(fileName, "r")) == NULL)
+   while ((fp = fopen(fileName, "r")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -135,7 +147,7 @@ testresult_t   DMDivisorProgram::ParseTestResults()
    }
 
    strcpy(fileName, "dm_factors.txt");
-   if ((fp = fopen(fileName, "r")) != NULL)
+   if ((fp = fopen(fileName, "r")) != nullptr)
    {
       while (fgets(line, sizeof(line), fp))
       {
@@ -220,10 +232,8 @@ void  DMDivisorProgram::DetermineVersion(void)
 
 void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
 {
-   dmdivisor_t* dmdPtr, * listPtr;
-
-   dmdPtr = (dmdivisor_t*)malloc(sizeof(dmdivisor_t));
-   dmdPtr->m_NextDMDivisor = 0;
+   dmdivisor_t* dmdPtr = new dmdivisor_t;
+   dmdPtr->m_NextDMDivisor = nullptr;
    strcpy(dmdPtr->s_Divisor, divisor);
 
    if (!ip_FirstDMDivisor)
@@ -232,10 +242,10 @@ void  DMDivisorProgram::AddDMDivisorToList(char* divisor)
       return;
    }
 
-   listPtr = ip_FirstDMDivisor;
+   dmdivisor_t* listPtr = ip_FirstDMDivisor;
 
    while (listPtr->m_NextDMDivisor)
-      listPtr = (dmdivisor_t*)listPtr->m_NextDMDivisor;
+      listPtr = listPtr->m_NextDMDivisor;
 
    listPtr->m_NextDMDivisor = dmdPtr;
 }

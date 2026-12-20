@@ -12,7 +12,7 @@
 #include "DBInterface.h"
 #define  MAX_PARAMETERS    400
 
-typedef struct
+struct sql_param_t
 {
    SQLSMALLINT    sqlType;
    char          *charValue;
@@ -20,7 +20,7 @@ typedef struct
    int32_t        int32Value;
    int64_t        int64Value;
    double         doubleValue;
-} sql_param_t;
+};
 
 class SQLStatement
 {

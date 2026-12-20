@@ -80,7 +80,7 @@ bool   GenericStatsUpdater::InsertCandidate(string candidateName, int64_t theK, 
 
    ip_CandidateLoader->SetInputParameterValue(candidateName, true);
    ip_CandidateLoader->SetInputParameterValue(1);
-   ip_CandidateLoader->SetInputParameterValue((int64_t) time(NULL));
+   ip_CandidateLoader->SetInputParameterValue((int64_t) time(nullptr));
    ip_CandidateLoader->SetInputParameterValue(is_GroupName);
 
    return ip_CandidateLoader->Execute();
