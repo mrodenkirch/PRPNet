@@ -93,7 +93,7 @@ void    Mail::AppendLine(int32_t newLines, const string line, ...)
    ip_Socket->Send("%s  ", theLine);
 }
 
-bool     Mail::SendMessage(void)
+bool     Mail::SendMessage()
 {
    if (!ip_Socket->GetIsOpen())
       return false;
@@ -116,7 +116,7 @@ bool     Mail::SendMessage(void)
    return true;
 }
 
-uint32_t  Mail::GetLine(void)
+uint32_t  Mail::GetLine()
 {
    const char *data = nullptr;
    while (!data)

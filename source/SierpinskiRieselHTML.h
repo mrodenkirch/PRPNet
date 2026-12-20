@@ -8,5 +8,5 @@ public:
    SierpinskiRieselHTML(globals_t *theGlobals) : PrimeHTMLGenerator(theGlobals) {};
 
 private:
-   void     ServerStats(void);
+   void     ServerStats();
 };

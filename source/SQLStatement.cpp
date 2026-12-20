@@ -74,7 +74,7 @@ SQLStatement::SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ..
 }
 
 // Destructor
-SQLStatement::~SQLStatement(void)
+SQLStatement::~SQLStatement()
 {
    int32_t  ii;
 
@@ -91,7 +91,7 @@ SQLStatement::~SQLStatement(void)
    delete [] is_MessageText;
 }
 
-void     SQLStatement::CloseCursor(void)
+void     SQLStatement::CloseCursor()
 {
    ib_OpenCursor = false;
 
@@ -101,7 +101,7 @@ void     SQLStatement::CloseCursor(void)
 //****************************************************************************************************//
 // Execute an INSERT/UPDATE/DELETE statement that has bound variables
 //****************************************************************************************************//
-bool     SQLStatement::Execute(void)
+bool     SQLStatement::Execute()
 {
    int32_t     canContinue = true;
    SQLRETURN   sqlReturnCode;
@@ -182,7 +182,7 @@ bool     SQLStatement::FetchRow(int32_t fetchAndClose)
 //****************************************************************************************************//
 // Replace the "?" in the SQL statement with the value bound to it.  This will help with tracing.
 //****************************************************************************************************//
-const char  *SQLStatement::ExpandStatement(void)
+const char  *SQLStatement::ExpandStatement()
 {
    int      parameterIndex;
    size_t   parameterPosition;

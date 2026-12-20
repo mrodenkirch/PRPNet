@@ -1,7 +1,7 @@
 #include "MailFactory.h"
 #include "PrimeMail.h"
 
-Mail   *MailFactory::GetInstance(const globals_t * const globals, const string &smtpServer, const int32_t smtpPort) const
+Mail   *MailFactory::GetInstance(const globals_t * const globals, const string &smtpServer, const int32_t smtpPort)
 {
    Mail   *pMail;
 

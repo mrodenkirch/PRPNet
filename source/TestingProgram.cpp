@@ -38,7 +38,7 @@ void  TestingProgram::SetNumber(const servertype_t serverType, string suffix, st
    ii_d = theD;
 }
 
-bool  TestingProgram::ValidateExe(void)
+bool  TestingProgram::ValidateExe()
 {
    struct stat buf;
    char   exeName[100];

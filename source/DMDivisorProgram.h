@@ -14,7 +14,7 @@ public:
 
    void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
 
-   string      GetStandardizedName(void) { return "dmdsieve"; };
+   string      GetStandardizedName() { return "dmdsieve"; };
 
    testresult_t   Execute(servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
 
@@ -22,9 +22,9 @@ public:
 
    testresult_t   ParseTestResults(testtype_t testType) { return TR_CANCELLED; };
 
-   void        DetermineVersion(void);
+   void        DetermineVersion();
 
-   dmdivisor_t* GetDMDivisorList(void) { return ip_FirstDMDivisor; };
+   dmdivisor_t* GetDMDivisorList() { return ip_FirstDMDivisor; };
 
 private:
    bool        GetLineWithTestResult(char* line, uint32_t lineLength);

@@ -13,11 +13,11 @@ public:
 
    void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
 
-   string      GetStandardizedName(void) { return "pfgw"; };
+   string      GetStandardizedName() { return "pfgw"; };
 
    testresult_t   Execute(testtype_t testType);
 
-   void        DetermineVersion(void);
+   void        DetermineVersion();
 
    testresult_t   PRPTest(const char* fileName);
 
@@ -30,7 +30,7 @@ private:
 
    void        AddGFNDivisorToList(int32_t n, int64_t k, const char *divisor);
 
-   void        DetermineDecimalLength(void);
+   void        DetermineDecimalLength();
 
    gfndivisor_t      *ip_FirstGFNDivisor;
 };

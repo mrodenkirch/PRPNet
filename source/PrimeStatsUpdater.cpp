@@ -288,7 +288,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
 
 // This procedure is used to recompute the user stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupUserStats(void)
+bool  PrimeStatsUpdater::RollupUserStats()
 {
    SQLStatement *sqlStatement;
    bool        success;
@@ -335,7 +335,7 @@ bool  PrimeStatsUpdater::RollupUserStats(void)
 
 // This procedure is used to recompute the team stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupTeamStats(void)
+bool  PrimeStatsUpdater::RollupTeamStats()
 {
    SQLStatement *sqlStatement;
    bool        success;
@@ -383,7 +383,7 @@ bool  PrimeStatsUpdater::RollupTeamStats(void)
 
 // This procedure is used to recompute the user team stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupUserTeamStats(void)
+bool  PrimeStatsUpdater::RollupUserTeamStats()
 {
    SQLStatement *sqlStatement;
    bool        success;

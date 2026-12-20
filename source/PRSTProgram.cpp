@@ -129,7 +129,7 @@ testresult_t   PRSTProgram::ParseTestResults(testtype_t testType)
    }
 }
 
-void  PRSTProgram::DetermineVersion(void)
+void  PRSTProgram::DetermineVersion()
 {
    char  command[200], line[200];
 
@@ -175,7 +175,7 @@ void  PRSTProgram::DetermineVersion(void)
    }
 }
 
-bool  PRSTProgram::IsPerformingProthTest(void)
+bool  PRSTProgram::IsPerformingProthTest()
 {
    switch (ii_ServerType) {
       case ST_SIERPINSKIRIESEL:

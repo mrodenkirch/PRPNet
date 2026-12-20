@@ -1,7 +1,7 @@
 #include "GFNDivisorServerHelper.h"
 #include "SQLStatement.h"
 
-int32_t   GFNDivisorServerHelper::ComputeHoursRemaining(void)
+int32_t   GFNDivisorServerHelper::ComputeHoursRemaining()
 {
    int64_t  minTime, nowTime, completedRanges, totalRanges;
    const char* selectSQL1 = "select min(lastUpdateTime), count(*) " \

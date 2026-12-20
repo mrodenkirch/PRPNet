@@ -774,7 +774,7 @@ void  Candidate::AddGFNToList(char *divisor)
    listPtr->m_NextGFN = gfnPtr;
 }
 
-uint32_t  Candidate::HasPendingTest(void)
+uint32_t  Candidate::HasPendingTest()
 {
    test_t  *tPtr;
 

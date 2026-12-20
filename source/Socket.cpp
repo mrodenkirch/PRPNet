@@ -46,7 +46,7 @@ Socket::~Socket()
    delete [] is_ReadBuffer;
 }
 
-SharedMemoryItem  *Socket::GetThreadWaiter(void)
+SharedMemoryItem  *Socket::GetThreadWaiter()
 {
    char   id[10];
 
@@ -113,7 +113,7 @@ int32_t  Socket::GetAddress(const string& serverName)
 // PPRNet uses \n as a delimiter within buffered messages.  Search for the \n,
 // send the string leading up to it, then move the pointer to the character
 // after the \n.
-char    *Socket::GetNextMessageFromReadBuffer(void)
+char    *Socket::GetNextMessageFromReadBuffer()
 {
    strcpy(is_TempReadBuffer, is_ReadBuffer);
 
@@ -314,7 +314,7 @@ bool     Socket::Send(const char* fmt, ...)
    return SendBuffer(is_TempSendBuffer);
 }
 
-void     Socket::SendNewLine(void) const
+void     Socket::SendNewLine() const
 {
    if (ib_IsMail && ib_IsSendBuffering)
    {
@@ -329,7 +329,7 @@ void     Socket::SendNewLine(void) const
 }
 
 // Send whatever is remaining in our buffer
-bool     Socket::SendBuffer(void)
+bool     Socket::SendBuffer()
 {                            
    ib_IsSendBuffering = false;
 

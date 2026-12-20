@@ -13,7 +13,7 @@ public:
 
    PrimeServerHelper(DBInterface* dbInterface, Log *log) : ServerHelper(dbInterface, log) {};
 
-   int32_t  ComputeHoursRemaining(void);
+   int32_t  ComputeHoursRemaining();
 
    void     ExpireTests(bool canExpire, int32_t delayCount, delay_t *delays);
 
@@ -21,5 +21,5 @@ public:
 
    void     LoadABCFile(string abcFile);
 
-   void     UpdateCandidateGroupIds(void);
+   void     UpdateCandidateGroupIds();
 };

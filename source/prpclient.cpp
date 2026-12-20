@@ -62,20 +62,20 @@ int32_t  gi_StopASAPOption;
 #endif
 
 // procedure declarations
-uint32_t FindNextServerForWork(void);
-uint32_t FindAnyAvailableServerForWork(void);
-uint32_t FindAnyIncompleteWork(void);
+uint32_t FindNextServerForWork();
+uint32_t FindAnyAvailableServerForWork();
+uint32_t FindAnyIncompleteWork();
 bool     DoWork(uint32_t serverIdx, bool inProgressOnly);
 void     ProcessINIFile(string configFile);
 void     ReprocessINIFile(string configFile);
 void     ProcessCommandLine(int count, char *arg[]);
-void     ValidateConfiguration(void);
+void     ValidateConfiguration();
 void     AllocateWorkClasses(string configFile);
 void     SetQuitting(int sig);
 void     RemoveTempFiles(string filter);
-bool     CheckForIncompleteWork(void);
+bool     CheckForIncompleteWork();
 int32_t  PromptForStartOption(ServerHandler *serverHandler);
-void     CleanUpAndExit(void);
+void     CleanUpAndExit();
 void     TerminateWithError(const char* fmt, ...);
 
 // Since we could not connect to our first choice for work, find any
@@ -111,7 +111,7 @@ uint32_t FindAnyIncompleteWork()
 
 // Find the next server that we want to get work from based upon
 // the percentage of work to be done for that server
-uint32_t FindNextServerForWork(void)
+uint32_t FindNextServerForWork()
 {
    int32_t  serverIdx;
    ServerHandler *serverHandler;
@@ -930,7 +930,7 @@ void  RemoveTempFiles(string filter)
    unlink("file_list.out");
 }
 
-bool  CheckForIncompleteWork(void)
+bool  CheckForIncompleteWork()
 {
    int32_t  serverIdx;
    int32_t  startOption = gi_StartOption;
@@ -1037,7 +1037,7 @@ void  TerminateWithError(const char* fmt, ...)
    Sleep(10000);
 }
 
-void  CleanUpAndExit(void)
+void  CleanUpAndExit()
 {
    int32_t  serverIdx;
 

@@ -27,21 +27,21 @@ class DBInterface
 public:
    DBInterface(Log *theLog, string iniFileName);
 
-   ~DBInterface(void);
+   ~DBInterface();
 
    void           ProcessIniFile(string iniFileName);
-   int32_t        Initialize(void);
-   int32_t        IsConnected(void) { return ib_connected; };
-   void           Disconnect(void);
+   int32_t        Initialize();
+   int32_t        IsConnected() { return ib_connected; };
+   void           Disconnect();
    int32_t        Connect(int32_t clientID);
 
-   int32_t        GetClientID(void) { return ii_ClientID; };
-   void           Commit(void);
-   void           Rollback(void);
+   int32_t        GetClientID() { return ii_ClientID; };
+   void           Commit();
+   void           Rollback();
 
-   SQLHDBC        GetConnectionHandle(void) { return ip_SQLConnectionHandle; };
+   SQLHDBC        GetConnectionHandle() { return ip_SQLConnectionHandle; };
 
-   [[nodiscard]] dbvendor_t GetDBVendor(void) const { return ii_Vendor; };
+   [[nodiscard]] dbvendor_t GetDBVendor() const { return ii_Vendor; };
 
 private:
    SQLHENV        ip_SQLEnvironmentHandle;

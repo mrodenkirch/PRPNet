@@ -15,7 +15,7 @@ public:
 
    void     SetDBInterface(DBInterface *dbInterface) { ip_DBInterface = dbInterface; };
 
-   virtual void MailSpecialResults(void) = 0;
+   virtual void MailSpecialResults() = 0;
 
    virtual void MailLowWorkNotification(const int32_t daysLeft) = 0;
 
@@ -24,7 +24,7 @@ protected:
 
    void     AppendLine(int32_t newLines, const string line, ...);
 
-   bool     SendMessage(void);
+   bool     SendMessage();
 
    Log     *ip_Log;
    DBInterface *ip_DBInterface;
@@ -36,7 +36,7 @@ protected:
    const servertype_t ii_ServerType;
 
 private:
-   uint32_t GetLine(void);
+   uint32_t GetLine();
 
    bool     SendHeader(const string &toEmailID, const string &theSubject);
 

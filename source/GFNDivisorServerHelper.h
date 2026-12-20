@@ -13,7 +13,7 @@ public:
 
    GFNDivisorServerHelper(DBInterface* dbInterface, globals_t* globals) : ServerHelper(dbInterface, globals) {};
 
-   int32_t  ComputeHoursRemaining(void);
+   int32_t  ComputeHoursRemaining();
 
    void     ExpireTests(bool canExpire, int32_t delayCount, delay_t* delays);
 

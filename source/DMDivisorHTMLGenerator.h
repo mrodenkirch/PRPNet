@@ -8,7 +8,7 @@ class DMDivisorHTMLGenerator : public HTMLGenerator
 public:
    explicit DMDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
 
-   void     ServerStats(void) override;
+   void     ServerStats() override;
 
 protected:
    bool     SendSpecificPage(string thePage) override;
@@ -16,9 +16,9 @@ protected:
    void     PendingTests();
    void     DivisorsFound();
 
-   void     SendLinks(void) override;
+   void     SendLinks() override;
 
-   ServerHelper* GetServerHelper(void) override { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
+   ServerHelper* GetServerHelper() override { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
 
 private:
    void     ConvertToScientificNotation(int32_t n, int64_t valueInt, string& valueStr);

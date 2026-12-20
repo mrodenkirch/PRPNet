@@ -29,9 +29,9 @@ static Log       *g_Log;
 static PRPClientSocket *g_Socket;
 
 // procedure declarations
-static void     AdminMenu(void);
-static bool     OpenAdminSocket(void);
-static void     CloseAdminSocket(void);
+static void     AdminMenu();
+static bool     OpenAdminSocket();
+static void     CloseAdminSocket();
 static char    *PromptForValue(const char *prompt, uint32_t verifyFile);
 static uint64_t PromptForIntegerValue(const char* prompt, uint64_t maxAllowedValue);
 static bool     VerifyCommand(const char *theCommand);
@@ -47,7 +47,7 @@ static void     AddDMRange(uint32_t n, uint64_t kMin, uint32_t rangeCount, uint6
 static void     Usage(char *exeName);
 static bool     ConfirmBatch(int countSent, bool allDone);
 
-void      AdminMenu(void)
+void      AdminMenu()
 {
    int   menuitem = -1;
    char  response[500], *theMessage;
@@ -335,7 +335,7 @@ char* PromptForValue(const char* prompt, const uint32_t verifyFile)
    return response;
 }
 
-bool     OpenAdminSocket(void)
+bool     OpenAdminSocket()
 {
    const string userID = "admin_user";
    const string machineID = "admin_machine";
@@ -354,7 +354,7 @@ bool     OpenAdminSocket(void)
    return false;
 }
 
-void      CloseAdminSocket(void)
+void      CloseAdminSocket()
 {
    if (!g_Socket)
       return;

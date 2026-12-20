@@ -1,7 +1,7 @@
 #include "GenericHTML.h"
 #include "SQLStatement.h"
 
-void  GenericHTML::ServerStats(void)
+void  GenericHTML::ServerStats()
 {
    SQLStatement *sqlStatement;
    int32_t     c;

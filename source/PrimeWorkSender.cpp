@@ -607,7 +607,7 @@ int32_t  PrimeWorkSender::SelectCandidates(int32_t sendWorkUnits)
    return sentWorkUnits;
 }
 
-bool     PrimeWorkSender::CanHandleDGT1WhenDGT1(void)
+bool     PrimeWorkSender::CanHandleDGT1WhenDGT1()
 {
    // These are the only server types where it is possible for d > 1.
    if (ii_ServerType != ST_SIERPINSKIRIESEL && ii_ServerType != ST_FIXEDBKC && ii_ServerType != ST_FIXEDBNC)
@@ -883,29 +883,26 @@ bool     PrimeWorkSender::SendWork(string candidateName, int64_t theK, int32_t t
 
 bool     PrimeWorkSender::UpdateGroupStats(string candidateName)
 {
-   SQLStatement* sqlStatement;
    int64_t     theK, theC;
    int32_t     theB, theD;
-   bool        success;
-   const char* selectSQL = "select k, b, c, d " \
+   constexpr auto selectSQL = "select k, b, c, d " \
                            "  from Candidate " \
                            " where CandidateName = ?";
-   const char* updateSQL = "update CandidateGroupStats " \
+   constexpr auto updateSQL = "update CandidateGroupStats " \
                            "   set CountInProgress = CountInProgress + 1 " \
                            " where k = %" PRIu64 " " \
                            "   and b = %d " \
                            "   and c = %d " \
                            "   and d = %d ";
 
-
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
-   sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   sqlStatement->BindInputParameter(std::move(candidateName), NAME_LENGTH);
    sqlStatement->BindSelectedColumn(&theK);
    sqlStatement->BindSelectedColumn(&theB);
    sqlStatement->BindSelectedColumn(&theC);
    sqlStatement->BindSelectedColumn(&theD);
 
-   success = sqlStatement->FetchRow(true);
+   bool success = sqlStatement->FetchRow(true);
 
    delete sqlStatement;
 

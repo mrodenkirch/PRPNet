@@ -5,10 +5,10 @@
 class GFNStatsUpdater : public PrimeStatsUpdater
 {
 public:
-   static bool RequiresCandidateGroupId(void) { return true; }
+   static bool RequiresCandidateGroupId() { return true; }
 
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "b"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "b"; }
 
    string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) override;
 };

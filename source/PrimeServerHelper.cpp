@@ -5,7 +5,7 @@
 #include "StatsUpdaterFactory.h"
 #include "PrimeStatsUpdater.h"
 
-int32_t   PrimeServerHelper::ComputeHoursRemaining(void)
+int32_t   PrimeServerHelper::ComputeHoursRemaining()
 {
    SQLStatement *sqlStatement;
    int32_t  countTested, countUntested, hoursLeft;
@@ -170,24 +170,20 @@ void  PrimeServerHelper::UnhideSpecials(int32_t unhideSeconds)
                                     unhideCount, ((unhideCount>1) ? "s" : ""));
 }
 
-void      PrimeServerHelper::LoadABCFile(string abcFile)
+void      PrimeServerHelper::LoadABCFile(const string abcFile)
 {
-   SQLStatement* selectStatement;
-   LengthCalculator* lengthCalculator;
-   StatsUpdaterFactory* suf;
-   PrimeStatsUpdater* su;
-   int32_t    totalEntries, newEntries, badEntries, dupEntries, failedInserts;
+   int32_t newEntries, badEntries, dupEntries, failedInserts;
    int32_t    countFound;
    int64_t    theK, theC;
    int32_t    theB, theN, theD;
    double     decimalLength;
    string     candidateName;
-   const char* selectSQL = "select count(*) from Candidate " \
+   constexpr auto selectSQL = "select count(*) from Candidate " \
       " where CandidateName = ?";
 
    ip_DBInterface->Connect(3);
 
-   ABCParser* abcParser = new ABCParser(ii_ServerType, abcFile);
+   auto* abcParser = new ABCParser(ii_ServerType, abcFile);
 
    if (!abcParser->IsValidFormat())
    {
@@ -196,20 +192,19 @@ void      PrimeServerHelper::LoadABCFile(string abcFile)
       return;
    }
 
-   suf = new StatsUpdaterFactory();
-   su = (PrimeStatsUpdater *) suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ib_NeedsDoubleCheck);
-   delete suf;
+   auto* su = dynamic_cast<PrimeStatsUpdater*>(StatsUpdaterFactory::GetInstance(
+      ip_DBInterface, ip_Log, ii_ServerType, ib_NeedsDoubleCheck));
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   auto* selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindInputParameter(candidateName, NAME_LENGTH, false);
    selectStatement->BindSelectedColumn(&countFound);
 
-   totalEntries = newEntries = badEntries = dupEntries = failedInserts = 0;
-   lengthCalculator = new LengthCalculator(ii_ServerType, ip_DBInterface, ip_Log);
+   int32_t totalEntries = newEntries = badEntries = dupEntries = failedInserts = 0;
+   auto* lengthCalculator = new LengthCalculator(ii_ServerType, ip_DBInterface, ip_Log);
 
    while (true)
    {
-      rowtype_t rowType = abcParser->GetNextCandidate(candidateName, theK, theB, theN, theC, theD);
+      const rowtype_t rowType = abcParser->GetNextCandidate(candidateName, theK, theB, theN, theC, theD);
 
       if (rowType == RT_IGNORE)
          continue;
@@ -282,25 +277,21 @@ void      PrimeServerHelper::LoadABCFile(string abcFile)
    ip_Log->LogMessage("%d new candidates added through the ABC file", newEntries);
 }
 
-void      PrimeServerHelper::UpdateCandidateGroupIds(void)
+void      PrimeServerHelper::UpdateCandidateGroupIds()
 {
-   SQLStatement* selectStatement;
-   StatsUpdaterFactory* suf;
-   PrimeStatsUpdater* su;
-   int32_t     totalSuccess, totalFailed, countFound  = 0;
+   int32_t countFound  = 0;
    int64_t     theK, theC;
    int32_t     theB, theN, theD;
    char        candidateName[NAME_LENGTH+1];
-   const char* selectSQL1 = "select count(*) from Candidate where candidateGroupId is null";
-   const char* selectSQL2 = "select candidateName, k, b, n, c, d from Candidate where candidateGroupId is null";
+   constexpr auto selectSQL1 = "select count(*) from Candidate where candidateGroupId is null";
+   constexpr auto selectSQL2 = "select candidateName, k, b, n, c, d from Candidate where candidateGroupId is null";
 
    ip_DBInterface->Connect(3);
 
-   suf = new StatsUpdaterFactory();
-   su = (PrimeStatsUpdater*)suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ib_NeedsDoubleCheck);
-   delete suf;
+   auto* su = dynamic_cast<PrimeStatsUpdater*>(StatsUpdaterFactory::GetInstance(
+      ip_DBInterface, ip_Log, ii_ServerType, ib_NeedsDoubleCheck));
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL1);
+   auto* selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL1);
    selectStatement->BindSelectedColumn(&countFound);
 
    selectStatement->FetchRow(true);
@@ -314,7 +305,8 @@ void      PrimeServerHelper::UpdateCandidateGroupIds(void)
 
    ip_Log->LogMessage("Updating Candidate.candidateGroupId due to upgrade");
 
-   totalSuccess = totalFailed = 0;
+   int32_t totalSuccess = 0;
+   int32_t totalFailed = 0;
 
    selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL2);
    selectStatement->BindSelectedColumn(candidateName, NAME_LENGTH);

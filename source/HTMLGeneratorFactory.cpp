@@ -1,7 +1,6 @@
 #include "HTMLGeneratorFactory.h"
 #include "SimplePrimeHTML.h"
 #include "SierpinskiRieselHTML.h"
-#include "GenericHTML.h"
 #include "DMDivisorHTMLGenerator.h"
 #include "GFNDivisorHTMLGenerator.h"
 

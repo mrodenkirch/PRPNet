@@ -28,7 +28,7 @@ bool     DMDivisorHTMLGenerator::SendSpecificPage(string thePage)
    return true;
 }
 
-void     DMDivisorHTMLGenerator::PendingTests(void)
+void     DMDivisorHTMLGenerator::PendingTests()
 {
    SQLStatement* sqlStatement;
    int64_t     testID, expireSeconds;
@@ -111,7 +111,7 @@ void     DMDivisorHTMLGenerator::PendingTests(void)
    delete sqlStatement;
 }
 
-void     DMDivisorHTMLGenerator::DivisorsFound(void)
+void     DMDivisorHTMLGenerator::DivisorsFound()
 {
    SQLStatement* sqlStatement;
    int64_t    dateReported;
@@ -169,7 +169,7 @@ void     DMDivisorHTMLGenerator::DivisorsFound(void)
    delete sqlStatement;
 }
 
-void  DMDivisorHTMLGenerator::ServerStats(void)
+void  DMDivisorHTMLGenerator::ServerStats()
 {
    SQLStatement* sqlStatement;
    int64_t     kMin, kMax;

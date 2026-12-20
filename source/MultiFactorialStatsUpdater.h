@@ -5,9 +5,9 @@
 class MultiFactorialStatsUpdater : public PrimeStatsUpdater
 {
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "n"; }
 
-   string GetInsertSqlForCandidateGroupStats(void) override {
+   string GetInsertSqlForCandidateGroupStats() override {
       return "insert into CandidateGroupStats (candidateGroupId, b, c) (select distinct candidateGroupId, b, c from Candidate)";
    };
 

@@ -112,7 +112,7 @@ void  Worker::AddWorkUnitToList(workunit_t *wu)
    }
 }
 
-bool  Worker::CanDoAnotherTest(void)
+bool  Worker::CanDoAnotherTest()
 {
    workunit_t *wu;
 
@@ -133,7 +133,7 @@ bool  Worker::CanDoAnotherTest(void)
    return false;
 }
 
-bool  Worker::HaveInProgressTest(void)
+bool  Worker::HaveInProgressTest()
 {
    workunit_t *wu;
 

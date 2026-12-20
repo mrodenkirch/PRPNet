@@ -8,17 +8,17 @@ public:
    GeneferProgram(Log *theLog, string programName) :
       TestingProgram(theLog, programName) { ii_ProgramCount = 0; };
 
-   uint32_t    ValidateExe(void);
+   uint32_t    ValidateExe();
 
    void        AddProgram(string programName);
 
    void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
 
-   string      GetStandardizedName(void) { return "genefer"; };
+   string      GetStandardizedName() { return "genefer"; };
 
    testresult_t   Execute(testtype_t testType);
 
-   void        DetermineVersion(void);
+   void        DetermineVersion();
 
 private:
    testresult_t   ParseTestResults(testtype_t testType);

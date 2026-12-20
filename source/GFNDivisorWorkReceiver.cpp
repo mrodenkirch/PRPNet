@@ -1,22 +1,19 @@
 #include "GFNDivisorWorkReceiver.h"
 
-GFNDivisorWorkReceiver::GFNDivisorWorkReceiver(DBInterface* dbInterface, Socket* theSocket, globals_t* globals,
+#include <utility>
+
+GFNDivisorWorkReceiver::GFNDivisorWorkReceiver(DBInterface* dbInterface, Socket* theSocket, const globals_t* globals,
    string userID, string emailID,
    string machineID, string instanceID, string teamID)
    : WorkReceiver(dbInterface, theSocket, globals,
-      userID, emailID, machineID, instanceID, teamID)
-{
-}
-
-GFNDivisorWorkReceiver::~GFNDivisorWorkReceiver()
+      std::move(userID), std::move(emailID), std::move(machineID), std::move(instanceID), std::move(teamID))
 {
 }
 
 void  GFNDivisorWorkReceiver::ProcessMessage(string theMessage)
 {
    char     tempMessage[200];
-   char* readBuf;
-   int32_t  testsReturned, testsAccepted, ignoreBad;
+   int32_t testsAccepted;
 
    strcpy(tempMessage, theMessage.c_str());
    if (sscanf(tempMessage, "RETURNWORK %s", is_ClientVersion) != 1)
@@ -25,9 +22,9 @@ void  GFNDivisorWorkReceiver::ProcessMessage(string theMessage)
       return;
    }
 
-   testsReturned = testsAccepted = 0;
-   ignoreBad = false;
-   readBuf = ip_Socket->Receive();
+   int32_t testsReturned = testsAccepted = 0;
+   bool ignoreBad = false;
+   char* readBuf = ip_Socket->Receive();
    while (readBuf)
    {
       if (!memcmp(readBuf, "End of Message", 14))
@@ -76,10 +73,8 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
    char     tempMessage[200];
    char     name[60];
    int64_t  kMin, kMax, kTemp, testID;
-   int32_t  returnCode, n;
-   bool     success;
-   SQLStatement* sqlStatement;
-   const char* selectSQL = "select kMax from GFNDRangeTest " \
+   int32_t n;
+   constexpr auto selectSQL = "select kMax from GFNDRangeTest " \
       " where n = ? " \
       "   and kMin = ? " \
       "   and kMax = ? " \
@@ -93,13 +88,13 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
       return false;
    }
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    sqlStatement->BindInputParameter(n);
    sqlStatement->BindInputParameter(kMin);
    sqlStatement->BindInputParameter(kMax);
    sqlStatement->BindInputParameter(testID);
    sqlStatement->BindSelectedColumn(&kTemp);
-   success = sqlStatement->FetchRow(true);
+   const bool success = sqlStatement->FetchRow(true);
    delete sqlStatement;
 
    snprintf(name, 60, "%u_%" PRIu64"_%" PRIu64"", n, kMin, kMax);
@@ -118,7 +113,7 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
       return false;
    }
 
-   returnCode = ReceiveWorkUnit(n, kMin, kMax, testID);
+   int32_t returnCode = ReceiveWorkUnit(n, kMin, kMax, testID);
 
    switch (returnCode)
    {
@@ -184,11 +179,9 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
    return false;
 }
 
-int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(int32_t n, int64_t kMin, int64_t kMax, int64_t testID)
+int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(const int32_t n, const int64_t kMin, const int64_t kMax, const int64_t testID)
 {
-   int32_t  returnCode;
-
-   returnCode = ProcessWorkUnit(n, kMin, kMax, testID);
+   const int32_t returnCode = ProcessWorkUnit(n, kMin, kMax, testID);
 
    if (returnCode == CT_SUCCESS || returnCode == CT_ABANDONED || returnCode == CT_OBSOLETE)
       ip_DBInterface->Commit();
@@ -198,24 +191,21 @@ int32_t  GFNDivisorWorkReceiver::ReceiveWorkUnit(int32_t n, int64_t kMin, int64_
    return returnCode;
 }
 
-int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_t kMax, int64_t testID)
+int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(const int32_t n, const int64_t kMin, const int64_t kMax, const int64_t testID)
 {
-   char* theMessage;
    int64_t   endMin, endMax, endTestID;
-   bool      abandoned = false, haveStats = false, success;
-   int32_t   gotTerminator;
+   bool      abandoned = false, haveStats = false;
    int32_t   endN, finds = 0;
    double    secondsToTestRange;
    char      theDivisor[ID_LENGTH];
-   SQLStatement* sqlStatement;
-   const char* updateRange = "update GFNDRange " \
+   constexpr auto updateRange = "update GFNDRange " \
       "   set rangeStatus = 2, " \
       "       divisors = ?, " \
       "       lastUpdateTime = ? " \
       " where n = ? " \
       "   and kMin = ?" \
       "   and kMax = ?";
-   const char* updateRangeTest = "update GFNDRangeTest " \
+   constexpr auto updateRangeTest = "update GFNDRangeTest " \
       "   set secondsToTestRange = ?, " \
       "       searchingProgram = ?, " \
       "       searchingProgramVersion = ? " \
@@ -224,8 +214,8 @@ int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_
       "   and kMax = ?" \
       "   and TestID = ?";
 
-   gotTerminator = false;
-   theMessage = ip_Socket->Receive(1);
+   bool gotTerminator = false;
+   char* theMessage = ip_Socket->Receive(1);
    while (theMessage)
    {
       // Not only must the "End Of WorkUnit" message exist, but it must be for
@@ -289,7 +279,7 @@ int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_
          return CT_SQL_ERROR;
    }
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateRangeTest);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateRangeTest);
    sqlStatement->BindInputParameter(secondsToTestRange);
    sqlStatement->BindInputParameter(ic_Program, NAME_LENGTH);
    sqlStatement->BindInputParameter(ic_ProgramVersion, NAME_LENGTH);
@@ -298,7 +288,7 @@ int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_
    sqlStatement->BindInputParameter(kMax);
    sqlStatement->BindInputParameter(testID);
 
-   success = sqlStatement->Execute();
+   bool success = sqlStatement->Execute();
 
    delete sqlStatement;
 
@@ -323,28 +313,26 @@ int32_t  GFNDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_
 }
 
 // Abandon the test by deleting the CandidateTest record, then resetting the Candidate
-bool     GFNDivisorWorkReceiver::AbandonTest(int32_t n, int64_t kMin, int64_t kMax, int64_t testID)
+bool     GFNDivisorWorkReceiver::AbandonTest(const int32_t n, const int64_t kMin, const int64_t kMax, const int64_t testID) const
 {
-   bool  success;
-   SQLStatement* sqlStatement;
-   const char* deleteSQL = "delete from GFNDRangeTest " \
+   constexpr auto deleteSQL = "delete from GFNDRangeTest " \
       " where n = ? " \
       "   and kMin = ? " \
       "   and kMax = ? " \
       "   and TestID = ?";
-   const char* updateSQL = "update GFNRanage " \
+   constexpr auto updateSQL = "update GFNRanage " \
       "   set rangeStatus = 0 " \
       " where n = ? " \
       "   and kMin = ? " \
       "   and kMax = ? ";
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
    sqlStatement->BindInputParameter(n);
    sqlStatement->BindInputParameter(kMin);
    sqlStatement->BindInputParameter(kMax);
    sqlStatement->BindInputParameter(testID);
 
-   success = sqlStatement->Execute();
+   bool success = sqlStatement->Execute();
 
    delete sqlStatement;
 
@@ -361,9 +349,8 @@ bool     GFNDivisorWorkReceiver::AbandonTest(int32_t n, int64_t kMin, int64_t kM
    return success;
 }
 
-void     GFNDivisorWorkReceiver::LogResults(int32_t n, int64_t kMin, int64_t kMax, int32_t finds)
+void     GFNDivisorWorkReceiver::LogResults(const int32_t n, const int64_t kMin, const int64_t kMax, const int32_t finds)
 {
-   Log* testLog;
    char name[60];
 
    snprintf(name, 60, "%u %" PRIu64" %" PRIu64"", n, kMin, kMax);
@@ -379,7 +366,7 @@ void     GFNDivisorWorkReceiver::LogResults(int32_t n, int64_t kMin, int64_t kMa
          is_EmailID.c_str(), is_UserID.c_str(),
          is_MachineID.c_str(), is_InstanceID.c_str(), ic_Program);
 
-   testLog = new Log(0, "completed_tests.log", DEBUG_NONE, false);
+   const auto testLog = new Log(0, "completed_tests.log", DEBUG_NONE, false);
 
    if (finds == 0)
       testLog->LogMessage("%s: Nothing found", name);
@@ -389,20 +376,16 @@ void     GFNDivisorWorkReceiver::LogResults(int32_t n, int64_t kMin, int64_t kMa
    delete testLog;
 }
 
-bool     GFNDivisorWorkReceiver::ProcessFind(char* divisor)
+bool     GFNDivisorWorkReceiver::ProcessFind(char* divisor) const
 {
-   Log* findLog;
-   bool     success;
    int32_t  matchingCount;
-   SQLStatement* insertStatement;
-   SQLStatement* selectStatement;
-   const char* selectSQL = "select count(*) from GFNDivisor" \
+   constexpr auto selectSQL = "select count(*) from GFNDivisor" \
       " where divisor = ? ";
-   const char* insertSQL = "insert into GFNDivisor " \
+   constexpr auto insertSQL = "insert into GFNDivisor " \
       " ( divisor, emailID, userID, machineID, instanceID, dateReported ) " \
       " values ( ?, ?, ?, ?, ?, ? )";
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   const auto selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindInputParameter(divisor, ID_LENGTH, true);
    selectStatement->BindSelectedColumn(&matchingCount);
    selectStatement->FetchRow(true);
@@ -410,20 +393,20 @@ bool     GFNDivisorWorkReceiver::ProcessFind(char* divisor)
    
    if (matchingCount == 0)
    {
-      insertStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
+      const auto insertStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
       insertStatement->BindInputParameter(divisor, ID_LENGTH, true);
       insertStatement->BindInputParameter(is_EmailID, ID_LENGTH);
       insertStatement->BindInputParameter(is_UserID, ID_LENGTH);
       insertStatement->BindInputParameter(is_MachineID, ID_LENGTH);
       insertStatement->BindInputParameter(is_InstanceID, ID_LENGTH);
       insertStatement->BindInputParameter((int64_t)time(nullptr));
-      success = insertStatement->Execute();
+      const bool success = insertStatement->Execute();
 
       delete insertStatement;
 
       if (!success) return false;
 
-      findLog = new Log(0, "gfn_factors.log", DEBUG_NONE, false);
+      const auto findLog = new Log(0, "gfn_factors.log", DEBUG_NONE, false);
 
       findLog->LogMessage("%s found by user %s on machine %s, instance %s",
          divisor, is_UserID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str());

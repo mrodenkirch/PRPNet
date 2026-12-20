@@ -12,7 +12,7 @@ public:
 
 protected:
    // Get work from a specific socket in the pool
-   bool     GetWork(void);
+   bool     GetWork();
 
    // Return work to a specific socket in the pool
    void     ReturnWork(uint32_t returnOption);

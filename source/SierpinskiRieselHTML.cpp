@@ -1,7 +1,7 @@
 #include "SierpinskiRieselHTML.h"
 #include "SQLStatement.h"
 
-void SierpinskiRieselHTML::ServerStats(void)
+void SierpinskiRieselHTML::ServerStats()
 {
    SQLStatement *sqlStatement;
    char        candidateGroupId[ID_LENGTH + 1];

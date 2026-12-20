@@ -21,11 +21,11 @@ public:
    bool     SetCandidateGroupId(string candidateName, int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
 
 protected:
-   bool     RollupUserStats(void);
-   bool     RollupUserTeamStats(void);
-   bool     RollupTeamStats(void);
+   bool     RollupUserStats();
+   bool     RollupUserTeamStats();
+   bool     RollupTeamStats();
 
-   virtual string GetGroupingColumnForCandidateGroupStats(void) { return "n"; };
+   virtual string GetGroupingColumnForCandidateGroupStats() { return "n"; };
 
    int32_t  GetCompletedThru(char* candidateGroupId, int32_t countInGroup, int32_t countUntested, int32_t countDoubleChecked);
 
@@ -55,7 +55,7 @@ protected:
                                 int32_t  numberOfPRPs,
                                 int32_t  numberOfPrimes);
 
-   virtual string GetInsertSqlForCandidateGroupStats(void) { return ""; };
+   virtual string GetInsertSqlForCandidateGroupStats() { return ""; };
 
    virtual string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) { return ""; };
 };

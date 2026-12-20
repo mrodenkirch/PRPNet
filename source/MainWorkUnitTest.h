@@ -12,5 +12,5 @@ public:
 
 private:
    void     LogMessage(WorkUnitTest *masterWorkUnit);
-   string   GetResultPrefix(void) { return MAIN_PREFIX; };
+   string   GetResultPrefix() { return MAIN_PREFIX; };
 };

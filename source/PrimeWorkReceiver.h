@@ -6,17 +6,14 @@
 class PrimeWorkReceiver : public WorkReceiver
 {
 public:
-   PrimeWorkReceiver(DBInterface *dbInterface, Socket *theSocket, globals_t *globals,
+   PrimeWorkReceiver(DBInterface *dbInterface, Socket *theSocket, const globals_t *globals,
                      string userID, string emailID, string machineID, 
                      string instanceID, string teamID);
 
-
-   virtual ~PrimeWorkReceiver();
-
-   void  ProcessMessage(string theMessage);
+   void  ProcessMessage(string theMessage) override;
 
 protected:
-   int32_t  ReceiveWorkUnit(string theMessage);
+   int32_t  ReceiveWorkUnit(string theMessage) override;
 
 private:
    int32_t     ii_TestResults;
@@ -28,11 +25,11 @@ private:
 
    int32_t     ProcessWorkUnit(string candidateName, int64_t testID, int32_t genericDecimalLength, string clientVersion);
 
-   bool        CheckDoubleCheck(string candidateName, string residue);
+   [[nodiscard]] bool        CheckDoubleCheck(string candidateName, string residue) const;
 
-   bool        AbandonTest(string candidateName, int64_t testID);
+   [[nodiscard]] bool        AbandonTest(string candidateName, int64_t testID) const;
 
-   bool        UpdateGroupStats(string candidateName, result_t mainTestResult);
+   [[nodiscard]] bool        UpdateGroupStats(string candidateName, result_t mainTestResult) const;
   
-   bool        BadProgramVersion(string version);
+   [[nodiscard]] bool        BadProgramVersion(string version) const;
 };

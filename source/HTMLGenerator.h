@@ -34,15 +34,15 @@ public:
    void     SetLog(Log *theLog) { ip_Log = theLog; };
    void     SetSocket(Socket *theSocket) { ip_Socket = theSocket; };
 
-   bool     HasTeams(void);
+   bool     HasTeams();
 
    void                  Send(string thePage);
 
-   virtual void          ServerStats(void) {};
-   virtual void          UserStats(void) {};
-   virtual void          UserTeamStats(void) {};
-   virtual void          TeamUserStats(void) {};
-   virtual void          TeamStats(void) {};
+   virtual void          ServerStats() {};
+   virtual void          UserStats() {};
+   virtual void          UserTeamStats() {};
+   virtual void          TeamUserStats() {};
+   virtual void          TeamStats() {};
 
 protected:
    servertype_t   ii_ServerType;
@@ -65,13 +65,13 @@ protected:
    delay_t       *ip_Delay;
 
    virtual bool   SendSpecificPage(string thePage) { return false; };
-   void           GetDaysLeft(void);
+   void           GetDaysLeft();
    bool           CheckIfRecordsWereFound(SQLStatement *sqlStatement, string noRecordsFoundMessage);
    string         TimeToString(time_t theTime);
    void           HeaderPlusLinks(string pageTitle);
    virtual void   SendLinks() {};
 
-   virtual ServerHelper *GetServerHelper(void) { return nullptr; };
+   virtual ServerHelper *GetServerHelper() { return nullptr; };
 
 private:
    void           SendHeader(string pageTitle);

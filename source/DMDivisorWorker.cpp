@@ -51,7 +51,7 @@ bool  DMDivisorWorker::ProcessWorkUnit(int32_t& divisorsFound, const bool inProg
    return true;
 }
 
-bool     DMDivisorWorker::GetWork(void)
+bool     DMDivisorWorker::GetWork()
 {
    if (ii_CurrentWorkUnits)
       return false;

@@ -30,7 +30,7 @@ void     ProcessINIFile(string configFile, string &smtpServer);
 void     ReprocessINIFile(string configFile);
 void     ProcessDelayFile(string delayFile);
 bool     ValidateConfiguration(string smtpServer);
-void     SyncGroupStats(DBInterface *dbInterface, bool doubleCheck);
+void     SyncGroupStats(DBInterface* dbInterface);
 
 int   main(int argc, char *argv[])
 {
@@ -272,7 +272,7 @@ int   main(int argc, char *argv[])
 
          serverHelper->ExpireTests(!gp_Globals->b_NoExpire, gp_Globals->i_DelayCount, gp_Globals->p_Delay);
 
-         SyncGroupStats(timerDBInterface, gp_Globals->b_NeedsDoubleCheck);
+         SyncGroupStats(timerDBInterface);
 
          timerDBInterface->Disconnect();
 
@@ -545,7 +545,6 @@ bool     ValidateConfiguration(string smtpServer)
    char    sortOption[100];
    bool    first;
    int     length;
-   MailFactory *mailFactory;
 
    if (!gp_Globals->s_HTMLTitle.length())
    {
@@ -800,9 +799,7 @@ bool     ValidateConfiguration(string smtpServer)
          ptr++;
          if (strlen(tempServer) > 0)
          {
-            mailFactory = new MailFactory();
-            gp_Mail = mailFactory->GetInstance(gp_Globals, tempServer, atol(ptr));
-            delete mailFactory;
+            gp_Mail = MailFactory::GetInstance(gp_Globals, tempServer, atol(ptr));
          }
       }
    }
@@ -859,14 +856,11 @@ void SetQuitting(int sig)
 #endif
 }
 
-void     SyncGroupStats(DBInterface* dbInterface, bool doubleCheck)
+void     SyncGroupStats(DBInterface* dbInterface)
 {
-   StatsUpdater* statsUpdater;
-   StatsUpdaterFactory* suf;
-
-   suf = new StatsUpdaterFactory();
-   statsUpdater = suf->GetInstance(dbInterface, gp_Globals->p_Log, gp_Globals->i_ServerType, gp_Globals->b_NeedsDoubleCheck);
-   delete suf;
+   StatsUpdater* statsUpdater = StatsUpdaterFactory::GetInstance(dbInterface, gp_Globals->p_Log,
+                                                                 gp_Globals->i_ServerType,
+                                                                 gp_Globals->b_NeedsDoubleCheck);
 
    if (statsUpdater->RollupCandidateGroupStats(false))
       dbInterface->Commit();

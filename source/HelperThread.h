@@ -12,9 +12,9 @@ class HelperThread : public Thread
 public:
    void     StartThread(globals_t *theGlobals, HelperSocket *theSocket);
 
-   void     HandleClient(void);
+   void     HandleClient();
 
-   void     ReleaseResources(void);
+   void     ReleaseResources();
 
 protected:
    Log              *ip_Log;
@@ -37,8 +37,8 @@ protected:
    string         is_TeamID;
 
    void           SendHTML(string theMessage);
-   bool           VerifyAdminPassword(string password);
+   bool           VerifyAdminPassword(string password) const;
    void           SendGreeting(string fileName);
-   void           AdminStatsUpdate(bool userStats);
+   void           AdminStatsUpdate(bool userStats) const;
    virtual void   ProcessRequest(string theMessage) {};
 };

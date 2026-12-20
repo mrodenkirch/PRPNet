@@ -27,7 +27,7 @@ bool     GFNDivisorHTMLGenerator::SendSpecificPage(string thePage)
    return true;
 }
 
-void     GFNDivisorHTMLGenerator::PendingTests(void)
+void     GFNDivisorHTMLGenerator::PendingTests()
 {
    SQLStatement* sqlStatement;
    int64_t     testID, expireSeconds;
@@ -112,19 +112,17 @@ void     GFNDivisorHTMLGenerator::PendingTests(void)
    delete sqlStatement;
 }
 
-void     GFNDivisorHTMLGenerator::DivisorsFound(void)
+void     GFNDivisorHTMLGenerator::DivisorsFound()
 {
-   SQLStatement* sqlStatement;
    int64_t    dateReported;
-   int32_t    divisorCount = 0;
    char       divisor[ID_LENGTH + 1], userID[ID_LENGTH + 1], prevUserID[ID_LENGTH + 1];
    char       machineID[ID_LENGTH + 1], instanceID[ID_LENGTH + 1];
 
-   const char* theSelect = "select divisor, userID, machineID, instanceID, dateReported " \
+   constexpr auto theSelect = "select divisor, userID, machineID, instanceID, dateReported " \
       " from GFNDivisor " \
       "order by divisor";
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
 
    sqlStatement->BindSelectedColumn(divisor, ID_LENGTH);
    sqlStatement->BindSelectedColumn(userID, ID_LENGTH);
@@ -170,16 +168,15 @@ void     GFNDivisorHTMLGenerator::DivisorsFound(void)
    delete sqlStatement;
 }
 
-void  GFNDivisorHTMLGenerator::ServerStats(void)
+void  GFNDivisorHTMLGenerator::ServerStats()
 {
-   SQLStatement* sqlStatement;
    int64_t     kMin, kMax;
    int32_t     n, rangeStatus, divisors;
 
-   const char* theSelect = "select n, kMin, kMax, rangeStatus, divisors " \
+   constexpr auto theSelect = "select n, kMin, kMax, rangeStatus, divisors " \
       "  from GFNDRange order by n, kMin";
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
 
    sqlStatement->BindSelectedColumn(&n);
    sqlStatement->BindSelectedColumn(&kMin);

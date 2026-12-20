@@ -7,7 +7,5 @@
 class MailFactory
 {
 public:
-   MailFactory(void) {};
-
-   Mail   *GetInstance(const globals_t * const globals, const string &smtpServer, const int32_t smtpPort) const;
+   static Mail   *GetInstance(const globals_t * globals, const string &smtpServer, int32_t smtpPort) ;
 };

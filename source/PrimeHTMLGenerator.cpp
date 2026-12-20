@@ -56,7 +56,7 @@ bool     PrimeHTMLGenerator::SendSpecificPage(string thePage)
    return true;
 }
 
-void     PrimeHTMLGenerator::PendingTests(void)
+void     PrimeHTMLGenerator::PendingTests()
 {
    SQLStatement *sqlStatement;
    int64_t     testID, expireSeconds;
@@ -139,7 +139,7 @@ void     PrimeHTMLGenerator::PendingTests(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::PrimesByUser(void)
+void     PrimeHTMLGenerator::PrimesByUser()
 {
    SQLStatement *sqlStatement;
    int64_t    dateReported;
@@ -245,7 +245,7 @@ void     PrimeHTMLGenerator::PrimesByUser(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::PrimesByTeam(void)
+void     PrimeHTMLGenerator::PrimesByTeam()
 {
    SQLStatement *sqlStatement;
    int64_t    dateReported;
@@ -352,7 +352,7 @@ void     PrimeHTMLGenerator::PrimesByTeam(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::AllPrimes(void)
+void     PrimeHTMLGenerator::AllPrimes()
 {
    SQLStatement* sqlStatement;
    int64_t    dateReported;
@@ -445,7 +445,7 @@ void     PrimeHTMLGenerator::AllPrimes(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::GFNDivisorsByUser(void)
+void     PrimeHTMLGenerator::GFNDivisorsByUser()
 {
    SQLStatement *sqlStatement;
    int64_t    dateReported;
@@ -524,7 +524,7 @@ void     PrimeHTMLGenerator::GFNDivisorsByUser(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::UserStats(void)
+void     PrimeHTMLGenerator::UserStats()
 {
    SQLStatement *sqlStatement;
    char        userID[ID_LENGTH+1];
@@ -585,7 +585,7 @@ void     PrimeHTMLGenerator::UserStats(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::UserTeamStats(void)
+void     PrimeHTMLGenerator::UserTeamStats()
 {
    SQLStatement *sqlStatement;
    char        userID[ID_LENGTH+1], teamID[ID_LENGTH+1];
@@ -646,7 +646,7 @@ void     PrimeHTMLGenerator::UserTeamStats(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::TeamUserStats(void)
+void     PrimeHTMLGenerator::TeamUserStats()
 {
    SQLStatement *sqlStatement;
    char        userID[ID_LENGTH+1], teamID[ID_LENGTH+1];
@@ -707,7 +707,7 @@ void     PrimeHTMLGenerator::TeamUserStats(void)
    delete sqlStatement;
 }
 
-void     PrimeHTMLGenerator::TeamStats(void)
+void     PrimeHTMLGenerator::TeamStats()
 {
    SQLStatement *sqlStatement;
    char        teamID[ID_LENGTH+1];
@@ -791,7 +791,7 @@ void     PrimeHTMLGenerator::SendLinks()
    ip_Socket->Send("</nav><div style=\"clear: both;\"></div>");
 }
 
-bool     PrimeHTMLGenerator::CanCheckForGFNs(void)
+bool     PrimeHTMLGenerator::CanCheckForGFNs()
 {
    static time_t  lastCheck = 0;
    static bool    doesGFNChecks;
@@ -828,7 +828,7 @@ bool     PrimeHTMLGenerator::CanCheckForGFNs(void)
    return doesGFNChecks;
 }
 
-ServerHelper *PrimeHTMLGenerator::GetServerHelper(void)
+ServerHelper *PrimeHTMLGenerator::GetServerHelper()
 {
    ServerHelper *serverHelper = new PrimeServerHelper(ip_DBInterface, ip_Log);
    return serverHelper;

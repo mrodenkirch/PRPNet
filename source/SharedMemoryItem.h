@@ -20,30 +20,30 @@ class SharedMemoryItem
 public:
    SharedMemoryItem(string itemName, bool withCondition = false);
 
-   ~SharedMemoryItem(void);
+   ~SharedMemoryItem();
 
    // returns true if mutex is locked
-   void        Lock(void);
+   void        Lock();
 
    // returns true if mutex is locked
-   bool        TryLock(void);
+   bool        TryLock();
 
-   void        Release(void);
+   void        Release();
 
    // These assume that the mutex is locked
-   int64_t     GetValueHaveLock(void) { return il_Value; };
+   int64_t     GetValueHaveLock() { return il_Value; };
    void        SetValueHaveLock(int64_t newValue) { il_Value = newValue; };
 
    // These will lock/unlock the mutex while getting/setting the value
-   int64_t     GetValueNoLock(void);
+   int64_t     GetValueNoLock();
    void        SetValueNoLock(int64_t newValue);
 
    // These will lock/unlock the mutex while updating the value
    void        IncrementValue(int64_t increment = 1);
    void        DecrementValue(int64_t decrement = 1);
 
-   void        SetCondition(void);
-   void        ClearCondition(void);
+   void        SetCondition();
+   void        ClearCondition();
 
 private:
    string      is_ItemName;

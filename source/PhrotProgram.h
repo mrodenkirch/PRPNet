@@ -10,11 +10,11 @@ public:
 
    void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
 
-   string      GetStandardizedName(void) { return "phrot"; };
+   string      GetStandardizedName() { return "phrot"; };
 
    testresult_t   Execute(testtype_t testType);
 
-   void        DetermineVersion(void);
+   void        DetermineVersion();
 
 private:
    testresult_t   ParseTestResults(testtype_t testType);

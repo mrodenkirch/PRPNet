@@ -11,7 +11,7 @@ public:
 
    void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
 
-   string      GetStandardizedName(void) { return "gfndsieve"; };
+   string      GetStandardizedName() { return "gfndsieve"; };
 
    testresult_t   Execute(servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
 
@@ -19,7 +19,7 @@ public:
 
    testresult_t   ParseTestResults(testtype_t testType) { return TR_CANCELLED; };
 
-   void        DetermineVersion(void);
+   void        DetermineVersion();
 
 private:
    bool        GetLineWithTestResult(char* line, uint32_t lineLength);

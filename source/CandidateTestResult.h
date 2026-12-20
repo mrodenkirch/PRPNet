@@ -18,13 +18,13 @@ public:
    bool        ProcessChildMessage(string socketMessage);
    bool        ProcessMessage(string socketMessage);
 
-   result_t    GetTestResult(void)      { return ir_TestResult;       };
-   bool        HadSQLError(void)        { return ib_HaveSQLError;     };
-   bool        HadRoundOffError(void)   { return ib_HadRoundOffError; };
-   string      GetResidue(void)         { return is_Residue;          };
-   int32_t     GetGFNDivisorCount(void) { return ii_GFNDivisorCount;  };
-   string      GetProgramVersion(void)  { return is_ProgramVersion;   };
-   string      GetProgram(void)         { return is_Program;   };
+   result_t    GetTestResult()      { return ir_TestResult;       };
+   bool        HadSQLError()        { return ib_HaveSQLError;     };
+   bool        HadRoundOffError()   { return ib_HadRoundOffError; };
+   string      GetResidue()         { return is_Residue;          };
+   int32_t     GetGFNDivisorCount() { return ii_GFNDivisorCount;  };
+   string      GetProgramVersion()  { return is_ProgramVersion;   };
+   string      GetProgram()         { return is_Program;   };
 
    void        LogResults(int32_t socketID, int32_t completedTests, bool needsDoubleCheck,
                           bool showOnWebPage, double decimalLength,
@@ -62,8 +62,8 @@ private:
    bool           ib_BriefTestLog;
    result_t       ir_TestResult;
 
-   void        UpdateTest(void);
-   void        InsertTestResult(void);
+   void        UpdateTest();
+   void        InsertTestResult();
    void        InsertGFNDivsior(string gfn);
    void        InsertGeneferROE(string geneferVersion);
    void        InsertUserPrime(double decimalLength, bool showOnWebPage,

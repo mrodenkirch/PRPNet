@@ -18,7 +18,7 @@
 #include "DMDivisorStatsUpdater.h"
 #include "GFNDivisorStatsUpdater.h"
 
-StatsUpdater   *StatsUpdaterFactory::GetInstance(DBInterface *dbInterface, Log *theLog, const servertype_t serverType, bool needsDoubleCheck)
+StatsUpdater   *StatsUpdaterFactory::GetInstance(DBInterface *dbInterface, Log *theLog, const servertype_t serverType, const bool needsDoubleCheck)
 {
    StatsUpdater   *theUpdater;
 

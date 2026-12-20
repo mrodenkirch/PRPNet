@@ -26,11 +26,11 @@ public:
 
    virtual ~TestingProgram() = default;
 
-   bool     IsPRP(void) { return ib_IsPRP; };
+   bool     IsPRP() { return ib_IsPRP; };
 
-   bool     IsPrime(void) { return ib_IsPrime; };
+   bool     IsPrime() { return ib_IsPrime; };
 
-   bool     HadTestFailure(void) { return ib_TestFailure; };
+   bool     HadTestFailure() { return ib_TestFailure; };
 
    void     SetNumber(servertype_t serverType, string suffix, string workUnitName,
                       uint64_t theK, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD);
@@ -39,17 +39,17 @@ public:
 
    virtual testresult_t   ParseTestResults(testtype_t testType) = 0;
 
-   string      GetInternalProgramName(void) { return is_InternalProgramName; };
+   string      GetInternalProgramName() { return is_InternalProgramName; };
 
-   string      GetProgramVersion(void) { return is_ProgramVersion; };
+   string      GetProgramVersion() { return is_ProgramVersion; };
 
-   string      GetResidue(void) { return is_Residue; };
+   string      GetResidue() { return is_Residue; };
 
-   double      GetSeconds(void) { return id_Seconds; };
+   double      GetSeconds() { return id_Seconds; };
 
-   int32_t     GetDecimalLength(void) { return ii_DecimalLength; };
+   int32_t     GetDecimalLength() { return ii_DecimalLength; };
 
-   bool        ValidateExe(void);
+   bool        ValidateExe();
 
    void        SetNormalPriority(int32_t normalPriority) { ii_NormalPriority = normalPriority; };
 
@@ -59,9 +59,9 @@ public:
 
    virtual void SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit) {};
 
-   virtual string GetStandardizedName(void) { return ""; };
+   virtual string GetStandardizedName() { return ""; };
 
-   virtual void DetermineVersion(void) {};
+   virtual void DetermineVersion() {};
 
    bool         DoesFileExist(const char* fileName);
 

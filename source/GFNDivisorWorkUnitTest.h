@@ -28,7 +28,7 @@ public:
 
 protected:
    void     LogMessage(WorkUnitTest* parentWorkUnit);
-   string   GetResultPrefix(void) { return ""; };
+   string   GetResultPrefix() { return ""; };
 
    // This represents the number being tested
    uint32_t ii_n;

@@ -7,7 +7,7 @@ class GenericHTML : public PrimeHTMLGenerator
 public:
    explicit GenericHTML(globals_t *theGlobals) : PrimeHTMLGenerator(theGlobals) {};
 
-   void     ServerStats(void) override;
+   void     ServerStats() override;
 
 private:
    void     ServerStatsHeader() const;

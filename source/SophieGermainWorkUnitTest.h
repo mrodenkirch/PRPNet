@@ -13,7 +13,7 @@ public:
 
 private:
    void     LogMessage(WorkUnitTest *masterWorkUnit);
-   string   GetResultPrefix(void) { return (isg_Type == SG_NM1 ? SGNM1_PREFIX : SGNP1_PREFIX); };
+   string   GetResultPrefix() { return (isg_Type == SG_NM1 ? SGNM1_PREFIX : SGNP1_PREFIX); };
 
    sgtype_t isg_Type;
 };

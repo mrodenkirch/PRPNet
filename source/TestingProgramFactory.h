@@ -19,7 +19,7 @@ public:
 
    ~TestingProgramFactory();
 
-   bool     ValidatePrograms(void);
+   bool     ValidatePrograms();
    void     SendPrograms(Socket *theSocket);
 
    void     SetNumber(servertype_t serverType, string suffix, string workUnitName,
@@ -31,13 +31,13 @@ public:
    TestingProgram *GetPrimalityTestingProgram(servertype_t serverType,
                                               uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD);
 
-   LLRProgram        *GetLLRProgram(void)        { return ip_LLRProgram;        };
-   PFGWProgram       *GetPFGWProgram(void)       { return ip_PFGWProgram;       };
-   PhrotProgram      *GetPhrotProgram(void)      { return ip_PhrotProgram;      };
-   GeneferProgram    *GetGeneferProgram(void)    { return ip_GeneferProgram;    };
-   CycloProgram      *GetCycloProgram(void)      { return ip_CycloProgram;      };
-   GFNDivisorProgram *GetGFNDivisorProgram(void) { return ip_GFNDivisorProgram; };
-   DMDivisorProgram  *GetDMDivisorProgram(void)  { return ip_DMDivisorProgram;  };
+   LLRProgram        *GetLLRProgram()        { return ip_LLRProgram;        };
+   PFGWProgram       *GetPFGWProgram()       { return ip_PFGWProgram;       };
+   PhrotProgram      *GetPhrotProgram()      { return ip_PhrotProgram;      };
+   GeneferProgram    *GetGeneferProgram()    { return ip_GeneferProgram;    };
+   CycloProgram      *GetCycloProgram()      { return ip_CycloProgram;      };
+   GFNDivisorProgram *GetGFNDivisorProgram() { return ip_GFNDivisorProgram; };
+   DMDivisorProgram  *GetDMDivisorProgram()  { return ip_DMDivisorProgram;  };
 
 private:
 

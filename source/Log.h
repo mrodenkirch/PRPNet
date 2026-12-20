@@ -40,7 +40,7 @@ public:
 
    void  SetLogLimit(int32_t logLimit) { ii_LogLimit = logLimit; };
 
-   bool  GetUseLocalTime(void) { return ib_UseLocalTime; };
+   bool  GetUseLocalTime() { return ib_UseLocalTime; };
 
    void  SetUseLocalTime(bool useLocalTime) { ib_UseLocalTime = useLocalTime; };
 

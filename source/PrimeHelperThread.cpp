@@ -9,11 +9,9 @@
 #include "PrimeWorkSender.h"
 #include "PrimeWorkReceiver.h"
 
-void  PrimeHelperThread::ProcessRequest(string theMessage)
+void  PrimeHelperThread::ProcessRequest(const string theMessage)
 {
    char     tempMessage[200];
-   PrimeWorkSender *workSender;
-   PrimeWorkReceiver *workReceiver;
 
    strcpy(tempMessage, theMessage.c_str());
    if (!memcmp(tempMessage, "ADMIN_STATS ", 12))
@@ -46,38 +44,34 @@ void  PrimeHelperThread::ProcessRequest(string theMessage)
 
    if (!memcmp(tempMessage, "GETWORK", 7))
    {
-      workSender = new PrimeWorkSender(ip_DBInterface, ip_Socket, ip_Globals,
-                                       is_UserID, is_EmailID, is_MachineID, is_InstanceID, is_TeamID);
+      auto* workSender = new PrimeWorkSender(ip_DBInterface, ip_Socket, ip_Globals,
+                                                        is_UserID, is_EmailID, is_MachineID, is_InstanceID, is_TeamID);
       workSender->ProcessMessage(tempMessage);
       delete workSender;
    }
 
    if (!memcmp(tempMessage, "RETURNWORK", 10))
    {
-      workReceiver = new PrimeWorkReceiver(ip_DBInterface, ip_Socket, ip_Globals,
-                                           is_UserID, is_EmailID, is_MachineID, is_InstanceID, is_TeamID);
+      auto* workReceiver = new PrimeWorkReceiver(ip_DBInterface, ip_Socket, ip_Globals,
+                                                              is_UserID, is_EmailID, is_MachineID, is_InstanceID,
+                                                              is_TeamID);
       workReceiver->ProcessMessage(tempMessage);
       delete workReceiver;
    }
 }
 
-void      PrimeHelperThread::AdminABCFile(void)
+void      PrimeHelperThread::AdminABCFile() const
 {
-   SQLStatement *selectStatement;
-   ABCParser *abcParser;
-   LengthCalculator *lengthCalculator;
-   StatsUpdaterFactory *suf;
-   PrimeStatsUpdater *su;
-   int32_t    totalEntries, newEntries, badEntries, dupEntries, failedInserts;
+   int32_t newEntries, badEntries, dupEntries, failedInserts;
    int32_t    countFound;
    int64_t    theK, theC;
    int32_t    theB, theN, theD;
    double     decimalLength;
    string     candidateName;
-   const char  *selectSQL = "select count(*) from Candidate " \
+   constexpr auto selectSQL = "select count(*) from Candidate " \
                             " where CandidateName = ?";
 
-   abcParser = new ABCParser(ip_Socket, ii_ServerType);
+   auto* abcParser = new ABCParser(ip_Socket, ii_ServerType);
 
    if (!abcParser->IsValidFormat())
    {
@@ -85,20 +79,20 @@ void      PrimeHelperThread::AdminABCFile(void)
       return;
    }
 
-   suf = new StatsUpdaterFactory();
-   su = (PrimeStatsUpdater *) suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
-   delete suf;
+   auto* su = dynamic_cast<PrimeStatsUpdater*>(StatsUpdaterFactory::GetInstance(
+      ip_DBInterface, ip_Log, ii_ServerType,
+      ip_Globals->b_NeedsDoubleCheck));
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   auto* selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindInputParameter(candidateName, NAME_LENGTH, false);
    selectStatement->BindSelectedColumn(&countFound);
 
-   totalEntries = newEntries = badEntries = dupEntries = failedInserts = 0;
-   lengthCalculator = new LengthCalculator(ii_ServerType, ip_DBInterface, ip_Log);
+   int32_t totalEntries = newEntries = badEntries = dupEntries = failedInserts = 0;
+   auto* lengthCalculator = new LengthCalculator(ii_ServerType, ip_DBInterface, ip_Log);
 
    while (true)
    {
-      rowtype_t rowType = abcParser->GetNextCandidate(candidateName, theK, theB, theN, theC, theD);
+      const rowtype_t rowType = abcParser->GetNextCandidate(candidateName, theK, theB, theN, theC, theD);
 
       if (rowType == RT_IGNORE)
          continue;
@@ -187,28 +181,20 @@ void      PrimeHelperThread::AdminABCFile(void)
    ip_Log->LogMessage("ADMIN:  %d new candidates added through the admin process", newEntries);
 }
 
-void      PrimeHelperThread::AdminFactorFile(void)
+void      PrimeHelperThread::AdminFactorFile() const
 {
-   FILE      *factorFile;
-   SQLStatement *selectStatement;
-   SQLStatement *deleteStatement1;
-   SQLStatement *deleteStatement2;
-   SQLStatement *deleteStatement3;
-   SQLStatement *deleteStatement4;
-   StatsUpdaterFactory *suf;
-   StatsUpdater *su;
-   char      *theMessage, candidateName[NAME_LENGTH+1];
-   int32_t    totalFactors, badFactors, acceptedFactors, rejectedFactors;
-   int32_t    endLoop, countFound, failedUpdates;
+   char candidateName[NAME_LENGTH+1];
+   int32_t badFactors, acceptedFactors, rejectedFactors;
+   int32_t countFound, failedUpdates;
    int64_t    theFactor;
-   const char *selectSQL = "select count(*) from Candidate " \
+   constexpr auto selectSQL = "select count(*) from Candidate " \
                            " where CandidateName = ? ";
-   const char *deleteROE = "delete from GeneferROE where CandidateName = ? ";
-   const char *deleteResult = "delete from CandidateTestResult where CandidateName = ? ";
-   const char *deleteTest = "delete from CandidateTest where CandidateName = ? ";
-   const char *deleteCandidate = "delete from Candidate where CandidateName = ? ";
+   constexpr auto deleteROE = "delete from GeneferROE where CandidateName = ? ";
+   constexpr auto deleteResult = "delete from CandidateTestResult where CandidateName = ? ";
+   constexpr auto deleteTest = "delete from CandidateTest where CandidateName = ? ";
+   constexpr auto deleteCandidate = "delete from Candidate where CandidateName = ? ";
 
-   factorFile = fopen("factors.txt", "a+");
+   FILE* factorFile = fopen("factors.txt", "a+");
    if (!factorFile)
    {
       ip_Log->LogMessage("Could not open file factors.txt to hold factors from admin");
@@ -217,23 +203,23 @@ void      PrimeHelperThread::AdminFactorFile(void)
       return;
    }
 
-   totalFactors = badFactors = acceptedFactors = rejectedFactors = failedUpdates = 0;
+   int32_t totalFactors = badFactors = acceptedFactors = rejectedFactors = failedUpdates = 0;
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   auto* selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindInputParameter(candidateName, NAME_LENGTH, false);
    selectStatement->BindSelectedColumn(&countFound);
 
-   deleteStatement1 = new SQLStatement(ip_Log, ip_DBInterface, deleteROE);
+   auto* deleteStatement1 = new SQLStatement(ip_Log, ip_DBInterface, deleteROE);
    deleteStatement1->BindInputParameter(candidateName, NAME_LENGTH, false);
-   deleteStatement2 = new SQLStatement(ip_Log, ip_DBInterface, deleteResult);
+   auto* deleteStatement2 = new SQLStatement(ip_Log, ip_DBInterface, deleteResult);
    deleteStatement2->BindInputParameter(candidateName, NAME_LENGTH, false);
-   deleteStatement3 = new SQLStatement(ip_Log, ip_DBInterface, deleteTest);
+   auto* deleteStatement3 = new SQLStatement(ip_Log, ip_DBInterface, deleteTest);
    deleteStatement3->BindInputParameter(candidateName, NAME_LENGTH, false);
-   deleteStatement4 = new SQLStatement(ip_Log, ip_DBInterface, deleteCandidate);
+   auto* deleteStatement4 = new SQLStatement(ip_Log, ip_DBInterface, deleteCandidate);
    deleteStatement4->BindInputParameter(candidateName, NAME_LENGTH, false);
 
-   endLoop = false;
-   theMessage = ip_Socket->Receive();
+   bool endLoop = false;
+   char* theMessage = ip_Socket->Receive();
    while (theMessage && !endLoop)
    {
       // Tell the admin tool that we are still here and have processed
@@ -301,14 +287,13 @@ void      PrimeHelperThread::AdminFactorFile(void)
       fflush(stdout);
    }
 
-   suf = new StatsUpdaterFactory();
-   su = suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
+   StatsUpdater* su = StatsUpdaterFactory::GetInstance(ip_DBInterface, ip_Log, ii_ServerType,
+                                                       ip_Globals->b_NeedsDoubleCheck);
    if (!su->RollupCandidateGroupStats(true))
       ip_DBInterface->Rollback();
    else
       ip_DBInterface->Commit();
    delete su;
-   delete suf;
 
    ip_Log->LogMessage("ADMIN:  %d candidates were removed via a factor file through admin process", acceptedFactors);
    ip_Socket->Send("Total factors received = %6d", totalFactors);
@@ -319,27 +304,23 @@ void      PrimeHelperThread::AdminFactorFile(void)
    ip_Socket->Send("End of Message");
 }
 
-void      PrimeHelperThread::ExpireWorkunitTest(void)
+void      PrimeHelperThread::ExpireWorkunitTest() const
 {
-   char *theMessage;
-   int32_t rows;
-   bool  success;
-   SQLStatement *sqlStatement;
-   const char *deleteSQL = "delete from CandidateTest " \
+   constexpr auto deleteSQL = "delete from CandidateTest " \
                            " where CandidateName = ? " \
                            "   and IsCompleted = 0";
-   const char *updateSQL = "update Candidate " \
+   constexpr auto updateSQL = "update Candidate " \
                            "   set HasPendingTest = 0 " \
                            " where CandidateName = ?";
 
-   theMessage = ip_Socket->Receive();
+   char* theMessage = ip_Socket->Receive();
    if (!theMessage) return;
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
+   auto* sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
    sqlStatement->BindInputParameter(theMessage+7, NAME_LENGTH);
 
-   success = sqlStatement->Execute();
-   rows = sqlStatement->GetRowsAffected();
+   bool success = sqlStatement->Execute();
+   const int32_t rows = sqlStatement->GetRowsAffected();
 
    delete sqlStatement;
 
@@ -374,25 +355,21 @@ void      PrimeHelperThread::ExpireWorkunitTest(void)
    ip_Socket->Send("End of Message");
 }
 
-void      PrimeHelperThread::DeleteData(void)
+void      PrimeHelperThread::DeleteData() const
 {
-   char* theMessage;
    char  deleteWhich, deletePrimes;
    char  theValue[30];
-   uint32_t rows;
 
    deletePrimes = 'n';
 
-   SQLStatement* sqlStatement;
-
-   const char* deleteCandidateTestResultSQL = "delete from CandidateTestResult ctr " \
+   constexpr auto deleteCandidateTestResultSQL = "delete from CandidateTestResult ctr " \
       " where ctr.CandidateName = (select c.CandidateName from Candidate c where c.CandidateName = ctr.CandidateName and c.%c <= %" PRId64")";
-   const char* deleteCandidateTestSQL = "delete from CandidateTest ct " \
+   constexpr auto deleteCandidateTestSQL = "delete from CandidateTest ct " \
       " where ct.CandidateName = (select c.CandidateName from Candidate c where c.CandidateName = ct.CandidateName and c.%c <= %" PRId64")";
-   const char* deleteCandidateSQL = "delete from Candidate where %c <= %" PRId64"";
-   const char* deleteUserPrimesSQL = "delete from UserPrimes where %c <= %" PRId64"";
+   constexpr auto deleteCandidateSQL = "delete from Candidate where %c <= %" PRId64"";
+   constexpr auto deleteUserPrimesSQL = "delete from UserPrimes where %c <= %" PRId64"";
 
-   theMessage = ip_Socket->Receive();
+   char* theMessage = ip_Socket->Receive();
    if (!theMessage) return;
 
    if (sscanf(theMessage, "DELETE %c %s %c", &deleteWhich, theValue, &deletePrimes) != 4)
@@ -402,7 +379,7 @@ void      PrimeHelperThread::DeleteData(void)
       return;
    }
 
-   uint64_t longValue = atoll(theValue);
+   const uint64_t longValue = atoll(theValue);
 
    if (deleteWhich != 'b' && deleteWhich != 'n' && deleteWhich != 'k')
    {
@@ -418,7 +395,8 @@ void      PrimeHelperThread::DeleteData(void)
       return;
    }
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteCandidateTestResultSQL, deleteWhich, longValue);
+   auto* sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteCandidateTestResultSQL, deleteWhich,
+                                                 longValue);
 
    if (!sqlStatement->Execute())
    {
@@ -429,7 +407,7 @@ void      PrimeHelperThread::DeleteData(void)
       return;
    }
 
-   rows = sqlStatement->GetRowsAffected();
+   uint32_t rows = sqlStatement->GetRowsAffected();
    ip_DBInterface->Commit();
    ip_Socket->Send("Deleted %u CandidateTestResults", rows);
 
@@ -489,8 +467,7 @@ void      PrimeHelperThread::DeleteData(void)
       delete sqlStatement;
    }
 
-   StatsUpdaterFactory *suf = new StatsUpdaterFactory();
-   StatsUpdater *su = suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
+   StatsUpdater *su = StatsUpdaterFactory::GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
 
    bool success = su->RollupCandidateGroupStats(true);
 
@@ -502,7 +479,6 @@ void      PrimeHelperThread::DeleteData(void)
    ip_DBInterface->Commit();
    ip_Socket->Send("Update CandidateGroupStats");
 
-   delete suf;
    delete su;
    delete sqlStatement;
 

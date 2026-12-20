@@ -154,7 +154,7 @@ testresult_t   CycloProgram::ParseTestResults(testtype_t testType)
    return TR_COMPLETED;
 }
 
-void  CycloProgram::DetermineVersion(void)
+void  CycloProgram::DetermineVersion()
 {
    char command[200], line[200];
    char version[20];

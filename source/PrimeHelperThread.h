@@ -12,9 +12,9 @@ class PrimeHelperThread : public HelperThread
 public:
 
 protected:
-   void        AdminABCFile(void);
-   void        AdminFactorFile(void);
+   void        AdminABCFile() const;
+   void        AdminFactorFile() const;
    void        ProcessRequest(string theMessage);
-   void        ExpireWorkunitTest(void);
-   void        DeleteData(void);
+   void        ExpireWorkunitTest() const;
+   void        DeleteData() const;
 };

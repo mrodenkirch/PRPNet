@@ -36,38 +36,38 @@
 class Socket
 {
 public:
-   virtual ~Socket(void);
+   virtual ~Socket();
 
    // Close a socket connection to the server
-   void     Close(void);
+   void     Close();
 
    // Return a flag indicating if the socket is open
-   [[nodiscard]] bool     GetIsOpen(void) const { return ib_IsOpen; };
+   [[nodiscard]] bool     GetIsOpen() const { return ib_IsOpen; };
 
    // Send a string of data to the server
    bool     Send(const char* fmt, ...);
 
    // Send the buffered messages
-   bool     SendBuffer(void);
+   bool     SendBuffer();
 
    // Start buffering messages
-   void     StartBuffering(void) { ib_IsSendBuffering = true; ii_SendMessageSize = 0; };
+   void     StartBuffering() { ib_IsSendBuffering = true; ii_SendMessageSize = 0; };
 
    // Receive information from the server via the socket
    char    *Receive(int32_t maxWaitSeconds = 10);
 
    // Clear the communication buffer
-   void     ClearBuffer(void);
+   void     ClearBuffer();
 
-   [[nodiscard]] int32_t  GetSocketID(void) const { return (int32_t) ii_SocketID; };
+   [[nodiscard]] int32_t  GetSocketID() const { return (int32_t) ii_SocketID; };
 
    void     SetAutoNewLine(bool autoNewLine) { ib_AutoNewLine = autoNewLine; };
 
    void     SetSocketDescription(const string &socketDescription) { is_SocketDescription = socketDescription; };
 
-   void     SendNewLine(void) const;
+   void     SendNewLine() const;
 
-   SharedMemoryItem  *GetThreadWaiter(void);
+   SharedMemoryItem  *GetThreadWaiter();
 
 protected:
    Socket(Log *theLog, string socketDescription, bool isMail = false);

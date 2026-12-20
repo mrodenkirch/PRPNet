@@ -27,19 +27,19 @@ class SQLStatement
 public:
    SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ...);
 
-   ~SQLStatement(void);
+   ~SQLStatement();
 
    // Execute a prepated statement
-   bool           Execute(void);
+   bool           Execute();
 
    // Open a cursor and fetch a row for a prepared statement
    bool           FetchRow(int32_t fetchAndClose);
 
-   void           CloseCursor(void);
+   void           CloseCursor();
 
-   int32_t        GetRowsAffected(void) { return (int32_t) ii_RowsAffected; };
+   int32_t        GetRowsAffected() { return (int32_t) ii_RowsAffected; };
 
-   int32_t        GetFetchedRowCount(void) { return ii_FetchedRowCount; };
+   int32_t        GetFetchedRowCount() { return ii_FetchedRowCount; };
 
    // Add data fields to be filled in by FetchRow
    void           BindSelectedColumn(char     *ntsParameter, int32_t ntsLength);
@@ -73,7 +73,7 @@ private:
 
    Log           *ip_Log;
 
-   const char    *ExpandStatement(void);
+   const char    *ExpandStatement();
    bool           GetSQLErrorAndLog(SQLRETURN returnCode);
 
    string         is_SQLStatement;

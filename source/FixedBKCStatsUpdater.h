@@ -5,9 +5,9 @@
 class FixedBKCStatsUpdater : public PrimeStatsUpdater
 {
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "n"; }
 
-   string GetInsertSqlForCandidateGroupStats(void) override {
+   string GetInsertSqlForCandidateGroupStats() override {
       return "insert into CandidateGroupStats (candidateGroupId, k, b, c) (select distinct candidateGroupId, k, b, c from Candidate)";
    };
 

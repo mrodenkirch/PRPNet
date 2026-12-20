@@ -112,7 +112,7 @@ ABCParser::~ABCParser()
       fclose(ip_ABCFile);
 }
 
-bool  ABCParser::IsValidFormat(void) const
+bool  ABCParser::IsValidFormat() const
 {
    if (ii_ABCFormat == ABC_UNKNOWN)
       return false;
@@ -191,7 +191,7 @@ bool  ABCParser::IsValidFormat(void) const
 }
 
 // Determine which ABC file format is being used
-abctype_t   ABCParser::DetermineABCFormat(void)
+abctype_t   ABCParser::DetermineABCFormat()
 {
    char     abcLine[200];
 

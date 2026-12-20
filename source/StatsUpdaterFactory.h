@@ -8,7 +8,5 @@
 class StatsUpdaterFactory
 {
 public:
-   StatsUpdaterFactory(void) = default;
-
-   StatsUpdater   *GetInstance(DBInterface *dbInterface, Log *theLog, servertype_t serverType, bool needsDoubleCheck);
+   static StatsUpdater   *GetInstance(DBInterface *dbInterface, Log *theLog, servertype_t serverType, bool needsDoubleCheck);
 };

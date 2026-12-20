@@ -20,24 +20,24 @@ public:
 
    string   GetWorkSuffix() { return is_WorkSuffix; };
 
-   bool     CanDoAnotherTest(void);
+   bool     CanDoAnotherTest();
 
-   bool     HaveInProgressTest(void);
+   bool     HaveInProgressTest();
 
-   bool     GetWork(void);
+   bool     GetWork();
 
    void     ReturnWork(uint32_t quitOption);
 
    void     IncreaseTotalTime(double totalTime) { id_TotalTime += totalTime; };
 
-   double   GetTotalTime(void) { return id_TotalTime; };
+   double   GetTotalTime() { return id_TotalTime; };
 
-   double   GetWorkPercent(void) { return id_WorkPercent; };
+   double   GetWorkPercent() { return id_WorkPercent; };
    void     SetWorkPercent(double workPercent) { id_WorkPercent = workPercent; };
 
-   int32_t  GetCurrentWorkUnits(void) { return ii_CurrentWorkUnits; };
+   int32_t  GetCurrentWorkUnits() { return ii_CurrentWorkUnits; };
 
-   string   GetServerConfiguation(void)   {return is_ServerConfiguration; };
+   string   GetServerConfiguation()   {return is_ServerConfiguration; };
 
    bool     ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly);
 
@@ -71,6 +71,6 @@ protected:
    void     ReturnWork(PRPClientSocket *theSocket, uint32_t returnOption);
    Worker  *AllocateWorker(servertype_t serverType);
 
-   void     Load(void);
-   void     Save(void);
+   void     Load();
+   void     Save();
 };

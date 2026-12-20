@@ -11,26 +11,26 @@ class PrimeHTMLGenerator : public HTMLGenerator
 public:
    explicit PrimeHTMLGenerator(globals_t *theGlobals) : HTMLGenerator(theGlobals) {};
 
-   void     PendingTests(void);
+   void     PendingTests();
 
-   void     PrimesByUser(void);
+   void     PrimesByUser();
 
-   void     PrimesByTeam(void);
+   void     PrimesByTeam();
 
-   void     AllPrimes(void);
+   void     AllPrimes();
 
-   void     GFNDivisorsByUser(void);
+   void     GFNDivisorsByUser();
 
-   bool     CanCheckForGFNs(void);
+   bool     CanCheckForGFNs();
 
-   void     UserStats(void) override;
-   void     UserTeamStats(void) override;
-   void     TeamUserStats(void) override;
-   void     TeamStats(void) override;
+   void     UserStats() override;
+   void     UserTeamStats() override;
+   void     TeamUserStats() override;
+   void     TeamStats() override;
 
 protected:
    bool          SendSpecificPage(string thePage) override;
-   ServerHelper *GetServerHelper(void) override;
+   ServerHelper *GetServerHelper() override;
 
    void     SendLinks() override;
 };

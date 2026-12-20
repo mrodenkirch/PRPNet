@@ -146,7 +146,7 @@ string   HTMLGenerator::TimeToString(time_t inTime)
    }
 }
 
-bool     HTMLGenerator::HasTeams(void)
+bool     HTMLGenerator::HasTeams()
 {
    static time_t  lastCheck = 0;
    static bool    hasTeams;
@@ -175,7 +175,7 @@ bool     HTMLGenerator::HasTeams(void)
    return hasTeams;
 }
 
-void     HTMLGenerator::GetDaysLeft(void)
+void     HTMLGenerator::GetDaysLeft()
 {
    ServerHelper *serverHelper = GetServerHelper();
    int64_t hoursLeft = serverHelper->ComputeHoursRemaining();

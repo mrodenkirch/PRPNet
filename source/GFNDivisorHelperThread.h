@@ -12,7 +12,7 @@ class GFNDivisorHelperThread : public HelperThread
 public:
 
 protected:
-   void        AdminAddRanges(void);
+   void        AdminAddRanges();
    void        ProcessRequest(string theMessage);
-   void        ExpireWorkunitTest(void);
+   void        ExpireWorkunitTest();
 };

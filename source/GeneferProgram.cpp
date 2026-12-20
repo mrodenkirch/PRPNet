@@ -223,7 +223,7 @@ testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
    return TR_COMPLETED;
 }
 
-uint32_t GeneferProgram::ValidateExe(void)
+uint32_t GeneferProgram::ValidateExe()
 {
    struct stat buf;
    char     command[150];
@@ -294,7 +294,7 @@ uint32_t GeneferProgram::ValidateExe(void)
    return true;
 }
 
-void  GeneferProgram::DetermineVersion(void)
+void  GeneferProgram::DetermineVersion()
 {
    char command[200], line[200];
    char version[24];

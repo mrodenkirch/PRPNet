@@ -21,11 +21,11 @@
 class WorkReceiver
 {
 public:
-   WorkReceiver(DBInterface *dbInterface, Socket *theSocket, globals_t *globals,
+   WorkReceiver(DBInterface *dbInterface, Socket *theSocket, const globals_t *globals,
                 string userID, string emailID, string machineID, 
                 string instanceID, string teamID);
 
-   ~WorkReceiver();
+   virtual ~WorkReceiver();
 
    virtual void  ProcessMessage(string theMessage) {};
 

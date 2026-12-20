@@ -50,18 +50,14 @@ if (!memcmp(tempMessage, "RETURNWORK", 10))
 }
 }
 
-void      DMDivisorHelperThread::AdminAddRanges(void)
+void      DMDivisorHelperThread::AdminAddRanges()
 {
-   StatsUpdaterFactory* suf;
-   StatsUpdater* su;
-   SQLStatement* insertStatement;
-   const char* insertSQL = "insert into DMDRange (n, kMin, kMax) values (?, ?, ?)";
-   char* readBuf;
-   uint32_t ranges, rangesLeft;
+   constexpr auto insertSQL = "insert into DMDRange (n, kMin, kMax) values (?, ?, ?)";
+   uint32_t ranges;
    int32_t  n;
    int64_t  kMin, kRangeMin = 0, kRangeMax = 0, rangeSize;
 
-   readBuf = ip_Socket->Receive();
+   char* readBuf = ip_Socket->Receive();
 
    if (!readBuf) return;
 
@@ -70,17 +66,17 @@ void      DMDivisorHelperThread::AdminAddRanges(void)
       ip_Socket->Send("Command not in the correct format", readBuf);
       return;
    }
-   insertStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
+   const auto insertStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
    insertStatement->BindInputParameter(n, false);
    insertStatement->BindInputParameter(kRangeMin, false);
    insertStatement->BindInputParameter(kRangeMax, false);
 
    kRangeMin = kMin;
 
-   rangesLeft = ranges;
+   uint32_t rangesLeft = ranges;
    while (rangesLeft > 0)
    {
-      int64_t kRangeMax = kRangeMin + rangeSize;
+      kRangeMax = kRangeMin + rangeSize;
 
       if (kRangeMin == 1)
          kRangeMax--;
@@ -107,8 +103,8 @@ void      DMDivisorHelperThread::AdminAddRanges(void)
 
    delete insertStatement;
 
-   suf = new StatsUpdaterFactory();
-   su = suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
+   StatsUpdater* su = StatsUpdaterFactory::GetInstance(ip_DBInterface, ip_Log, ii_ServerType,
+                                                       ip_Globals->b_NeedsDoubleCheck);
 
    if (!su->RollupCandidateGroupStats(true))
       ip_DBInterface->Rollback();
@@ -116,7 +112,6 @@ void      DMDivisorHelperThread::AdminAddRanges(void)
       ip_DBInterface->Commit();
 
    delete su;
-   delete suf;
 
    ip_Socket->Send("Added %d new ranges for %d from %" PRIu64" to %" PRIu64" ", ranges, n, kMin, kRangeMax);
    ip_Socket->Send("End of Message");
@@ -124,7 +119,7 @@ void      DMDivisorHelperThread::AdminAddRanges(void)
    ip_Log->LogMessage("ADMIN:  %d new ranges added through the admin process", ranges);
 }
 
-void      DMDivisorHelperThread::ExpireWorkunitTest(void)
+void      DMDivisorHelperThread::ExpireWorkunitTest()
 {
    char* theMessage;
    int32_t n, rows;

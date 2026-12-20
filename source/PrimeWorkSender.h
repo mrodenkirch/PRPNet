@@ -36,7 +36,7 @@ private:
    int32_t     SelectOneKPerClientCandidates(int32_t sendWorkUnits, bool firstPass);
    int32_t     SelectGFNCandidates(int32_t sendWorkUnits);
    int32_t     SelectCandidates(int32_t sendWorkUnits);
-   bool        CanHandleDGT1WhenDGT1(void);
+   bool        CanHandleDGT1WhenDGT1();
    bool        CheckGenefer(string candidateName);
    bool        CheckDoubleCheck(string candidateName, double decimalLength, int64_t lastUpdateTime);
    bool        ReserveCandidate(string candidateName);

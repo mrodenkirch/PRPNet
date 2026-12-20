@@ -1,25 +1,21 @@
 #include "PrimeWorkReceiver.h"
+
+#include <utility>
 #include "PrimeStatsUpdater.h"
 #include "SierpinskiRieselStatsUpdater.h"
 
-PrimeWorkReceiver::PrimeWorkReceiver(DBInterface *dbInterface, Socket *theSocket, globals_t *globals,
+PrimeWorkReceiver::PrimeWorkReceiver(DBInterface *dbInterface, Socket *theSocket, const globals_t *globals,
                                      string userID, string emailID,
                                      string machineID, string instanceID, string teamID)
                                      : WorkReceiver(dbInterface, theSocket, globals,
-                                                    userID, emailID, machineID, instanceID, teamID)
+                                                    std::move(userID), std::move(emailID), std::move(machineID), std::move(instanceID), std::move(teamID))
 {
    ib_OneKPerInstance = globals->b_OneKPerInstance;
 }
 
-PrimeWorkReceiver::~PrimeWorkReceiver()
-{
-}
-
 void  PrimeWorkReceiver::ProcessMessage(string theMessage)
 {
-   char    *readBuf;
    char     tempMessage[BUFFER_SIZE];
-   int32_t  testsReturned, testsAccepted, ignoreBad;
 
    strcpy(tempMessage, theMessage.c_str());
    if (sscanf(tempMessage, "RETURNWORK %s", is_ClientVersion) != 1)
@@ -27,10 +23,10 @@ void  PrimeWorkReceiver::ProcessMessage(string theMessage)
       ip_Socket->Send("ERROR: RETURNWORK error.  The client version is not specified");
       return;
    }
-    
-   testsReturned = testsAccepted = 0;
-   ignoreBad = false;
-   readBuf = ip_Socket->Receive();
+
+   int32_t testsReturned = 0, testsAccepted = 0;
+   bool ignoreBad = false;
+   char* readBuf = ip_Socket->Receive();
    while (readBuf)
    {
       if (!memcmp(readBuf, "End of Message", 14))
@@ -79,10 +75,8 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
    char     candidateName[NAME_LENGTH+1];
    char     tempMessage[BUFFER_SIZE];
    int64_t  testID;
-   int32_t  isCompleted, returnCode, genericDecimalLength = -1;
-   bool     success;
-   SQLStatement  *sqlStatement;
-   const char    *selectSQL = "select IsCompleted from CandidateTest " \
+   int32_t  isCompleted, genericDecimalLength = -1;
+   constexpr auto selectSQL = "select IsCompleted from CandidateTest " \
                               " where CandidateName = ? " \
                               "   and TestID = ?";
    
@@ -104,11 +98,11 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
       }
    }
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
    sqlStatement->BindInputParameter(testID);
    sqlStatement->BindSelectedColumn(&isCompleted);
-   success = sqlStatement->FetchRow(true);
+   const bool success = sqlStatement->FetchRow(true);
    delete sqlStatement;
 
    // Verify whether or not the test exists.  It might have expired or the client
@@ -134,7 +128,7 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
       return false;
    }
 
-   returnCode = ReceiveWorkUnit(candidateName, testID, genericDecimalLength, is_ClientVersion);
+   int32_t returnCode = ReceiveWorkUnit(candidateName, testID, genericDecimalLength, is_ClientVersion);
 
    switch (returnCode)
    {
@@ -194,15 +188,13 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
    return false;
 }
 
-int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string candidateName, int64_t testID, int32_t genericDecimalLength, string clientVersion)
+int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string candidateName, const int64_t testID, const int32_t genericDecimalLength, string clientVersion)
 {
-   int32_t  ii, returnCode;
-
    ii_TestResults = 0;
 
-   returnCode = ProcessWorkUnit(candidateName, testID, genericDecimalLength, clientVersion);
+   const int32_t returnCode = ProcessWorkUnit(std::move(candidateName), testID, genericDecimalLength, std::move(clientVersion));
 
-   for (ii=0; ii<ii_TestResults; ii++)
+   for (int32_t ii = 0; ii<ii_TestResults; ii++)
       delete ip_TestResult[ii];
 
    if (returnCode == CT_SUCCESS || returnCode == CT_ABANDONED)
@@ -213,24 +205,22 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string candidateName, int64_t testID
    return returnCode;
 }
 
-int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID, int32_t genericDecimalLength, string clientVersion)
+int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, const int64_t testID, const int32_t genericDecimalLength, string clientVersion)
 {
-   char     *theMessage, theName[50];
+   char theName[50];
    int64_t   endTestID;
    int32_t   gfnDivisorCount = 0;
-   bool      abandoned = false, obsolete = false, hasChild = false, doubleChecked, wasParsed, success;
-   int32_t   gotTerminator, completedTests;
-   result_t  mainTestResult;
+   bool      abandoned = false, obsolete = false, hasChild = false, wasParsed;
+   int32_t completedTests;
    int32_t   ii;
    int64_t   theK, theC;
    int32_t   theB, theN, theD;
    double    decimalLength;
    int32_t   numberOfPRPs = 0, numberOfPrimes = 0;
-   SQLStatement *sqlStatement;
-   const char *selectSQL = "select CompletedTests, DecimalLength, k, b, n, c, d " \
+   constexpr auto selectSQL = "select CompletedTests, DecimalLength, k, b, n, c, d " \
                            "  from Candidate " \
                            " where CandidateName = ?";
-   const char *updateSQL = "update Candidate " \
+   constexpr auto updateSQL = "update Candidate " \
                            "   set HasPendingTest = 0, " \
                            "       CompletedTests = CompletedTests + 1, " \
                            "       MainTestResult = ?, " \
@@ -238,15 +228,15 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
                            "       DecimalLength = ?, " \
                            "       LastUpdateTime = ? " \
                            " where CandidateName = ?";
-   const char *updateTestSQL = "update CandidateTest " \
+   constexpr auto updateTestSQL = "update CandidateTest " \
                                "   set IsCompleted = 1, " \
                                "       TeamID = ? " \
                                " where CandidateName = ?" \
                                "   and TestID = ?";
 
-   gotTerminator = false;
+   bool gotTerminator = false;
 
-   theMessage = ip_Socket->Receive(1);
+   char* theMessage = ip_Socket->Receive(1);
    while (theMessage)
    {
       // Not only must the "End Of WorkUnit" message exist, but it must be for
@@ -332,7 +322,7 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
    // Get some information about the candidate before continuing
    completedTests = 0;
    decimalLength = 0.0;
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
    sqlStatement->BindSelectedColumn(&completedTests);
    sqlStatement->BindSelectedColumn(&decimalLength);
@@ -345,8 +335,8 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
    delete sqlStatement;
    completedTests++;
 
-   doubleChecked = CheckDoubleCheck(candidateName, ip_TestResult[0]->GetResidue());
-   mainTestResult = ip_TestResult[0]->GetTestResult();
+   const bool doubleChecked = CheckDoubleCheck(candidateName, ip_TestResult[0]->GetResidue());
+   const result_t mainTestResult = ip_TestResult[0]->GetTestResult();
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
    sqlStatement->BindInputParameter(mainTestResult);
@@ -360,7 +350,7 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
 
    // Update the Candidate table to indicate that we have another completed test
-   success = sqlStatement->Execute();
+   bool success = sqlStatement->Execute();
 
    delete sqlStatement;
 
@@ -403,7 +393,7 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
 
    if (!success) return CT_SQL_ERROR;
 
-   success = ((PrimeStatsUpdater *) ip_StatsUpdater)->UpdateStats(is_UserID, is_TeamID, candidateName, decimalLength, gfnDivisorCount, ii_TestResults, numberOfPRPs, numberOfPrimes);
+   success = dynamic_cast<PrimeStatsUpdater*>(ip_StatsUpdater)->UpdateStats(is_UserID, is_TeamID, candidateName, decimalLength, gfnDivisorCount, ii_TestResults, numberOfPRPs, numberOfPrimes);
 
    if (!success) return CT_SQL_ERROR;
 
@@ -412,12 +402,11 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
 
 // Determine if this residue matches another residue for the candidate.  Note that
 // this check is done BEFORE the test results for this test are inserted into the database.
-bool     PrimeWorkReceiver::CheckDoubleCheck(string candidateName, string residue)
+bool     PrimeWorkReceiver::CheckDoubleCheck(string candidateName, string residue) const
 {
    int32_t   matchingResidueCount = 0;
-   SQLStatement *selectStatement;
    char      withPeriod[50];
-   const char *selectSQL = "select count(*) from CandidateTestResult " \
+   constexpr auto selectSQL = "select count(*) from CandidateTestResult " \
                            " where CandidateName = ? " \
                            "   and WhichTest = 'Main' " \
                            "   and (Residue = ? or Residue = ?)";
@@ -427,8 +416,8 @@ bool     PrimeWorkReceiver::CheckDoubleCheck(string candidateName, string residu
    // to do a double-check.
    snprintf(withPeriod, 50, "%s.", residue.c_str());
 
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
-   selectStatement->BindInputParameter(candidateName, NAME_LENGTH);
+   const auto selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   selectStatement->BindInputParameter(std::move(candidateName), NAME_LENGTH);
    selectStatement->BindInputParameter(residue, RESIDUE_LENGTH);
    selectStatement->BindInputParameter(withPeriod, RESIDUE_LENGTH);
    selectStatement->BindSelectedColumn(&matchingResidueCount);
@@ -444,22 +433,20 @@ bool     PrimeWorkReceiver::CheckDoubleCheck(string candidateName, string residu
 }
 
 // Abandon the test by deleting the CandidateTest record, then resetting the Candidate
-bool     PrimeWorkReceiver::AbandonTest(string candidateName, int64_t testID)
+bool     PrimeWorkReceiver::AbandonTest(string candidateName, const int64_t testID) const
 {
-   bool  success;
-   SQLStatement *sqlStatement;
-   const char *deleteSQL = "delete from CandidateTest " \
+   constexpr auto deleteSQL = "delete from CandidateTest " \
                            " where CandidateName = ? " \
                            "   and TestID = ?";
-   const char *updateSQL = "update Candidate " \
+   constexpr auto updateSQL = "update Candidate " \
                            "   set HasPendingTest = 0 " \
                            " where CandidateName = ?";
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
    sqlStatement->BindInputParameter(testID);
 
-   success = sqlStatement->Execute();
+   bool success = sqlStatement->Execute();
 
    delete sqlStatement;
 
@@ -474,7 +461,7 @@ bool     PrimeWorkReceiver::AbandonTest(string candidateName, int64_t testID)
    return UpdateGroupStats(candidateName, R_UNKNOWN);
 }
 
-bool     PrimeWorkReceiver::BadProgramVersion(string version)
+bool     PrimeWorkReceiver::BadProgramVersion(string version) const
 {
    // Genefer 3.2.0beta-0 was buggy, so block it.  Any other known version is fine.
    if (ii_ServerType == ST_GFN)
@@ -488,16 +475,14 @@ bool     PrimeWorkReceiver::BadProgramVersion(string version)
    return false;
 }
 
-bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, result_t mainTestResult)
+bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, const result_t mainTestResult) const
 {
-   SQLStatement *sqlStatement;
-   bool        success;
    int32_t     theN;
    char        candidateGroupId[ID_LENGTH + 1];
-   const char *selectSQL = "select candidateGroupId, n " \
+   constexpr auto selectSQL = "select candidateGroupId, n " \
                            "  from Candidate " \
                            " where candidateName = ?";
-   const char *updateSQL = "update CandidateGroupStats " \
+   constexpr auto updateSQL = "update CandidateGroupStats " \
                            "   set countInProgress = countInProgress - 1, " \
                            "       countUntested = countUntested - 1, " \
                            "       countTested = countTested + 1 " \
@@ -505,12 +490,12 @@ bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, result_t main
                            "   and CountInProgress > 0 ";
 
 
-   sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
-   sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   sqlStatement->BindInputParameter(std::move(candidateName), NAME_LENGTH);
    sqlStatement->BindSelectedColumn(candidateGroupId, ID_LENGTH);
    sqlStatement->BindSelectedColumn(&theN);
     
-   success = sqlStatement->FetchRow(true);
+   bool success = sqlStatement->FetchRow(true);
 
    delete sqlStatement;
 
@@ -537,7 +522,7 @@ bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, result_t main
    if (!PRP_OR_PRIME(mainTestResult))
       return success;
 
-   SierpinskiRieselStatsUpdater *sp = (SierpinskiRieselStatsUpdater *) ip_StatsUpdater;
+   const auto sp = dynamic_cast<SierpinskiRieselStatsUpdater*>(ip_StatsUpdater);
    success = sp->SetSierpinskiRieselPrimeN(candidateGroupId, theN);
 
    if (!success)

@@ -39,7 +39,7 @@ DBInterface::DBInterface(Log *theLog, string iniFileName)
 }
 
 // Destructor
-DBInterface::~DBInterface(void)
+DBInterface::~DBInterface()
 {
    if (ib_connected)
       Disconnect();
@@ -49,7 +49,7 @@ DBInterface::~DBInterface(void)
 
 // Initialize the variables needed so that this application can connect to a
 // database through an ODBC connection
-int32_t  DBInterface::Initialize(void)
+int32_t  DBInterface::Initialize()
 {
    int   rCode;
 
@@ -79,7 +79,7 @@ int32_t  DBInterface::Initialize(void)
    return ib_initialized;
 }
 
-void     DBInterface::Disconnect(void)
+void     DBInterface::Disconnect()
 {
    if (ib_connected)
    {
@@ -238,7 +238,7 @@ void     DBInterface::ProcessIniFile(string iniFileName)
    fclose(fp);
 }
 
-void     DBInterface::Commit(void)
+void     DBInterface::Commit()
 {
    SQLRETURN   sqlReturnCode;
 
@@ -254,7 +254,7 @@ void     DBInterface::Commit(void)
       GetSQLErrorAndLog(sqlReturnCode);
 }
 
-void     DBInterface::Rollback(void)
+void     DBInterface::Rollback()
 {
    SQLRETURN   sqlReturnCode;
 

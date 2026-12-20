@@ -9,9 +9,9 @@ public:
    bool  SetSierpinskiRieselPrimeN(char *candidateGroupId, int32_t theN);
 
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "n"; }
 
-   string GetInsertSqlForCandidateGroupStats(void) override {
+   string GetInsertSqlForCandidateGroupStats() override {
       return "insert into CandidateGroupStats (candidateGroupId, k, b, c, d) (select distinct candidateGroupId, k, b, c, d from Candidate)";
    };
 

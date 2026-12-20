@@ -23,10 +23,10 @@ public:
 
    virtual ~WorkUnitTest() {};
 
-   string   GetProgram(void)           { return is_Program;         };
-   string   GetProgramVersion(void)    { return is_ProgramVersion;  };
-   double   GetSeconds(void)           { return id_Seconds;         };
-   int32_t  GetDecimalLength(void)     { return ii_DecimalLength;   };
+   string   GetProgram()           { return is_Program;         };
+   string   GetProgramVersion()    { return is_ProgramVersion;  };
+   double   GetSeconds()           { return id_Seconds;         };
+   int32_t  GetDecimalLength()     { return ii_DecimalLength;   };
    bool     DoesFileExist(const char* fileName);
    void     DeleteIfExists(const char* fileName);
 
@@ -36,13 +36,13 @@ public:
    virtual void     Load(FILE *saveFile, string lineIn, string prefix) {};
 
    void           SetNextWorkUnitTest(WorkUnitTest *nextWorkUnitTest) { ip_NextWorkUnitTest = nextWorkUnitTest; };
-   WorkUnitTest  *GetNextWorkUnitTest(void)   { return ip_NextWorkUnitTest; };
-   wutstate_t     GetWorkUnitTestState(void)  { return iwut_State;  };
-   result_t       GetWorkUnitTestResult(void) { return iwut_Result; };
+   WorkUnitTest  *GetNextWorkUnitTest()   { return ip_NextWorkUnitTest; };
+   wutstate_t     GetWorkUnitTestState()  { return iwut_State;  };
+   result_t       GetWorkUnitTestResult() { return iwut_Result; };
 
 protected:
    virtual void   LogMessage(WorkUnitTest *parentWorkUnit) {};
-   virtual string GetResultPrefix(void) { return ""; };
+   virtual string GetResultPrefix() { return ""; };
 
    Log     *ip_Log;
    servertype_t ii_ServerType;

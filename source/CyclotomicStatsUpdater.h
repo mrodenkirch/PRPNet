@@ -5,9 +5,9 @@
 class CyclotomicStatsUpdater : public PrimeStatsUpdater
 {
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "abs(b)"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "abs(b)"; }
 
-   string GetInsertSqlForCandidateGroupStats(void) override {
+   string GetInsertSqlForCandidateGroupStats() override {
       return "insert into CandidateGroupStats (candidateGroupId, k, n) (select distinct candidateGroupId, k, n from Candidate)";
    };
 

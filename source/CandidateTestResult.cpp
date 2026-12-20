@@ -272,7 +272,7 @@ void     CandidateTestResult::LogResults(int32_t socketID, int32_t completedTest
    delete testLog;
 }
 
-void     CandidateTestResult::UpdateTest(void)
+void     CandidateTestResult::UpdateTest()
 {
    SQLStatement *sqlStatement;
    const char *updateSQL = "update CandidateTest set IsCompleted = 1 " \
@@ -293,7 +293,7 @@ void     CandidateTestResult::UpdateTest(void)
    }
 }
 
-void     CandidateTestResult::InsertTestResult(void)
+void     CandidateTestResult::InsertTestResult()
 {
    SQLStatement *sqlStatement;
    const char *insertSQL = "insert into CandidateTestResult " \

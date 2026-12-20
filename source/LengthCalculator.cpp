@@ -20,7 +20,7 @@ LengthCalculator::~LengthCalculator()
       delete [] ip_PrimeTable;
 }
 
-void    LengthCalculator::InitializePrimeSieve(void)
+void    LengthCalculator::InitializePrimeSieve()
 {
    int32_t   i, p, minp, *lowPrimes, lowPrimeCount, composite;
    char     *sieve, *sievePtr;

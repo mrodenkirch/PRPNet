@@ -70,7 +70,7 @@ static void *HelperThreadEntryPoint(void *threadInfo)
 #endif
 }
 
-void  HelperThread::ReleaseResources(void)
+void  HelperThread::ReleaseResources()
 {
    ip_ClientCounter->DecrementValue();
 
@@ -83,7 +83,7 @@ void  HelperThread::ReleaseResources(void)
    delete ip_Socket;
 }
 
-void  HelperThread::HandleClient(void)
+void  HelperThread::HandleClient()
 {
    char    *theMessage;
    char     clientVersion[50];
@@ -202,7 +202,7 @@ void  HelperThread::SendHTML(string theMessage)
    delete htmlGenerator;
 }
 
-bool  HelperThread::VerifyAdminPassword(string password)
+bool  HelperThread::VerifyAdminPassword(string password) const
 {
    if (is_AdminPassword == password)
    {
@@ -218,14 +218,12 @@ bool  HelperThread::VerifyAdminPassword(string password)
    }
 }
 
-void      HelperThread::AdminStatsUpdate(bool userStats)
+void      HelperThread::AdminStatsUpdate(const bool userStats) const
 {
-   StatsUpdaterFactory *suf;
-   StatsUpdater *su;
    bool  success;
 
-   suf = new StatsUpdaterFactory();
-   su = suf->GetInstance(ip_DBInterface, ip_Log, ii_ServerType, ip_Globals->b_NeedsDoubleCheck);
+   StatsUpdater* su = StatsUpdaterFactory::GetInstance(ip_DBInterface, ip_Log, ii_ServerType,
+                                                       ip_Globals->b_NeedsDoubleCheck);
 
    if (userStats)
       success = su->RollupAllStats();
@@ -238,7 +236,6 @@ void      HelperThread::AdminStatsUpdate(bool userStats)
       ip_DBInterface->Rollback();
 
    delete su;
-   delete suf;
 
    if (success)
       ip_Log->LogMessage("ADMIN:  Group stats have been resynced");

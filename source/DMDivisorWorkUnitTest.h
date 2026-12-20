@@ -19,7 +19,7 @@ public:
 
    ~DMDivisorWorkUnitTest();
 
-   dmdivisor_t* GetDMDivisors(void) { return ip_FirstDMDivisor; };
+   dmdivisor_t* GetDMDivisors() { return ip_FirstDMDivisor; };
 
    bool     TestWorkUnit(WorkUnitTest* masterWorkUnit);
    void     SendResults(Socket* theSocket);
@@ -28,7 +28,7 @@ public:
 
 protected:
    void     LogMessage(WorkUnitTest* parentWorkUnit);
-   string   GetResultPrefix(void) { return ""; };
+   string   GetResultPrefix() { return ""; };
 
    // This represents the number being tested
    uint32_t ii_n;

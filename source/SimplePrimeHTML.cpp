@@ -1,7 +1,7 @@
 #include "SimplePrimeHTML.h"
 #include "SQLStatement.h"
 
-void     SimplePrimeHTML::ServerStats(void)
+void     SimplePrimeHTML::ServerStats()
 {
    SQLStatement* sqlStatement;
 
@@ -96,7 +96,7 @@ void     SimplePrimeHTML::ServerStats(void)
 
 // The server_stats.html table for all of the searches has the same column headings with the exception 
 // of the Min/Max columns.
-void     SimplePrimeHTML::ServerStatsHeader(void) const
+void     SimplePrimeHTML::ServerStatsHeader() const
 {
    ip_Socket->Send("<article><table id=\"server-stats-table\" class=\"sortable\"><thead><tr>");
 

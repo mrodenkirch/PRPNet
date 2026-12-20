@@ -178,7 +178,7 @@ testresult_t   DMDivisorProgram::ParseTestResults()
    return TR_COMPLETED;
 }
 
-void  DMDivisorProgram::DetermineVersion(void)
+void  DMDivisorProgram::DetermineVersion()
 {
    char  command[200], line[200], * ptr2 = nullptr;
 

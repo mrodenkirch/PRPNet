@@ -1,7 +1,7 @@
 #include "DMDivisorServerHelper.h"
 #include "SQLStatement.h"
 
-int32_t   DMDivisorServerHelper::ComputeHoursRemaining(void)
+int32_t   DMDivisorServerHelper::ComputeHoursRemaining()
 {
    int64_t  minTime, nowTime, completedRanges, totalRanges;
    const char* selectSQL1 = "select min(lastUpdateTime), count(*) " \

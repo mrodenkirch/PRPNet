@@ -7,7 +7,7 @@ class PrimeMail : public Mail
 public:
    PrimeMail(const globals_t * globals, const string &serverName, uint32_t portID);
 
-   void     MailSpecialResults(void) override;
+   void     MailSpecialResults() override;
 
    void     MailLowWorkNotification(int32_t daysLeft) override;
 

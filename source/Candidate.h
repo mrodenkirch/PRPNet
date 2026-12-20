@@ -102,15 +102,15 @@ public:
    int32_t  AddGeneferROE(char *geneferList);
 
    // Return an indication if any work has been sent out
-   uint32_t HasTest(void) { return (m_Test == 0); }
+   uint32_t HasTest() { return (m_Test == 0); }
 
-   uint32_t GetGFNDivisorCount(void) { return i_GFNDivisors; }
+   uint32_t GetGFNDivisorCount() { return i_GFNDivisors; }
 
-   uint32_t HasPendingTest(void);
+   uint32_t HasPendingTest();
 
    void     ExpireOldTests(uint64_t cutoffTime);
 
-   uint32_t HasValidForm(void) { return b_HasValidForm; };
+   uint32_t HasValidForm() { return b_HasValidForm; };
 
    uint32_t HadRoundoffError(char *geneferName);
 

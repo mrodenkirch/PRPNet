@@ -71,7 +71,7 @@ bool     PrimeWorkUnitTest::TestWorkUnit(WorkUnitTest *parentWorkUnit)
 }
 
 // PRP test the given number
-testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
+testresult_t   PrimeWorkUnitTest::DoPRPTest()
 {
    bool              isNotDone = false, isInProgress = false;
 
@@ -155,7 +155,7 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
    return testResult;
 }
 
-testresult_t   PrimeWorkUnitTest::DoPrimalityTest(void)
+testresult_t   PrimeWorkUnitTest::DoPrimalityTest()
 {
    TestingProgram   *testingProgram;
    testresult_t      testResult;
@@ -223,7 +223,7 @@ testresult_t   PrimeWorkUnitTest::DoPrimalityTest(void)
 }
 
 // Check the number for GFN divisibility
-testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
+testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility()
 {
    if (ii_b != 2 || il_c != 1 || ii_ServerType == ST_LEYLAND || ii_ServerType == ST_LIFCHITZ || ii_ServerType == ST_HYPERCW || ii_ServerType == ST_CAROLKYNEA)
    {

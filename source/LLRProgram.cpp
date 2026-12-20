@@ -235,7 +235,7 @@ bool  LLRProgram::GetLineWithTestResult(char* line, const uint32_t lineLength)
    return true;
 }
 
-void  LLRProgram::DetermineVersion(void)
+void  LLRProgram::DetermineVersion()
 {
    char  command[200], line[200];
 

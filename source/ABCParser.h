@@ -69,7 +69,7 @@ public:
 
    // This will indicate if the format of the ABC file can
    // be used with this server
-   [[nodiscard]] bool     IsValidFormat(void) const;
+   [[nodiscard]] bool     IsValidFormat() const;
 
    rowtype_t GetNextCandidate(string &theName, int64_t &theK, int32_t &theB, int32_t &theN, int64_t &theC, int32_t &theD);
 
@@ -92,7 +92,7 @@ private:
 
    FILE            *ip_ABCFile;
 
-   abctype_t        DetermineABCFormat(void);
+   abctype_t        DetermineABCFormat();
 
    abctype_t        DetermineABCFormat(const string& abcHeader);
 

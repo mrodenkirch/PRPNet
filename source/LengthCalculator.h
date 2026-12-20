@@ -22,5 +22,5 @@ private:
    int32_t   *ip_PrimeTable;
    int32_t    ii_PrimesInPrimeTable;
 
-   void       InitializePrimeSieve(void);
+   void       InitializePrimeSieve();
 };

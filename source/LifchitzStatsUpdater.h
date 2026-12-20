@@ -5,9 +5,9 @@
 class LifchitzStatsUpdater : public PrimeStatsUpdater
 {
 protected:
-   string GetGroupingColumnForCandidateGroupStats(void) override { return "n"; }
+   string GetGroupingColumnForCandidateGroupStats() override { return "n"; }
 
-   string GetInsertSqlForCandidateGroupStats(void) override {
+   string GetInsertSqlForCandidateGroupStats() override {
       return "insert into CandidateGroupStats (candidateGroupId, b) (select distinct candidateGroupId, b from Candidate)";
    };
 

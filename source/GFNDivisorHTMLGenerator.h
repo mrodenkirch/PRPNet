@@ -8,7 +8,7 @@ class GFNDivisorHTMLGenerator : public HTMLGenerator
 public:
    explicit GFNDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
 
-   void     ServerStats(void) override;
+   void     ServerStats() override;
 
 protected:
    bool     SendSpecificPage(string thePage) override;
@@ -16,9 +16,9 @@ protected:
    void     PendingTests();
    void     DivisorsFound();
 
-   void     SendLinks(void) override;
+   void     SendLinks() override;
 
-   ServerHelper* GetServerHelper(void) override { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
+   ServerHelper* GetServerHelper() override { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
 
 private:
    void     ConvertToScientificNotation(int64_t valueInt, string& valueStr);

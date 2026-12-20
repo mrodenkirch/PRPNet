@@ -135,7 +135,7 @@ testresult_t   GFNDivisorProgram::ParseTestResults()
    return TR_COMPLETED;
 }
 
-void  GFNDivisorProgram::DetermineVersion(void)
+void  GFNDivisorProgram::DetermineVersion()
 {
    char  command[200], line[200], * ptr2 = nullptr;
 

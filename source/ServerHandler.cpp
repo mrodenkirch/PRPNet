@@ -62,7 +62,7 @@ ServerHandler::~ServerHandler()
    delete ip_Socket;
 }
 
-bool  ServerHandler::GetWork(void)
+bool  ServerHandler::GetWork()
 {
    char *theGreeting = nullptr;
 
@@ -144,7 +144,7 @@ void  ServerHandler::ReturnWork(uint32_t quitOption)
 }
 
 // Load from the save file
-void  ServerHandler::Load(void)
+void  ServerHandler::Load()
 {
    FILE          *fp;
    PRPClientSocket  *theSocket;
@@ -223,7 +223,7 @@ void  ServerHandler::Load(void)
 }
 
 // Save the current status
-void  ServerHandler::Save(void)
+void  ServerHandler::Save()
 {
    FILE       *fp;
    int         tryCount;
@@ -318,7 +318,7 @@ bool  ServerHandler::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly
    return completed;
 }
 
-bool  ServerHandler::CanDoAnotherTest(void)
+bool  ServerHandler::CanDoAnotherTest()
 {
    if (ip_Worker)
       return ip_Worker->CanDoAnotherTest();
@@ -326,7 +326,7 @@ bool  ServerHandler::CanDoAnotherTest(void)
    return false;
 }
 
-bool  ServerHandler::HaveInProgressTest(void)
+bool  ServerHandler::HaveInProgressTest()
 {
    if (ip_Worker)
       return ip_Worker->HaveInProgressTest();

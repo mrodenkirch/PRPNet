@@ -6,7 +6,7 @@ PrimeMail::PrimeMail(const globals_t * const globals, const string &serverName, 
 {
 }
 
-void  PrimeMail::MailSpecialResults(void)
+void  PrimeMail::MailSpecialResults()
 {
    char     candidateName[NAME_LENGTH+1], emailID[ID_LENGTH+1];
    double   decimalLength;

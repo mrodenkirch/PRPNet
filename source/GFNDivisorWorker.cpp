@@ -59,7 +59,7 @@ bool  GFNDivisorWorker::ProcessWorkUnit(int32_t& specialsFound, bool inProgressO
    return true;
 }
 
-bool     GFNDivisorWorker::GetWork(void)
+bool     GFNDivisorWorker::GetWork()
 {
    char* readBuf;
    int32_t     endLoop;

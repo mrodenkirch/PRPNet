@@ -21,12 +21,12 @@ public:
 
    ~PrimeWorkUnitTest();
 
-   string   GetParentName(void) { return is_ParentName; };
-   string   GetName(void)       { return is_ChildName;  };
-   string   GetResidue(void)    { return is_Residue;    };
-   string   GetProver(void)     { return is_Prover;     };
-   bool     DidSearchForGFNDivisors(void) { return ib_SearchedForGFNDivisors; };
-   gfndivisor_t   *GetGFNList(void)    { return ip_FirstGFN;    };
+   string   GetParentName() { return is_ParentName; };
+   string   GetName()       { return is_ChildName;  };
+   string   GetResidue()    { return is_Residue;    };
+   string   GetProver()     { return is_Prover;     };
+   bool     DidSearchForGFNDivisors() { return ib_SearchedForGFNDivisors; };
+   gfndivisor_t   *GetGFNList()    { return ip_FirstGFN;    };
 
    bool     TestWorkUnit(WorkUnitTest *masterWorkUnit);
    void     SendResults(Socket *theSocket);
@@ -35,7 +35,7 @@ public:
 
 protected:
    virtual void   LogMessage(WorkUnitTest *parentWorkUnit) {};
-   virtual string GetResultPrefix(void) { return ""; };
+   virtual string GetResultPrefix() { return ""; };
 
    string   is_ParentName;
    string   is_ChildName;
@@ -56,7 +56,7 @@ protected:
    gfndivisor_t   *ip_FirstGFN;
 
 private:
-   testresult_t   DoPRPTest(void);
-   testresult_t   DoPrimalityTest(void);
-   testresult_t   CheckForGFNDivisibility(void);
+   testresult_t   DoPRPTest();
+   testresult_t   DoPrimalityTest();
+   testresult_t   CheckForGFNDivisibility();
 };

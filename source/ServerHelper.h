@@ -25,7 +25,7 @@ public:
 
    virtual ~ServerHelper() {};
 
-   virtual int32_t   ComputeHoursRemaining(void) { return 0; };
+   virtual int32_t   ComputeHoursRemaining() { return 0; };
 
    virtual void      ExpireTests(bool canExpire, int32_t delayCount, delay_t *delays) {};
 
@@ -33,7 +33,7 @@ public:
 
    virtual void      LoadABCFile(string abcFile) {};
 
-   virtual void      UpdateCandidateGroupIds(void) {};
+   virtual void      UpdateCandidateGroupIds() {};
 
 protected:
    DBInterface  *ip_DBInterface;

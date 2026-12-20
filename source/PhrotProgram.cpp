@@ -156,7 +156,7 @@ testresult_t   PhrotProgram::ParseTestResults(testtype_t testType)
    return TR_COMPLETED;
 }
 
-void  PhrotProgram::DetermineVersion(void)
+void  PhrotProgram::DetermineVersion()
 {
    char  command[200], line[200];
 

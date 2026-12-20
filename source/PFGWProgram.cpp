@@ -319,7 +319,7 @@ void  PFGWProgram::AddGFNDivisorToList(int32_t n, int64_t k, const char* divisor
    listPtr->m_NextGFNDivisor = gfndPtr;
 }
 
-void  PFGWProgram::DetermineVersion(void)
+void  PFGWProgram::DetermineVersion()
 {
    char  command[200], line[200];
 
@@ -369,7 +369,7 @@ void  PFGWProgram::DetermineVersion(void)
    is_ProgramVersion = ptr1+8;
 }
 
-void  PFGWProgram::DetermineDecimalLength(void)
+void  PFGWProgram::DetermineDecimalLength()
 {
    char        command[200];
    char        line[10000], fileName[30];

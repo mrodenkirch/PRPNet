@@ -37,7 +37,7 @@ SharedMemoryItem::SharedMemoryItem(string itemName, bool withCondition)
 }
 
 // Destructor
-SharedMemoryItem::~SharedMemoryItem(void)
+SharedMemoryItem::~SharedMemoryItem()
 {
    Release();
 
@@ -54,7 +54,7 @@ SharedMemoryItem::~SharedMemoryItem(void)
 #endif
 }
 
-bool     SharedMemoryItem::TryLock(void)
+bool     SharedMemoryItem::TryLock()
 {
    bool locked;
 
@@ -67,7 +67,7 @@ bool     SharedMemoryItem::TryLock(void)
    return locked;
 }
 
-void     SharedMemoryItem::Lock(void)
+void     SharedMemoryItem::Lock()
 {
 
 #ifdef WIN32
@@ -81,7 +81,7 @@ void     SharedMemoryItem::Lock(void)
 #endif
 }
 
-void     SharedMemoryItem::Release(void)
+void     SharedMemoryItem::Release()
 {
 #ifdef WIN32
    LeaveCriticalSection(ih_CriticalSection);
@@ -90,7 +90,7 @@ void     SharedMemoryItem::Release(void)
 #endif
 }
 
-void     SharedMemoryItem::SetCondition(void)
+void     SharedMemoryItem::SetCondition()
 {
 #ifdef WIN32
    ii_CountWaiting++;
@@ -103,7 +103,7 @@ void     SharedMemoryItem::SetCondition(void)
 #endif
 }
 
-void     SharedMemoryItem::ClearCondition(void)
+void     SharedMemoryItem::ClearCondition()
 {
 #ifdef WIN32
    if (ii_CountWaiting > 0)
@@ -116,7 +116,7 @@ void     SharedMemoryItem::ClearCondition(void)
 #endif
 }
 
-int64_t  SharedMemoryItem::GetValueNoLock(void)
+int64_t  SharedMemoryItem::GetValueNoLock()
 {
    int64_t returnValue;
 

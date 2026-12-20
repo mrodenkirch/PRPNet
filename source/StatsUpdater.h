@@ -16,7 +16,7 @@ public:
    void     SetLog(Log *theLog) { ip_Log = theLog; };
    void     SetNeedsDoubleCheck(int32_t needsDoubleCheck) { ib_NeedsDoubleCheck = needsDoubleCheck; };
 
-   bool     RollupAllStats(void);
+   bool     RollupAllStats();
 
    virtual bool   RollupCandidateGroupStats(bool deleteInsert) { return false; };
 
@@ -27,7 +27,7 @@ protected:
    SQLStatement *ip_CandidateUpdater;
    Log          *ip_Log;
 
-   virtual bool   RollupUserStats(void) { return false; };
-   virtual bool   RollupUserTeamStats(void) { return false; };
-   virtual bool   RollupTeamStats(void) { return false; };
+   virtual bool   RollupUserStats() { return false; };
+   virtual bool   RollupUserTeamStats() { return false; };
+   virtual bool   RollupTeamStats() { return false; };
 };

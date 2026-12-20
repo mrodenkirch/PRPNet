@@ -36,17 +36,17 @@ public:
 
    void     ReturnWork(uint32_t returnOption, PRPClientSocket *theSocket);
 
-   virtual bool GetWork(void) { return false; };
+   virtual bool GetWork() { return false; };
    virtual void ReturnWork(uint32_t returnOption) {};
 
-   int32_t  GetCurrentWorkUnits(void) { return ii_CurrentWorkUnits; };
-   int32_t  GetCompletedWorkUnits(void) { return ii_CompletedWorkUnits; };
+   int32_t  GetCurrentWorkUnits() { return ii_CurrentWorkUnits; };
+   int32_t  GetCompletedWorkUnits() { return ii_CompletedWorkUnits; };
 
    virtual void Load(string saveFileName) {};
    virtual void Save(FILE *fPtr) {};
 
-   bool     HaveInProgressTest(void);
-   bool     CanDoAnotherTest(void);
+   bool     HaveInProgressTest();
+   bool     CanDoAnotherTest();
 
 protected:
    Log     *ip_Log;

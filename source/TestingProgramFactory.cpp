@@ -71,7 +71,7 @@ TestingProgramFactory::~TestingProgramFactory()
    if (ip_GFNDivisorProgram) delete ip_GFNDivisorProgram;
 }
 
-bool     TestingProgramFactory::ValidatePrograms(void)
+bool     TestingProgramFactory::ValidatePrograms()
 {
    if (ip_LLRProgram && !ip_LLRProgram->ValidateExe())
    {
