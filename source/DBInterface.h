@@ -1,8 +1,7 @@
 /* DBInterface Class header for PRPNet. - (C) Mark Rodenkirch, February 2011
 */
 
-#ifndef  _DBInterface_
-#define  _DBInterface_
+#pragma once
 
 #ifdef WIN32
    #include <windows.h>
@@ -65,5 +64,3 @@ private:
 
    int32_t        GetSQLErrorAndLog(SQLRETURN returnCode);
 };
-
-#endif

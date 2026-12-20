@@ -1,5 +1,4 @@
-#ifndef  _Thread_
-#define  _Thread_
+#pragma once
 
 #include <string>
 #include "defs.h"
@@ -19,5 +18,3 @@ protected:
    pthread_t   ih_thread;
 #endif
 };
-
-#endif

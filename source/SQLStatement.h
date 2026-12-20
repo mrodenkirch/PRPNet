@@ -1,5 +1,4 @@
-#ifndef  _SQLStatement_H_
-#define  _SQLStatement_H_
+#pragma once
 
 #ifdef WIN32
    #include <windows.h>
@@ -90,5 +89,3 @@ private:
 
    sql_param_t    ip_SQLParam[MAX_PARAMETERS];
 };
-
-#endif
