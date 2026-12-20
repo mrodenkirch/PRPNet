@@ -52,7 +52,7 @@ bool   PrimeStatsUpdater::InsertCandidate(string candidateName, int64_t theK, in
    ip_CandidateLoader->SetInputParameterValue(theN);
    ip_CandidateLoader->SetInputParameterValue(theC);
    ip_CandidateLoader->SetInputParameterValue(theD);
-   ip_CandidateLoader->SetInputParameterValue((int64_t) time(NULL));
+   ip_CandidateLoader->SetInputParameterValue((int64_t) time(nullptr));
 
    return ip_CandidateLoader->Execute();
 }

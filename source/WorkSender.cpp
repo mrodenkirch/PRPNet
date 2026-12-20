@@ -33,11 +33,11 @@ void     WorkSender::SendGreeting(string fileName)
    ip_Socket->StartBuffering();
    ip_Socket->Send("Start Greeting");
 
-   if ((fp = fopen(fileName.c_str(), "rt")) == NULL)
+   if ((fp = fopen(fileName.c_str(), "rt")) == nullptr)
       ip_Socket->Send("%s", is_ProjectTitle.c_str());
    else
    {
-      while (fgets(line, BUFFER_SIZE, fp) != NULL)
+      while (fgets(line, BUFFER_SIZE, fp) != nullptr)
       {
          StripCRLF(line);
 

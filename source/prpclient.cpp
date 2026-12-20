@@ -241,13 +241,13 @@ bool     DoWork(int32_t serverIdx, bool inProgressOnly)
       if (!gp_ServerHandler[serverIdx]->CanDoAnotherTest())
          break;
 
-      timeStarted = (double) time(NULL);
+      timeStarted = (double) time(nullptr);
 
       gb_IsRunningTest = true;
       didTest = gp_ServerHandler[serverIdx]->ProcessWorkUnit(specialsFound, inProgressOnly);
       gb_IsRunningTest = false;
 
-      timeDone = (double) time(NULL);
+      timeDone = (double) time(nullptr);
 
       // If no test was done, that means that the process was interrupted
       if (!didTest)
@@ -274,7 +274,7 @@ bool     DoWork(int32_t serverIdx, bool inProgressOnly)
          break;
    }
 
-   elapsed = (int32_t) difftime(time(NULL), gt_StartTime);
+   elapsed = (int32_t) difftime(time(nullptr), gt_StartTime);
    timeh = elapsed/3600;
    timem = (elapsed - timeh*3600) / 60;
    times = elapsed - timeh*3600 - timem*60;
@@ -366,8 +366,8 @@ int main(int argc, char *argv[])
 
 #if defined (_MSC_VER) && defined (MEMLEAK)
    hLogFile = CreateFile("prpclient_memleak.txt", GENERIC_WRITE,
-      FILE_SHARE_WRITE, NULL, CREATE_ALWAYS,
-      FILE_ATTRIBUTE_NORMAL, NULL);
+      FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS,
+      FILE_ATTRIBUTE_NORMAL, nullptr);
 
    _CrtSetReportMode( _CRT_WARN, _CRTDBG_MODE_FILE);
    _CrtSetReportFile( _CRT_WARN, hLogFile);
@@ -443,7 +443,7 @@ int main(int argc, char *argv[])
 
    // prevent multiple copies from running
    snprintf(processName, 200, "PRPNetClient_Id%s", gp_Globals->s_InstanceID.c_str());
-   void *mutex = CreateMutex(NULL, FALSE, processName);
+   void *mutex = CreateMutex(nullptr, FALSE, processName);
    if (!mutex || ERROR_ALREADY_EXISTS == GetLastError())
       TerminateWithError("Unable to run multiple instances of the PRPNet client with id %s.", gp_Globals->s_InstanceID.c_str());
 #endif
@@ -599,11 +599,11 @@ void  ProcessINIFile(string configFile)
    FILE   *fp;
    char    line[2001];
 
-   if ((fp = fopen(configFile.c_str(), "r")) == NULL)
+   if ((fp = fopen(configFile.c_str(), "r")) == nullptr)
       TerminateWithError("Configuration file '%s' could not be opened for reading.", configFile.c_str());
 
    // Extract the email ID and count the number of servers on this pass
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -678,10 +678,10 @@ void  ReprocessINIFile(string configFile)
 
    if (gb_IsQuitting) return;
 
-   if ((fp = fopen(configFile.c_str(), "r")) == NULL) return;
+   if ((fp = fopen(configFile.c_str(), "r")) == nullptr) return;
 
    // Extract the email ID and count the number of servers on this pass
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -817,12 +817,12 @@ void  AllocateWorkClasses(string configFile)
    double   workPercent;
    ServerHandler *serverHandler;
 
-   if ((fp = fopen(configFile.c_str(), "r")) == NULL)
+   if ((fp = fopen(configFile.c_str(), "r")) == nullptr)
       TerminateWithError("Configuration file '%s' could not be opened for reading.", configFile.c_str());
 
    changed = false;
    serverIdx = 0;
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       if (!memcmp(line, "server=", 7))
       {
@@ -863,7 +863,7 @@ void  AllocateWorkClasses(string configFile)
    gp_ServerHandler = new ServerHandler *[gi_ServerHandlerCount];
 
    serverIdx = 0;
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -909,7 +909,7 @@ void  RemoveTempFiles(string filter)
    if (!fPtr)
       return;
 
-   while (fgets(fileName, sizeof(fileName), fPtr) != NULL)
+   while (fgets(fileName, sizeof(fileName), fPtr) != nullptr)
    {
       StripCRLF(fileName);
 

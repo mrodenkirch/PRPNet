@@ -356,7 +356,7 @@ int32_t  PrimeWorkReceiver::ProcessWorkUnit(string candidateName, int64_t testID
    else
       sqlStatement->BindInputParameter(decimalLength);
 
-   sqlStatement->BindInputParameter((int64_t) time(NULL));
+   sqlStatement->BindInputParameter((int64_t) time(nullptr));
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);
 
    // Update the Candidate table to indicate that we have another completed test

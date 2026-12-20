@@ -16,8 +16,8 @@ PrimeWorkUnitTest::PrimeWorkUnitTest(Log *theLog, int32_t serverType, string wor
 
    iwut_State = WUT_NOTSTARTED;
    iwut_Result = R_UNKNOWN;
-   ip_NextWorkUnitTest = NULL;
-   ip_FirstGFN = NULL;
+   ip_NextWorkUnitTest = nullptr;
+   ip_FirstGFN = nullptr;
    ib_SearchedForGFNDivisors = false;
    ib_HadTestFailure = false;
    id_Seconds = 0.0;
@@ -77,7 +77,7 @@ bool     PrimeWorkUnitTest::TestWorkUnit(WorkUnitTest *parentWorkUnit)
 // PRP test the given number
 testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
 {
-   TestingProgram   *testingProgram = NULL;
+   TestingProgram   *testingProgram = nullptr;
    testresult_t      testResult;
    bool              isNotDone = false, isInProgress = false;
    Log              *testLog;
@@ -114,7 +114,7 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
    {
       ib_HadTestFailure = true;
 
-      if (ip_TestingProgramFactory->GetPFGWProgram() == NULL)
+      if (ip_TestingProgramFactory->GetPFGWProgram() == nullptr)
       {
          ip_Log->LogMessage("PFGW is required to test %s", is_ChildName.c_str());
          ip_Log->LogMessage("The client will now shut down due to this error", is_ChildName.c_str());
@@ -375,7 +375,7 @@ void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
 
    snprintf(temp, 20, "%s GFN", prefix.c_str());
 
-   while (fgets(line, BUFFER_SIZE, saveFile) != NULL)
+   while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
    {
       if (!memcmp(line, "End GFN", 7))
          return;
@@ -401,7 +401,7 @@ void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
     
       sscanf(ptr+2, "%s", gfnNext->s_Divisor);
 
-      gfnNext->m_NextGFNDivisor = NULL;
+      gfnNext->m_NextGFNDivisor = nullptr;
       gfnPrevious = gfnNext;
    }
 }

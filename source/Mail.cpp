@@ -145,7 +145,7 @@ bool     Mail::SendHeader(const string &toEmailID, const string &theSubject)
 {
    char    theDate[255];
 
-   const time_t theTime = time(NULL);
+   const time_t theTime = time(nullptr);
    strftime(theDate, 80, "%a, %d %b %Y %X %Z", localtime(&theTime));
 
    ip_Socket->Send("Subject: %s", theSubject.c_str());

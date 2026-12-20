@@ -11,7 +11,7 @@ Worker::Worker(Log *theLog, TestingProgramFactory *testingProgramFactory,
    ip_Socket = theSocket;
    ii_MaxWorkUnits = maxWorkUnits;
    is_WorkSuffix = workSuffix;
-   ip_FirstWorkUnit = NULL;
+   ip_FirstWorkUnit = nullptr;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
 
    ip_TestingProgramFactory = testingProgramFactory;
@@ -77,7 +77,7 @@ workunit_t  *Worker::GetNextIncompleteWorkUnit(bool inProgressOnly)
       if (!wu)
       {
          ip_Log->Debug(DEBUG_WORK, "%s: GetNextIncompleteWorkUnit found nothing to test", is_WorkSuffix.c_str());
-         return NULL;
+         return nullptr;
       }
    };
 

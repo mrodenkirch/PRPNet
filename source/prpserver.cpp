@@ -54,8 +54,8 @@ int   main(int argc, char *argv[])
    int deleteIt;
 
    hLogFile = CreateFile("prpserver_memleak.txt", GENERIC_WRITE,
-      FILE_SHARE_WRITE, NULL, CREATE_ALWAYS,
-      FILE_ATTRIBUTE_NORMAL, NULL);
+      FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS,
+      FILE_ATTRIBUTE_NORMAL, nullptr);
 
    _CrtSetReportMode( _CRT_WARN, _CRTDBG_MODE_FILE);
    _CrtSetReportFile( _CRT_WARN, hLogFile);
@@ -179,7 +179,7 @@ int   main(int argc, char *argv[])
 
    // prevent multiple copies from running
    snprintf(processName, 200, "PRPNetServer_Port%d", gp_Globals->i_PortID);
-   void *mutex = CreateMutex(NULL, FALSE, processName);
+   void *mutex = CreateMutex(nullptr, FALSE, processName);
    if (!mutex || ERROR_ALREADY_EXISTS == GetLastError())
    {
       printf("Unable to run multiple copies of the PRPNet server on port %d.\n", gp_Globals->i_PortID);
@@ -347,13 +347,13 @@ void  ProcessINIFile(string configFile, string &smtpServer)
    FILE *fp;
    char  line[241];
 
-   if ((fp = fopen(configFile.c_str(), "r")) == NULL)
+   if ((fp = fopen(configFile.c_str(), "r")) == nullptr)
    {
       printf("Configuration file '%s' was not found", configFile.c_str());
       return;
    }
 
-   while (fgets(line, 240, fp) != NULL)
+   while (fgets(line, 240, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -449,10 +449,10 @@ void     ReprocessINIFile(string configFile)
    FILE    *fp;
    char     line[2001];
 
-   if ((fp = fopen(configFile.c_str(), "r")) == NULL) return;
+   if ((fp = fopen(configFile.c_str(), "r")) == nullptr) return;
 
    // Extract the email ID and count the number of servers on this pass
-   while (fgets(line, 2000, fp) != NULL)
+   while (fgets(line, 2000, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -470,7 +470,7 @@ void  ProcessDelayFile(string delayFile)
    char     line[241], dcScope, expScope;
    int32_t  ii, dcDelay, expDelay;
 
-   if ((fp = fopen(delayFile.c_str(), "r")) == NULL)
+   if ((fp = fopen(delayFile.c_str(), "r")) == nullptr)
    {
       printf("Delay file '%s' was not found.  Will set defaults of 1 hour", delayFile.c_str());
 
@@ -484,7 +484,7 @@ void  ProcessDelayFile(string delayFile)
 
    gp_Globals->i_DelayCount = 0;
 
-   while (fgets(line, 240, fp) != NULL)
+   while (fgets(line, 240, fp) != nullptr)
    {
       if (!memcmp(line, "delay=", 6))
          gp_Globals->i_DelayCount++;
@@ -504,7 +504,7 @@ void  ProcessDelayFile(string delayFile)
    fp = fopen(delayFile.c_str(), "r");
 
    ii = 0;
-   while (fgets(line, 240, fp) != NULL)
+   while (fgets(line, 240, fp) != nullptr)
    {
       StripCRLF(line);
 

@@ -306,7 +306,7 @@ int32_t  DMDivisorWorkReceiver::ProcessWorkUnit(int32_t n, int64_t kMin, int64_t
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateRange);
    sqlStatement->BindInputParameter(finds);
-   sqlStatement->BindInputParameter((int64_t)time(NULL));
+   sqlStatement->BindInputParameter((int64_t)time(nullptr));
    sqlStatement->BindInputParameter(n);
    sqlStatement->BindInputParameter(kMin);
    sqlStatement->BindInputParameter(kMax);
@@ -416,7 +416,7 @@ bool     DMDivisorWorkReceiver::ProcessFind(char* divisor)
       insertStatement->BindInputParameter(is_UserID, ID_LENGTH);
       insertStatement->BindInputParameter(is_MachineID, ID_LENGTH);
       insertStatement->BindInputParameter(is_InstanceID, ID_LENGTH);
-      insertStatement->BindInputParameter((int64_t)time(NULL));
+      insertStatement->BindInputParameter((int64_t)time(nullptr));
       success = insertStatement->Execute();
 
       delete insertStatement;

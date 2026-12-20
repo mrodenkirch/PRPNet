@@ -26,7 +26,7 @@ int32_t   DMDivisorServerHelper::ComputeHoursRemaining(void)
 
       if (completedRanges > 0)
       {
-         nowTime = time(NULL);
+         nowTime = time(nullptr);
          hours = ((nowTime - minTime) / completedRanges);
          hours *= (totalRanges - completedRanges);
          hours /= 3600;
@@ -74,7 +74,7 @@ void  DMDivisorServerHelper::ExpireTests(bool canExpire, int32_t delayCount, del
    if (!canExpire)
       return;
 
-   currentTime = time(NULL);
+   currentTime = time(nullptr);
 
    selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindSelectedColumn(&n);

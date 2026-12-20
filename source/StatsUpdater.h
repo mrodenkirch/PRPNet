@@ -8,7 +8,7 @@
 class StatsUpdater
 {
 public:
-   inline  StatsUpdater() { ip_CandidateLoader = NULL; };
+   inline  StatsUpdater() { ip_CandidateLoader = nullptr; };
 
    virtual ~StatsUpdater() { if (ip_CandidateLoader) delete ip_CandidateLoader; };
 

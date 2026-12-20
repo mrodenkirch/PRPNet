@@ -24,10 +24,10 @@ ServerHandler::ServerHandler(globals_t *globals, string serverConfiguration)
    strcpy(tempConfiguration, serverConfiguration.c_str());
    ptr = strtok(tempConfiguration, ":");
 
-   if (ptr) { is_WorkSuffix = ptr;                 ptr = strtok(NULL, ":"); }
-   if (ptr) { sscanf(ptr, "%lf", &id_WorkPercent); ptr = strtok(NULL, ":"); }
-   if (ptr) { sscanf(ptr, "%d", &ii_MaxWorkUnits); ptr = strtok(NULL, ":"); }
-   if (ptr) { is_ServerName = ptr;                 ptr = strtok(NULL, ":"); }
+   if (ptr) { is_WorkSuffix = ptr;                 ptr = strtok(nullptr, ":"); }
+   if (ptr) { sscanf(ptr, "%lf", &id_WorkPercent); ptr = strtok(nullptr, ":"); }
+   if (ptr) { sscanf(ptr, "%d", &ii_MaxWorkUnits); ptr = strtok(nullptr, ":"); }
+   if (ptr) { is_ServerName = ptr;                 ptr = strtok(nullptr, ":"); }
 
    if (ptr)
       sscanf(ptr, "%d", &ii_PortID); 
@@ -40,7 +40,7 @@ ServerHandler::ServerHandler(globals_t *globals, string serverConfiguration)
    if (id_WorkPercent == 0.0) ii_MaxWorkUnits = 1;
    id_TotalTime = 0.0;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
-   ip_Worker = NULL;
+   ip_Worker = nullptr;
    ii_ServerType = 0;
    is_ServerVersion = "";
 
@@ -158,13 +158,13 @@ void  ServerHandler::Load(void)
    if (stat(is_SaveWorkFileName.c_str(), &buf) == -1)
       return;
 
-   if ((fp = fopen(is_SaveWorkFileName.c_str(), "r")) == NULL)
+   if ((fp = fopen(is_SaveWorkFileName.c_str(), "r")) == nullptr)
    {
       printf("Could not open file [%s] for reading\n", is_SaveWorkFileName.c_str());
       exit(-1);
    }
 
-   while (fgets(line, BUFFER_SIZE, fp) != NULL)
+   while (fgets(line, BUFFER_SIZE, fp) != nullptr)
    {
       StripCRLF(line);
 
@@ -234,7 +234,7 @@ void  ServerHandler::Save(void)
    }
 
    tryCount = 1;
-   while ((fp = fopen(is_SaveWorkFileName.c_str(), "wt")) == NULL)
+   while ((fp = fopen(is_SaveWorkFileName.c_str(), "wt")) == nullptr)
    {
       // Try up to five times to open the file before bailing
       if (tryCount < 5)
@@ -301,11 +301,11 @@ bool  ServerHandler::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly
    bool     completed;
    double   timeStarted, timeDone;
 
-   timeStarted = (double) time(NULL);
+   timeStarted = (double) time(nullptr);
 
    completed = ip_Worker->ProcessWorkUnit(specialsFound, inProgressOnly, seconds);
 
-   timeDone = (double)time(NULL);
+   timeDone = (double)time(nullptr);
 
    id_TotalTime += timeDone - timeStarted;
 

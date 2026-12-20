@@ -158,7 +158,7 @@ bool     HTMLGenerator::HasTeams(void)
       return false;
 
    // This will check no more than once every ten minutes
-   if (time(NULL) - lastCheck < 600)
+   if (time(nullptr) - lastCheck < 600)
       return hasTeams;
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
@@ -171,7 +171,7 @@ bool     HTMLGenerator::HasTeams(void)
    sqlStatement->CloseCursor();
    delete sqlStatement;
 
-   lastCheck = time(NULL);
+   lastCheck = time(nullptr);
    return hasTeams;
 }
 

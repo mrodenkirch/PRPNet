@@ -10,7 +10,7 @@ WorkUnitTest::WorkUnitTest(Log *theLog, int32_t serverType, string workSuffix, w
 
    iwut_State = WUT_NOTSTARTED;
    iwut_Result = R_UNKNOWN;
-   ip_NextWorkUnitTest = NULL;
+   ip_NextWorkUnitTest = nullptr;
    id_Seconds = 0.0;
 }
 

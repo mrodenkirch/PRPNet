@@ -197,7 +197,7 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
    if (!divisorCount)
       return;
 
-   while (fgets(line, BUFFER_SIZE, saveFile) != NULL)
+   while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
    {
       if (memcmp(line, "GFNDivisor: ", 12))
       {
@@ -206,7 +206,7 @@ void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string pref
       }
 
       gfndNext = new gfndivisor_t;
-      gfndNext->m_NextGFNDivisor = NULL;
+      gfndNext->m_NextGFNDivisor = nullptr;
 
       if (!ip_FirstGFNDivisor)
          ip_FirstGFNDivisor = gfndNext;

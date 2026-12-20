@@ -42,7 +42,7 @@ void  HelperThread::StartThread(globals_t *theGlobals, HelperSocket *theSocket)
                 0,                        // execute immediately
                 0);                       // don't care about the thread ID
 #else
-   pthread_create(&ih_thread, NULL, &HelperThreadEntryPoint, this);
+   pthread_create(&ih_thread, nullptr, &HelperThreadEntryPoint, this);
    pthread_detach(ih_thread);
 #endif
 }
@@ -123,7 +123,7 @@ void  HelperThread::HandleClient(void)
       return;
    }
 
-   if (strchr(theMessage, '?') != NULL || strchr(theMessage, '%') != NULL || strchr(theMessage, '*') != NULL)
+   if (strchr(theMessage, '?') != nullptr || strchr(theMessage, '%') != nullptr || strchr(theMessage, '*') != nullptr)
    {
       ip_Log->LogMessage("The FROM message [%s] contains '?', '%' or '*'.  The connection was dropped.", theMessage);
       return;

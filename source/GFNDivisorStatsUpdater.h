@@ -5,7 +5,7 @@
 class GFNDivisorStatsUpdater : public StatsUpdater
 {
 public:
-   inline  GFNDivisorStatsUpdater() { ip_CandidateLoader = NULL; };
+   inline  GFNDivisorStatsUpdater() { ip_CandidateLoader = nullptr; };
 
    virtual ~GFNDivisorStatsUpdater() { if (ip_CandidateLoader) delete ip_CandidateLoader; };
 

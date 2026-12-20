@@ -25,14 +25,14 @@ SharedMemoryItem::SharedMemoryItem(string itemName, bool withCondition)
    InitializeCriticalSection(ih_CriticalSection);
 
    if (ib_HasCondition)
-      ih_Condition = CreateSemaphore(NULL, 0, 2147483647, NULL);
+      ih_Condition = CreateSemaphore(nullptr, 0, 2147483647, nullptr);
 #else
    pthread_mutexattr_init(&ih_PthreadMutexAttr);
    pthread_mutexattr_settype(&ih_PthreadMutexAttr, PTHREAD_MUTEX_ERRORCHECK);
    pthread_mutex_init(&ih_PthreadMutex, &ih_PthreadMutexAttr);
 
    if (ib_HasCondition)
-      pthread_cond_init(&ih_Condition, NULL);
+      pthread_cond_init(&ih_Condition, nullptr);
 #endif
 }
 
@@ -108,7 +108,7 @@ void     SharedMemoryItem::ClearCondition(void)
 #ifdef WIN32
    if (ii_CountWaiting > 0)
    {
-      ReleaseSemaphore(ih_Condition, ii_CountWaiting, NULL);
+      ReleaseSemaphore(ih_Condition, ii_CountWaiting, nullptr);
       ii_CountWaiting = 0;
    }
 #else

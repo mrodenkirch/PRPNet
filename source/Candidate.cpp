@@ -376,7 +376,7 @@ int32_t  Candidate::SendWorkToDo(Socket *theSocket, char *clientVersion,
                                  char *fromEmailID, char *inetAddress,
                                  char *fromUserID, char *fromClientID)
 {
-   l_LastUpdateTime = time(NULL);
+   l_LastUpdateTime = time(nullptr);
 
    if (memcmp(clientVersion, "2", 1) >= 0)
       if (memcmp(clientVersion, "2.4", 3) < 0)
@@ -623,7 +623,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
 
    LogCompletedTest(tPtr, inetAddress);
 
-   l_LastUpdateTime = time(NULL);
+   l_LastUpdateTime = time(nullptr);
 
    // genefer might have had a round off error.  If so, don't mark this test as completed.
    if (strcmp(residue, "roundofferr"))
@@ -793,7 +793,7 @@ void  Candidate::ExpireOldTests(uint64_t cutoffTime)
         {
            strcpy(tPtr->s_Residue, "EXPIRED");
            m_Log->LogMessage("%s: Test for user %s has expired", s_Name, tPtr->s_EmailID);
-           m_Log->Debug(DEBUG_ALL, "%s: Test %llu < %llu (time %u)", s_Name, tPtr->l_TestID, cutoffTime, time(NULL));
+           m_Log->Debug(DEBUG_ALL, "%s: Test %llu < %llu (time %u)", s_Name, tPtr->l_TestID, cutoffTime, time(nullptr));
         }
 
       tPtr = (test_t *) tPtr->m_Next;
@@ -837,7 +837,7 @@ void     Candidate::SendPendingTestHTML(Socket *theSocket)
          theTime = (time_t) tPtr->l_TestID;
          theTM = gmtime(&theTime);
          strftime(dtString, sizeof(dtString), "%c", theTM);
-         seconds = (long) (time(NULL) - theTime);
+         seconds = (long) (time(nullptr) - theTime);
          hours = seconds / 3600;
          minutes = (seconds - hours * 3600) / 60;
          theSocket->Send("<tr><td>%s<td>%s<td>%s<td>%s<td>%d:%02d</tr>",

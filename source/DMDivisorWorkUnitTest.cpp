@@ -14,7 +14,7 @@ DMDivisorWorkUnitTest::DMDivisorWorkUnitTest(Log* theLog, int32_t serverType, st
 
    iwut_State = WUT_NOTSTARTED;
    iwut_Result = R_UNKNOWN;
-   ip_FirstDMDivisor = NULL;
+   ip_FirstDMDivisor = nullptr;
    id_Seconds = 0.0;
 }
 
@@ -148,7 +148,7 @@ void     DMDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string prefi
    if (!divisorCount)
       return;
 
-   while (fgets(line, BUFFER_SIZE, saveFile) != NULL)
+   while (fgets(line, BUFFER_SIZE, saveFile) != nullptr)
    {
       if (memcmp(line, "DMDivisor: ", 11))
       {
@@ -157,7 +157,7 @@ void     DMDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string prefi
       }
 
       dmdNext = new dmdivisor_t;
-      dmdNext->m_NextDMDivisor = NULL;
+      dmdNext->m_NextDMDivisor = nullptr;
 
       if (!ip_FirstDMDivisor)
          ip_FirstDMDivisor = dmdNext;

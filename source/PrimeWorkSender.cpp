@@ -163,7 +163,7 @@ int32_t  PrimeWorkSender::SendWorkToClient(int32_t sendWorkUnits, bool doubleChe
    if (doubleCheckOnly)
    {
       ip_Log->Debug(DEBUG_WORK, "%d: Looking for double-check work", ip_Socket->GetSocketID());
-      currentTime = (int64_t) time(NULL);
+      currentTime = (int64_t) time(nullptr);
 
       for (idx=0; idx<ii_DelayCount-1; idx++)
       {
@@ -816,7 +816,7 @@ bool     PrimeWorkSender::SendWork(string candidateName, int64_t theK, int32_t t
                            "( CandidateName, TestID, EmailID, MachineID, InstanceID, UserID, TeamID, EmailSent ) " \
                            "values ( ?,?,?,?,?,?,?,0 )";
 
-   lastUpdateTime = (int64_t) time(NULL);
+   lastUpdateTime = (int64_t) time(nullptr);
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, insertSQL);
    sqlStatement->BindInputParameter(candidateName, NAME_LENGTH);

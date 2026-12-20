@@ -35,7 +35,7 @@ int32_t   PrimeServerHelper::ComputeHoursRemaining(void)
 
    if (!success) return -1;
 
-   nowTime = time(NULL);
+   nowTime = time(nullptr);
 
    percent = (double) countTested / (double) (countTested + countUntested);
    endTime = (int64_t) ((double) (nowTime - startTime) / percent);
@@ -73,7 +73,7 @@ void  PrimeServerHelper::ExpireTests(bool canExpire, int32_t delayCount, delay_t
    if (!canExpire)
       return;
 
-   currentTime = time(NULL);
+   currentTime = time(nullptr);
 
    selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindSelectedColumn(candidateName, NAME_LENGTH);
@@ -138,7 +138,7 @@ void  PrimeServerHelper::UnhideSpecials(int32_t unhideSeconds)
    const char *updateSQL = "update UserPrimes set ShowOnWebPage = 1 " \
                            " where CandidateName = ?";
 
-   cutoff = (int64_t) time(NULL);
+   cutoff = (int64_t) time(nullptr);
    cutoff -= unhideSeconds;
 
    selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);

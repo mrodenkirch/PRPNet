@@ -16,7 +16,7 @@ Socket::Socket(Log *theLog, string socketDescription, const bool isMail) : ib_Is
    ib_IsReadBuffering = false;
    ib_IsSendBuffering = false;
 
-   ip_ThreadWaiter = NULL;
+   ip_ThreadWaiter = nullptr;
 
    ii_ReadBufferSize = READ_BUFFER_SIZE;
    ii_SendMessageSize = 0;
@@ -134,7 +134,7 @@ char    *Socket::GetNextMessageFromReadBuffer(void)
       // the buffer, return nothing, and let the caller handle the problem.
       ip_Log->Debug(DEBUG_SOCKET, "%s: Error:  missing end-of-line [%s]", is_SocketDescription.c_str(), is_ReadBuffer);
       ClearBuffer();
-      return NULL;
+      return nullptr;
    }
 
    is_TempReadBuffer[pos - is_ReadBuffer] = 0;
@@ -173,12 +173,12 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
    char    *ptr;
 
    if (!ib_IsOpen)
-      return NULL;
+      return nullptr;
 
    if (ib_IsReadBuffering)
       return GetNextMessageFromReadBuffer();
 
-   theTime = time(NULL);
+   theTime = time(nullptr);
 
    totalBytesReceived = 0;
    is_ReadBuffer[0] = 0;
@@ -212,7 +212,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
                quit = true;
 
             // If we have received nothing for the max time then give up.
-            if (difftime(time(NULL), theTime) >= maxWaitSeconds)
+            if (difftime(time(nullptr), theTime) >= maxWaitSeconds)
                quit = true;
          }
 
@@ -274,7 +274,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
 
             ip_Log->Debug(DEBUG_SOCKET, "%s: read %s\n", is_SocketDescription.c_str(), is_ReadBuffer);
 
-            theTime = time(NULL);
+            theTime = time(nullptr);
          }
       }
    }
@@ -286,7 +286,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
       //if (!clientDisconnected)
       //   ip_Log->LogMessage("%s: nothing was received on socket after %d seconds",
       //                      is_SocketDescription.c_str(), maxWaitSeconds);
-      return NULL;
+      return nullptr;
    }
 
    ib_IsReadBuffering = true;

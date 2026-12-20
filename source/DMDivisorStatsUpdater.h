@@ -5,7 +5,7 @@
 class DMDivisorStatsUpdater : public StatsUpdater
 {
 public:
-   inline  DMDivisorStatsUpdater() { ip_CandidateLoader = NULL; };
+   inline  DMDivisorStatsUpdater() { ip_CandidateLoader = nullptr; };
 
    virtual ~DMDivisorStatsUpdater() { if (ip_CandidateLoader) delete ip_CandidateLoader; };
 
