@@ -9,6 +9,12 @@
 
 void    LengthCalculator::InitializePrimeSieve(void)
 {
+   // Don't redo the sieve.
+   if (!ip_PrimeTable.empty())
+   {
+      return;
+   }
+
    vector<int32_t> lowPrimes = {3};
    // Make sure this is large enough to hold all of the primes we need.
 
