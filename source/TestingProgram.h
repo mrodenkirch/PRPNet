@@ -7,7 +7,6 @@
 #include <signal.h>
 #include "defs.h"
 #include "Log.h"
-#include "gfndivisor.h"
 #include "Socket.h"
 
 #ifdef WIN32
@@ -25,7 +24,7 @@ public:
 
    inline TestingProgram() {};
 
-   virtual ~TestingProgram();
+   virtual ~TestingProgram() = default;
 
    bool     IsPRP(void) { return ib_IsPRP; };
 
@@ -49,8 +48,6 @@ public:
    double      GetSeconds(void) { return id_Seconds; };
 
    int32_t     GetDecimalLength(void) { return ii_DecimalLength; };
-
-   gfndivisor_t      *GetGFNList(void) { return ip_FirstGFNDivisor; };
 
    bool        ValidateExe(void);
 
@@ -106,6 +103,4 @@ protected:
    bool        ib_IsPRP;
    bool        ib_TestFailure;
    bool        ib_DeleteCheckpoint;
-
-   gfndivisor_t      *ip_FirstGFNDivisor;
 };

@@ -1,5 +1,17 @@
 #include "PFGWProgram.h"
 
+PFGWProgram::~PFGWProgram()
+{
+   gfndivisor_t   *gfnPtr;
+
+   while (ip_FirstGFNDivisor)
+   {
+      gfnPtr = ip_FirstGFNDivisor->m_NextGFNDivisor;
+      delete ip_FirstGFNDivisor;
+      ip_FirstGFNDivisor = gfnPtr;
+   }
+}
+
 void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit)
 {
    ip_FirstGFNDivisor = nullptr;

@@ -231,7 +231,7 @@ testresult_t   PrimeWorkUnitTest::DoPrimalityTest(void)
 // Check the number for GFN divisibility
 testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
 {
-   TestingProgram   *testingProgram;
+   PFGWProgram      *testingProgram;
    testresult_t      testResult;
 
    if (ii_b != 2 || il_c != 1 || ii_ServerType == ST_LEYLAND || ii_ServerType == ST_LIFCHITZ || ii_ServerType == ST_HYPERCW || ii_ServerType == ST_CAROLKYNEA)
