@@ -11,8 +11,8 @@ class DivisorHelperThread : public HelperThread
 protected:
    void           ProcessRequest(string theMessage) override;
 
-   virtual void   AdminAddRanges(void) const = 0;
-   void           ExpireWorkunitTest(void) const;
+   virtual void   AdminAddRanges() const = 0;
+   void           ExpireWorkunitTest() const;
 
    [[nodiscard]] virtual string GetDivisorTypeName() const = 0;
 

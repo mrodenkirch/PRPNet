@@ -118,10 +118,10 @@ void     DivisorHTMLGenerator::DivisorsFound()
 
    const string divisorTypeName = GetDivisorTypeName();
    const string theSelect = "select divisor, userID, machineID, instanceID, dateReported " \
-      "from " + divisorTypeName + "Divisor " +
+      "from %sDivisor " \
       "order by divisor";
 
-   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect, divisorTypeName.c_str());
 
    sqlStatement->BindSelectedColumn(divisor, ID_LENGTH);
    sqlStatement->BindSelectedColumn(userID, ID_LENGTH);
@@ -172,10 +172,10 @@ void  DivisorHTMLGenerator::ServerStats()
    int32_t     n, rangeStatus, divisors;
 
    const string divisorTypeName = GetDivisorTypeName();
-   const string theSelect = "select n, kMin, kMax, rangeStatus, divisors " \
-      "  from " + divisorTypeName + "DRange order by n, kMin";
+   const string theSelect = "select n, kMin, kMax, rangeStatus, divisors" \
+      "  from %sDRange order by n, kMin";
 
-   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect);
+   const auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, theSelect, divisorTypeName.c_str());
 
    sqlStatement->BindSelectedColumn(&n);
    sqlStatement->BindSelectedColumn(&kMin);

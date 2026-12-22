@@ -7,16 +7,16 @@ int32_t   DivisorServerHelper::ComputeHoursRemaining()
 
    const string divisorTypeName = GetDivisorTypeName();
    const string selectSQL1 = "select min(lastUpdateTime), count(*)" \
-      "  from " + divisorTypeName + "DRange";
+      "  from %sDRange";
    const string selectSQL2 = "select count(*)" \
-      "  from " + divisorTypeName + "DRange" \
-      " where " + divisorTypeName + "DRange.rangeStatus = 2";
+      "  from %sDRange" \
+      " where %sDRange.rangeStatus = 2";
 
-   const auto selectStatement1 = new SQLStatement(ip_Log, ip_DBInterface, selectSQL1);
+   const auto selectStatement1 = new SQLStatement(ip_Log, ip_DBInterface, selectSQL1, divisorTypeName.c_str());
    selectStatement1->BindSelectedColumn(&minTime);
    selectStatement1->BindSelectedColumn(&totalRanges);
 
-   const auto selectStatement2 = new SQLStatement(ip_Log, ip_DBInterface, selectSQL2);
+   const auto selectStatement2 = new SQLStatement(ip_Log, ip_DBInterface, selectSQL2, divisorTypeName.c_str(), divisorTypeName.c_str());
    selectStatement2->BindSelectedColumn(&completedRanges);
 
    int64_t hours = 1000000;
@@ -41,7 +41,6 @@ int32_t   DivisorServerHelper::ComputeHoursRemaining()
    return static_cast<int32_t>(hours);
 }
 
-
 void  DivisorServerHelper::ExpireTests(const bool canExpire, int32_t delayCount, delay_t* delays)
 {
    int32_t  n;
@@ -61,12 +60,12 @@ void  DivisorServerHelper::ExpireTests(const bool canExpire, int32_t delayCount,
       "   and " + divisorTypeName + "DRange.kMin = " + divisorTypeName + "DRangeTest.kMin" \
       "   and " + divisorTypeName + "DRange.kMax = " + divisorTypeName + "DRangeTest.kMax" \
       "   and " + divisorTypeName + "DRange.rangeStatus = 1";
-   const string deleteSQL = "delete from " + divisorTypeName + "DRangeTest " \
+   const string deleteSQL = "delete from %sDRangeTest " \
       " where n = ?" \
       "   and kMin = ?" \
       "   and kMax = ?" \
       "   and testId = ?";
-   const string updateSQL = "update " + divisorTypeName + "DRange" \
+   const string updateSQL = "update %sDRange" \
       "   set rangeStatus = 0" \
       " where n = ?" \
       "   and kMin = ?" \
@@ -87,12 +86,12 @@ void  DivisorServerHelper::ExpireTests(const bool canExpire, int32_t delayCount,
    selectStatement->BindSelectedColumn(machineID, ID_LENGTH);
    selectStatement->BindSelectedColumn(instanceID, ID_LENGTH);
 
-   const auto updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
+   const auto updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, divisorTypeName.c_str());
    updateStatement->BindInputParameter(n);
    updateStatement->BindInputParameter(kMin);
    updateStatement->BindInputParameter(kMax);
 
-   const auto deleteStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
+   const auto deleteStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL, divisorTypeName.c_str());
    deleteStatement->BindInputParameter(n);
    deleteStatement->BindInputParameter(kMin);
    deleteStatement->BindInputParameter(kMax);

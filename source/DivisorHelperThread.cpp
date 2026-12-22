@@ -43,16 +43,16 @@ void  DivisorHelperThread::ProcessRequest(const string theMessage)
    }
 }
 
-void      DivisorHelperThread::ExpireWorkunitTest(void) const
+void      DivisorHelperThread::ExpireWorkunitTest() const
 {
    int32_t n;
    int64_t kMin;
 
    const string divisorTypeName = GetDivisorTypeName();
-   const string deleteSQL = "delete from " + divisorTypeName + "DRangeTest " \
+   const string deleteSQL = "delete from %sDRangeTest" \
       " where n = ? and kMin = ?" \
       "   and SearchingProgram is null";
-   const string updateSQL = "update " + divisorTypeName + "DRange " \
+   const string updateSQL = "update %sDRange" \
       "   set rangeStatus = 0 " \
       " where n = ? and kMin = ?";
 
@@ -66,7 +66,7 @@ void      DivisorHelperThread::ExpireWorkunitTest(void) const
       return;
    }
 
-   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL);
+   auto sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, deleteSQL, divisorTypeName.c_str());
    sqlStatement->BindInputParameter(n);
    sqlStatement->BindInputParameter(kMin);
 
@@ -77,7 +77,7 @@ void      DivisorHelperThread::ExpireWorkunitTest(void) const
 
    if (success && rows)
    {
-      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
+      sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL, divisorTypeName.c_str());
       sqlStatement->BindInputParameter(n);
       sqlStatement->BindInputParameter(kMin);
       success = sqlStatement->Execute();
