@@ -2,22 +2,17 @@
 
 #include "defs.h"
 #include "server.h"
-#include "ServerHelper.h"
-#include "Log.h"
 #include "DBInterface.h"
+#include "DivisorServerHelper.h"
+#include "Log.h"
 
-class DMDivisorServerHelper : public ServerHelper
+class DMDivisorServerHelper : public DivisorServerHelper
 {
 public:
-   DMDivisorServerHelper(DBInterface* dbInterface, Log* log) : ServerHelper(dbInterface, log) {};
+   DMDivisorServerHelper(DBInterface* dbInterface, Log* log) : DivisorServerHelper(dbInterface, log) {};
 
-   DMDivisorServerHelper(DBInterface* dbInterface, globals_t* globals) : ServerHelper(dbInterface, globals) {};
+   DMDivisorServerHelper(DBInterface* dbInterface, globals_t* globals) : DivisorServerHelper(dbInterface, globals) {};
 
-   int32_t  ComputeHoursRemaining(void);
-
-   void     ExpireTests(bool canExpire, int32_t delayCount, delay_t* delays);
-
-   void     UnhideSpecials(int32_t unhideSeconds) {};
-
-   void     LoadABCFile(string abcFile) {};
+protected:
+   string GetDivisorTypeName() override { return "DM"; }
 };
