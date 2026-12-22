@@ -1,18 +1,15 @@
 #pragma once
 
 #include "defs.h"
-#include "server.h"
-#include "HelperThread.h"
-#include "HelperSocket.h"
-#include "Log.h"
-#include "DBInterface.h"
+#include "DivisorHelperThread.h"
 
-class GFNDivisorHelperThread : public HelperThread
+class GFNDivisorHelperThread : public DivisorHelperThread
 {
-public:
-
 protected:
-   void        AdminAddRanges(void);
-   void        ProcessRequest(string theMessage);
-   void        ExpireWorkunitTest(void);
+   void        AdminAddRanges() const override;
+
+   [[nodiscard]] string GetDivisorTypeName() const override { return "GFN"; }
+
+   [[nodiscard]] WorkReceiver *GetWorkReceiver() const override;
+   [[nodiscard]] DivisorWorkSender *GetWorkSender() const override;
 };
