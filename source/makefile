@@ -1,7 +1,7 @@
 # specify the compiler
 CC=g++
 
-CPPFLAGS=-c -O2 -m64 -Wall
+CPPFLAGS=-c -O2 -m64 -Wall -std=c++20
 
 ifeq ($(OS),Windows_NT)
    LFLAGS_CLIENT=-lpthread -lstdc++
