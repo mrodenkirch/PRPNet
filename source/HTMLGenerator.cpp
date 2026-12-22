@@ -63,7 +63,6 @@ void     HTMLGenerator::Send(string thePage)
    ip_Socket->Send("</body></html>");
    // The client needs this extra carriage return before closing the socket
    ip_Socket->Send("\n");
-   return;
 }
 
 void     HTMLGenerator::HeaderPlusLinks(string pageTitle)

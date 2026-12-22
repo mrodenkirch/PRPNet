@@ -29,7 +29,7 @@ public:
    void     TeamStats(void) override;
 
 protected:
-   bool          SendSpecificPage(string thePage) override;
+   bool          SendSpecificPage(const string& thePage) override;
    ServerHelper *GetServerHelper(void) override;
 
    void     SendLinks() override;
