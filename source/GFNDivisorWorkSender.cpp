@@ -6,7 +6,7 @@
 GFNDivisorWorkSender::GFNDivisorWorkSender(DBInterface* dbInterface, Socket* theSocket, globals_t* globals,
    string userID, string emailID,
    string machineID, string instanceID, string teamID)
-   : WorkSender(dbInterface, theSocket, globals,
+   : DivisorWorkSender(dbInterface, theSocket, globals,
       userID, emailID, machineID, instanceID, teamID)
 {
    char* readBuf;
