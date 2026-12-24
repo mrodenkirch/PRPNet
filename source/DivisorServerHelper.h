@@ -2,11 +2,12 @@
 
 #include "defs.h"
 #include "server.h"
+#include "DivisorType.h"
 #include "ServerHelper.h"
 #include "Log.h"
 #include "DBInterface.h"
 
-class DivisorServerHelper : public ServerHelper
+class DivisorServerHelper : public ServerHelper, public virtual DivisorType
 {
 public:
    DivisorServerHelper(DBInterface* dbInterface, Log* log) : ServerHelper(dbInterface, log) {};
@@ -20,7 +21,4 @@ public:
    void     UnhideSpecials(int32_t unhideSeconds) override {};
 
    void     LoadABCFile(string abcFile) override {};
-
-protected:
-   virtual string GetDivisorTypeName() = 0;
 };

@@ -2,13 +2,12 @@
 
 #include "defs.h"
 #include "DivisorHelperThread.h"
+#include "DMDivisorType.h"
 
-class DMDivisorHelperThread : public DivisorHelperThread
+class DMDivisorHelperThread : public DivisorHelperThread, public virtual DMDivisorType
 {
 protected:
    void        AdminAddRanges() const override;
-
-   [[nodiscard]] string GetDivisorTypeName() const override { return "DM"; }
 
    [[nodiscard]] WorkReceiver *GetWorkReceiver() const override;
    [[nodiscard]] DivisorWorkSender *GetWorkSender() const override;

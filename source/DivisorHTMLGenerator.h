@@ -1,8 +1,9 @@
 #pragma once
 
+#include "DivisorType.h"
 #include "HTMLGenerator.h"
 
-class DivisorHTMLGenerator : public HTMLGenerator
+class DivisorHTMLGenerator : public HTMLGenerator, public virtual DivisorType
 {
 public:
    explicit DivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
@@ -16,8 +17,6 @@ protected:
 
    void     PendingTests();
    void     DivisorsFound();
-
-   virtual string GetDivisorTypeName() = 0;
 
    virtual string ConvertToScientificNotation(uint64_t valueInt, uint32_t n) = 0;
 };
