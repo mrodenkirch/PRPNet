@@ -902,7 +902,9 @@ void  RemoveTempFiles(string filter)
 
    snprintf(command, 200, "%s %s > file_list.out", LIST_COMMAND, filter.c_str());
 
-   system(command);
+   if (system(command) == -1) {
+      TerminateWithError("Could not generate list of temporary files");
+   }
 
    fPtr = fopen("file_list.out", "r");
 

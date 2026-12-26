@@ -68,6 +68,8 @@ public:
    void         SetSuffix(string suffix) { is_Suffix = suffix; };
 
 protected:
+   void         RunExternalCommand(string_view command);
+
    Log        *ip_Log;
 
    string      is_ExeName;
