@@ -14,7 +14,7 @@ class WorkUnitTest;
 class DMDivisorWorkUnitTest : public WorkUnitTest
 {
 public:
-   DMDivisorWorkUnitTest(Log* theLog, int32_t serverType, string workSuffix,
+   DMDivisorWorkUnitTest(Log* theLog, servertype_t serverType, string workSuffix,
       workunit_t* wu, TestingProgramFactory* testingProgramFactory);
 
    ~DMDivisorWorkUnitTest();

@@ -19,7 +19,7 @@ class WorkUnitTest;
 class WorkUnitTest
 {
 public:
-   WorkUnitTest(Log *theLog, int32_t serverType, string workSuffix, workunit_t *wu);
+   WorkUnitTest(Log *theLog, servertype_t serverType, string workSuffix, workunit_t *wu);
 
    virtual ~WorkUnitTest() {};
 
@@ -45,7 +45,7 @@ protected:
    virtual string GetResultPrefix(void) { return ""; };
 
    Log     *ip_Log;
-   int32_t  ii_ServerType;
+   servertype_t ii_ServerType;
    string   is_WorkSuffix;
 
    string   is_ProgramVersion;

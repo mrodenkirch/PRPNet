@@ -16,7 +16,7 @@ class WorkUnitTest;
 class PrimeWorkUnitTest : public WorkUnitTest
 {
 public:
-   PrimeWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+   PrimeWorkUnitTest(Log *theLog, servertype_t serverType, string workSuffix,
                      workunit_t *wu, TestingProgramFactory *testingProgramFactory);
 
    ~PrimeWorkUnitTest();

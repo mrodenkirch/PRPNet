@@ -16,7 +16,7 @@ WorkUnitTestFactory::~WorkUnitTestFactory()
 {
 }
 
-WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(int32_t serverType, workunit_t *wu)
+WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(const servertype_t serverType, workunit_t *wu)
 {
    WorkUnitTest *wuFirst, *wuPrevious, *wuNext;
 
@@ -45,7 +45,7 @@ WorkUnitTest *WorkUnitTestFactory::BuildWorkUnitTestList(int32_t serverType, wor
    return wuFirst;
 }
 
-void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, int32_t serverType,
+void  WorkUnitTestFactory::LoadWorkUnitTest(FILE *saveFile, const servertype_t serverType,
                                             workunit_t *wu, int32_t specialThreshhold)
 {
    char          *line, *ptr;

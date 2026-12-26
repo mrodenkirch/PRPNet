@@ -18,7 +18,7 @@ TestingProgram::TestingProgram(Log *theLog, string programName)
    ii_GpuAffinity = -1;
 }
 
-void  TestingProgram::SetNumber(int32_t serverType, string suffix, string workUnitName,
+void  TestingProgram::SetNumber(const servertype_t serverType, string suffix, string workUnitName,
                                 uint64_t theK, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD)
 {
    is_Suffix = suffix;

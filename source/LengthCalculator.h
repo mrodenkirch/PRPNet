@@ -7,7 +7,7 @@
 class LengthCalculator
 {
 public:
-   LengthCalculator(int32_t serverType, DBInterface *dbInterface, Log *theLog);
+   LengthCalculator(servertype_t serverType, DBInterface *dbInterface, Log *theLog);
 
    ~LengthCalculator();
 
@@ -15,7 +15,7 @@ public:
    void       CalculateDecimalLengths(Socket *theSocket);
 
 private:
-   int32_t    ii_ServerType;
+   servertype_t ii_ServerType;
    DBInterface *ip_DBInterface;
    Log         *ip_Log;
 

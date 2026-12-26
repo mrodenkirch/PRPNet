@@ -1,6 +1,6 @@
 #include "GFNDivisorWorkUnitTest.h"
 
-GFNDivisorWorkUnitTest::GFNDivisorWorkUnitTest(Log* theLog, int32_t serverType, string workSuffix,
+GFNDivisorWorkUnitTest::GFNDivisorWorkUnitTest(Log* theLog, const servertype_t serverType, string workSuffix,
    workunit_t* wu, TestingProgramFactory* testingProgramFactory)
    : WorkUnitTest(theLog, serverType, workSuffix, wu)
 {

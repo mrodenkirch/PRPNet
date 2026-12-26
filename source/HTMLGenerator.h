@@ -45,7 +45,7 @@ public:
    virtual void          TeamStats(void) {};
 
 protected:
-   int32_t        ii_ServerType;
+   servertype_t   ii_ServerType;
    int32_t        ib_NeedsDoubleCheck;
    string         is_HTMLTitle;
    string         is_ProjectTitle;

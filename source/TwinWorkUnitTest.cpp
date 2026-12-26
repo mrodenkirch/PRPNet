@@ -1,6 +1,6 @@
 #include "TwinWorkUnitTest.h"
 
-TwinWorkUnitTest::TwinWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+TwinWorkUnitTest::TwinWorkUnitTest(Log *theLog, const servertype_t serverType, string workSuffix,
                                    workunit_t *wu, TestingProgramFactory *testingProgramFactory) :
                   PrimeWorkUnitTest(theLog, serverType, workSuffix, wu, testingProgramFactory)
 {

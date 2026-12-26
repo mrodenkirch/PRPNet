@@ -32,7 +32,7 @@ public:
 
    bool     HadTestFailure(void) { return ib_TestFailure; };
 
-   void     SetNumber(int32_t serverType, string suffix, string workUnitName,
+   void     SetNumber(servertype_t serverType, string suffix, string workUnitName,
                       uint64_t theK, uint32_t theB, uint32_t theN, int64_t theC, uint32_t theD);
 
    virtual testresult_t   Execute(testtype_t testType) = 0;
@@ -79,7 +79,7 @@ protected:
 
    string      is_CpuAffinity;
    int32_t     ii_GpuAffinity;
-   int32_t     ii_ServerType;
+   servertype_t ii_ServerType;
    string      is_WorkUnitName;
 
    // The k, b, n, c, and d values for the number to be tested

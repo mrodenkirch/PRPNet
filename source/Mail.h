@@ -33,7 +33,7 @@ protected:
 
    const string     is_FromEmailID;
    const string     is_ProjectName;
-   const int32_t    ii_ServerType;
+   const servertype_t ii_ServerType;
 
 private:
    uint32_t GetLine(void);

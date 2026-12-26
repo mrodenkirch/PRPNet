@@ -1,6 +1,6 @@
 #include "DMDivisorWorkUnitTest.h"
 
-DMDivisorWorkUnitTest::DMDivisorWorkUnitTest(Log* theLog, int32_t serverType, string workSuffix,
+DMDivisorWorkUnitTest::DMDivisorWorkUnitTest(Log* theLog, const servertype_t serverType, string workSuffix,
    workunit_t* wu, TestingProgramFactory* testingProgramFactory)
    : WorkUnitTest(theLog, serverType, workSuffix, wu)
 {

@@ -1,6 +1,6 @@
 #include "WorkUnitTest.h"
 
-WorkUnitTest::WorkUnitTest(Log *theLog, int32_t serverType, string workSuffix, workunit_t *wu)
+WorkUnitTest::WorkUnitTest(Log *theLog, const servertype_t serverType, string workSuffix, workunit_t *wu)
 {
    ip_Log = theLog;
    ii_ServerType = serverType;

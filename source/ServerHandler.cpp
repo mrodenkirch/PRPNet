@@ -41,7 +41,7 @@ ServerHandler::ServerHandler(globals_t *globals, string serverConfiguration)
    id_TotalTime = 0.0;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
    ip_Worker = nullptr;
-   ii_ServerType = 0;
+   ii_ServerType = ST_UNKNOWN;
    is_ServerVersion = "";
 
    is_SaveWorkFileName = "work_" + is_WorkSuffix + ".save";
@@ -150,7 +150,8 @@ void  ServerHandler::Load(void)
    ClientSocket  *theSocket;
    Worker        *theWorker;
    char           line[2000];
-   int32_t        portID = 0, serverType = 0;
+   int32_t        portID = 0;
+   servertype_t   serverType = ST_UNKNOWN;
    string         serverName;
    struct stat    buf;
 
@@ -171,7 +172,7 @@ void  ServerHandler::Load(void)
       if (!memcmp(line, "ServerName=", 11))
          serverName = line+11;
       else if (!memcmp(line, "ServerType=", 11))
-         serverType = atol(line+11);
+         serverType = static_cast<servertype_t>(atol(line+11));
       else if (!memcmp(line, "PortID=", 7))
          portID = atol(line+7);
    }
@@ -258,7 +259,7 @@ void  ServerHandler::Save(void)
 }
 
 // We don't need a factory class for this simple procedure
-Worker  *ServerHandler::AllocateWorker(int32_t serverType)
+Worker  *ServerHandler::AllocateWorker(const servertype_t serverType)
 {
    switch (serverType)
    {

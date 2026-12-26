@@ -6,7 +6,7 @@ void     GFNDivisorProgram::SendStandardizedName(Socket* theSocket, uint32_t ret
    theSocket->Send(GetStandardizedName().c_str());
 }
 
-testresult_t   GFNDivisorProgram::Execute(int32_t serverType, uint32_t n, uint64_t minK, uint64_t maxK)
+testresult_t   GFNDivisorProgram::Execute(const servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK)
 {
    char           command[200], line[200], rate[200];
    testresult_t   testResult;

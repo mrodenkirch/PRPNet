@@ -1,6 +1,6 @@
 #include "SophieGermainWorkUnitTest.h"
 
-SophieGermainWorkUnitTest::SophieGermainWorkUnitTest(Log *theLog, int32_t serverType, string workSuffix,
+SophieGermainWorkUnitTest::SophieGermainWorkUnitTest(Log *theLog, const servertype_t serverType, string workSuffix,
                                    workunit_t *wu, TestingProgramFactory *testingProgramFactory, 
                                    sgtype_t sgType)
          : PrimeWorkUnitTest(theLog, serverType, workSuffix, wu, testingProgramFactory)

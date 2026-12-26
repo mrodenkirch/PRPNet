@@ -8,7 +8,7 @@ PrimeWorker::PrimeWorker(Log *theLog, TestingProgramFactory *testingProgramFacto
                ClientSocket *theSocket, int32_t maxWorkUnits, string workSuffix)
       : Worker(theLog, testingProgramFactory, theSocket, maxWorkUnits, workSuffix)
 {
-   ii_ServerType = 0;
+   ii_ServerType = ST_UNKNOWN;
    is_ServerVersion = "";
 }
 
@@ -421,7 +421,7 @@ void  PrimeWorker::Load(string saveFileName)
       exit(-1);
    }
 
-   ii_ServerType = 0;
+   ii_ServerType = ST_UNKNOWN;
 
    while (fgets(line, BUFFER_SIZE, fPtr) != nullptr)
    {
@@ -459,7 +459,7 @@ void  PrimeWorker::Load(string saveFileName)
          AddWorkUnitToList(wu);
       }
       else if (!memcmp(line, "ServerType=", 11))
-         ii_ServerType = atol(line+11);
+         ii_ServerType = static_cast<servertype_t>(atol(line+11));
       else if (!memcmp(line, "ServerVersion=", 14))
          is_ServerVersion = line+14;
    }

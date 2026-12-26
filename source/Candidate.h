@@ -28,9 +28,9 @@ struct test_t
 class Candidate
 {
 public:
-   Candidate(Log *theLog, uint32_t serverType, char *name, char *inputLine, uint32_t needsDoubleCheck);
+   Candidate(Log *theLog, servertype_t serverType, char *name, char *inputLine, uint32_t needsDoubleCheck);
 
-   Candidate(Log *theLog, uint32_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck);
+   Candidate(Log *theLog, servertype_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck);
 
    ~Candidate();
 

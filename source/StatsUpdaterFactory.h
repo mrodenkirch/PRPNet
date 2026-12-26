@@ -10,5 +10,5 @@ class StatsUpdaterFactory
 public:
    StatsUpdaterFactory(void) {};
 
-   StatsUpdater   *GetInstance(DBInterface *dbInterface, Log *theLog, int32_t serverType, bool needsDoubleCheck);
+   StatsUpdater   *GetInstance(DBInterface *dbInterface, Log *theLog, servertype_t serverType, bool needsDoubleCheck);
 };

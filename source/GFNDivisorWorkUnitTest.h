@@ -14,7 +14,7 @@ class WorkUnitTest;
 class GFNDivisorWorkUnitTest : public WorkUnitTest
 {
 public:
-   GFNDivisorWorkUnitTest(Log* theLog, int32_t serverType, string workSuffix,
+   GFNDivisorWorkUnitTest(Log* theLog, servertype_t serverType, string workSuffix,
       workunit_t* wu, TestingProgramFactory* testingProgramFactory);
 
    ~GFNDivisorWorkUnitTest();

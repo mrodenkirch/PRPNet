@@ -32,29 +32,33 @@ enum sgtype_t { SG_NM1 = 1, SG_NP1 } ;
 #define RESIDUE_LENGTH     20
 
 // Supported server types
-#define ST_SIERPINSKIRIESEL  1
-#define ST_CULLENWOODALL     2
-#define ST_FIXEDBKC          3
-#define ST_FIXEDBNC          4
-#define ST_PRIMORIAL         5
-#define ST_FACTORIAL         6
-#define ST_TWIN              7
-#define ST_GFN               8
-#define ST_SOPHIEGERMAIN     9
-#define ST_LEYLAND          10
-#define ST_MULTIFACTORIAL   11
-#define ST_WAGSTAFF         12
-#define ST_TWINANDSOPHIE    13
-#define ST_LIFCHITZ         14
-#define ST_HYPERCW          15
+enum servertype_t {
+   ST_SIERPINSKIRIESEL = 1,
+   ST_CULLENWOODALL = 2,
+   ST_FIXEDBKC = 3,
+   ST_FIXEDBNC = 4,
+   ST_PRIMORIAL = 5,
+   ST_FACTORIAL = 6,
+   ST_TWIN = 7,
+   ST_GFN = 8,
+   ST_SOPHIEGERMAIN = 9,
+   ST_LEYLAND = 10,
+   ST_MULTIFACTORIAL = 11,
+   ST_WAGSTAFF = 12,
+   ST_TWINANDSOPHIE = 13,
+   ST_LIFCHITZ = 14,
+   ST_HYPERCW = 15,
 
-#define ST_CYCLOTOMIC       31
-#define ST_CAROLKYNEA       32
+   ST_CYCLOTOMIC = 31,
+   ST_CAROLKYNEA = 32,
 
-#define ST_GFNDIVISOR       41
-#define ST_DMDIVISOR        42
+   ST_GFNDIVISOR = 41,
+   ST_DMDIVISOR = 42,
 
-#define ST_GENERIC          99
+   ST_GENERIC = 99,
+
+   ST_UNKNOWN = 0
+};
 
 #define MAX_GENEFERS         4
 

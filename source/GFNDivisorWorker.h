@@ -27,6 +27,6 @@ protected:
    bool     IsWorkUnitInProgress(workunit_t* wu);
 
 private:
-   int32_t  ii_ServerType;
+   servertype_t ii_ServerType;
    string   is_ServerVersion;
 };
