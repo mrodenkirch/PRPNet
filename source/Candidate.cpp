@@ -4,7 +4,7 @@
 #include "Candidate.h"
 #include "SQLStatement.h"
 
-Candidate::Candidate(Log *theLog, servertype_t serverType, char *name, char *inputLine, uint32_t needsDoubleCheck)
+Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, char *inputLine, uint32_t needsDoubleCheck)
 {
    int32_t dummy;
    uint32_t nShift;
@@ -101,7 +101,7 @@ Candidate::Candidate(Log *theLog, servertype_t serverType, char *name, char *inp
    m_Test = 0;
 }
 
-Candidate::Candidate(Log *theLog, servertype_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck)
+Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck)
 {
    m_Log = theLog;
    b_NeedsDoubleCheck = needsDoubleCheck;

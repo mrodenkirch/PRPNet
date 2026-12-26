@@ -259,7 +259,7 @@ void  ServerHandler::Save(void)
 }
 
 // We don't need a factory class for this simple procedure
-Worker  *ServerHandler::AllocateWorker(servertype_t serverType)
+Worker  *ServerHandler::AllocateWorker(const servertype_t serverType)
 {
    switch (serverType)
    {
