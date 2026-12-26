@@ -75,7 +75,7 @@ testresult_t   DMDivisorProgram::Execute(const servertype_t serverType, uint32_t
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    testResult = ParseTestResults();
 
@@ -189,7 +189,7 @@ void  DMDivisorProgram::DetermineVersion(void)
 
    snprintf(command, 200, "%s -h > dmd.out", is_ExeName.c_str());
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("dmd.out", "r");
    if (!fp)

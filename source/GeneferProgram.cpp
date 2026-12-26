@@ -90,7 +90,7 @@ testresult_t   GeneferProgram::Execute(testtype_t testType)
 
       ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-      system(command);
+      RunExternalCommand(command);
 
       testResult = ParseTestResults(testType);
 
@@ -249,7 +249,7 @@ uint32_t GeneferProgram::ValidateExe(void)
 
       ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-      system(command);
+      RunExternalCommand(command);
 
       fPtr = fopen("a.out", "r");
       if (!fPtr)
@@ -313,7 +313,7 @@ void  GeneferProgram::DetermineVersion(void)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("a.out", "r");
    if (!fp)

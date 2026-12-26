@@ -66,7 +66,7 @@ testresult_t   GFNDivisorProgram::Execute(const servertype_t serverType, uint32_
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    testResult = ParseTestResults();
 
@@ -145,7 +145,7 @@ void  GFNDivisorProgram::DetermineVersion(void)
 
    snprintf(command, 200, "%s -h > gfnd.out", is_ExeName.c_str());
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("gfnd.out", "r");
    if (!fp)

@@ -119,7 +119,7 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
 
       ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-      system(command);
+      RunExternalCommand(command);
 
       testResult = ParseTestResults(testType);
 
@@ -331,7 +331,7 @@ void  PFGWProgram::DetermineVersion(void)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("a.out", "r");
    if (!fp)
@@ -385,7 +385,7 @@ void  PFGWProgram::DetermineDecimalLength(void)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    id_Seconds = 0;
 
@@ -434,7 +434,7 @@ testresult_t  PFGWProgram::PRPTest(const char *fileName)
 
    snprintf(command, 200, "%s %s", is_ExeName.c_str(), fileName);
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("pfgw.ini", "r");
    if (!fp)
@@ -475,7 +475,7 @@ testresult_t PFGWProgram::GFNDivisibilityTest(const char *fileName)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    FILE *fp = fopen("pfgw.ini", "r");
    if (!fp)

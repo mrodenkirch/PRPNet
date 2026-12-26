@@ -54,7 +54,7 @@ testresult_t   CycloProgram::Execute(testtype_t testType)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    testResult = ParseTestResults(testType);
 
@@ -166,7 +166,7 @@ void  CycloProgram::DetermineVersion(void)
 
    ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
 
-   system(command);
+   RunExternalCommand(command);
 
    fp = fopen("a.out", "r");
    if (!fp)
