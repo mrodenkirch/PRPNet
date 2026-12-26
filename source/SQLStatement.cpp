@@ -44,10 +44,19 @@ SQLStatement::SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ..
    foundPos = is_SQLStatement.rfind("$null_func$");
    while (foundPos != string::npos)
    {
-      if (ip_DBInterface->GetDBVendor() == DB_MYSQL)
-         is_SQLStatement.replace(foundPos, 11, "ifnull");
-      if (ip_DBInterface->GetDBVendor() == DB_POSTGRESQL)
-         is_SQLStatement.replace(foundPos, 11, "coalesce");
+      switch (ip_DBInterface->GetDBVendor())
+      {
+         case DB_MYSQL:
+            is_SQLStatement.replace(foundPos, 11, "ifnull");
+            break;
+         case DB_POSTGRESQL:
+            is_SQLStatement.replace(foundPos, 11, "coalesce");
+            break;
+         default:
+            // This should never happen.
+            theLog->LogMessage("Unsupported database vendor type. The code should not have reached this point! Please report this as a bug.");
+            exit(2);
+      }
 
       foundPos = is_SQLStatement.rfind("$null_func$");
    }
