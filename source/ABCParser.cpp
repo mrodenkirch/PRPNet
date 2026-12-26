@@ -1,6 +1,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cctype>
+#include <utility>
 #include "defs.h"
 
 #include "ABCParser.h"
@@ -67,10 +68,10 @@ static const char * const dgt1string4 = "(%d^$a%" PRId64")/%d";
 
 static const char * const hcwstring = "$a^$b*$b^$a$c";
 
-ABCParser::ABCParser(const servertype_t serverType, const string fileName) : ii_ServerType(serverType), is_ABCFile(fileName)
+ABCParser::ABCParser(const servertype_t serverType, string fileName) :
+   ii_ServerType(serverType), ip_Socket(nullptr), ib_ABCDFormat(false),
+   il_theK(0), ii_theB(0), ii_theN(0), il_theC(0), ii_theD(0), is_ABCFile(std::move(fileName))
 {
-   ip_Socket = nullptr;
-
    ii_ABCFormat = DetermineABCFormat();
 
    if (ii_ABCFormat == ABC_UNKNOWN && ip_ABCFile)
@@ -80,12 +81,10 @@ ABCParser::ABCParser(const servertype_t serverType, const string fileName) : ii_
    }
 }
 
-ABCParser::ABCParser(Socket *theSocket, const servertype_t serverType) : ii_ServerType(serverType), is_ABCFile("")
+ABCParser::ABCParser(Socket * const theSocket, const servertype_t serverType) :
+   ii_ServerType(serverType), ip_Socket(theSocket), ib_ABCDFormat(false),
+   il_theK(0), ii_theB(0), ii_theN(0), il_theC(0), ii_theD(0), ip_ABCFile(nullptr)
 {
-   ip_Socket = theSocket;
-
-   ip_ABCFile = nullptr;
-
    const string theMessage = ip_Socket->Receive();
 
    if (theMessage.empty())
@@ -233,7 +232,7 @@ abctype_t   ABCParser::DetermineABCFormat(void)
    return serverType;
 }
 
-abctype_t   ABCParser::DetermineABCFormat(const string abcHeader)
+abctype_t   ABCParser::DetermineABCFormat(const string& abcHeader)
 {
    char     ch;
    char     tempHeader[200];
@@ -303,7 +302,7 @@ abctype_t   ABCParser::DetermineABCFormat(const string abcHeader)
       return ABC_DGT1D;
    }
 
-   // d != 1 is not supportd for any forms below
+   // d != 1 is not supported for any forms below
    ii_theD = 1;
 
    if (strstr(tempHeader, "$b") == nullptr)
@@ -645,7 +644,7 @@ rowtype_t  ABCParser::GetNextCandidate(string &theName, int64_t &theK, int32_t &
    return RT_CANDIDATE;
 }
 
-bool  ABCParser::ParseCandidateLine(const string abcLine)
+bool  ABCParser::ParseCandidateLine(const string& abcLine)
 {
    char tempLine[200];
    int32_t value32;
