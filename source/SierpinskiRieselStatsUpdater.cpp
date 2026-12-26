@@ -1,19 +1,19 @@
 #include "SierpinskiRieselStatsUpdater.h"
 #include "SQLStatement.h"
 
-string  SierpinskiRieselStatsUpdater::GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) const
+string  SierpinskiRieselStatsUpdater::GenerateCandidateGroupId(const int64_t theK, const int32_t theB, int32_t theN, const int64_t theC, const int32_t theD) const
 {
    char temp[ID_LENGTH + 1];
 
    if (theD == 1)
-      sprintf(temp, "%" PRId64"*%u^n%+" PRId64"", theK, theB, theC);
+      snprintf(temp, ID_LENGTH, "%" PRId64"*%u^n%+" PRId64"", theK, theB, theC);
    else
-      sprintf(temp, "(%" PRId64"*%u^n%+" PRId64")/%d", theK, theB, theC, theD);
+      snprintf(temp, ID_LENGTH, "(%" PRId64"*%u^n%+" PRId64")/%d", theK, theB, theC, theD);
 
    return temp;
 }
 
-bool  SierpinskiRieselStatsUpdater::SetSierspinkiRieselPrimeN(char *candidateGroupId, int32_t theN)
+bool  SierpinskiRieselStatsUpdater::SetSierpinskiRieselPrimeN(char *candidateGroupId, const int32_t theN) const
 {
    SQLStatement  *sqlStatement;
    int32_t        sierpinskiRieselPrimeN;
