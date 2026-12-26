@@ -109,7 +109,7 @@ bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
    int32_t       countInGroup, countUntested, countTested, countDoubleChecked;
    int32_t       countInProgress, prpsAndPrimesFound, minInGroup, maxInGroup;
    int32_t       completedThru, leadingEdge;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const char   *columnName = GetGroupingColumnForCandidateGroupStats();
 
    const char* selectSQL = 
       "select count(n), " \
@@ -190,7 +190,7 @@ int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t cou
    SQLStatement* sqlStatement;
    bool          success;
    int32_t       completedThru = 0;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const char   *columnName = GetGroupingColumnForCandidateGroupStats();
 
    // First, get the lowest value that has no completed tests (or has not been double-checked).
    if (ib_NeedsDoubleCheck)
@@ -232,7 +232,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
    SQLStatement* sqlStatement;
    bool          success;
    int32_t       maxCompleted = 0, leadingEdge = 0;
-   char         *columnName = GetGroupingColumnForCandidateGroupStats();
+   const char   *columnName = GetGroupingColumnForCandidateGroupStats();
 
    if (ib_NeedsDoubleCheck)
    {

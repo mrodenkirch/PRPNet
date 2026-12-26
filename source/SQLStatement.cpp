@@ -1,4 +1,3 @@
-
 #include <sstream>
 #include <cstdarg>
 
@@ -12,7 +11,7 @@
 #define TEMP_BUFFER_SIZE   10000
 
 // Constructor
-SQLStatement::SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ...)
+SQLStatement::SQLStatement(Log *theLog, DBInterface *dbInterface, const string_view fmt, ...)
 {
    char       *theSQL;
    va_list     args;
@@ -36,7 +35,7 @@ SQLStatement::SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ..
    theSQL = new char[TEMP_BUFFER_SIZE];
 
    va_start(args, fmt);
-   vsnprintf(theSQL, TEMP_BUFFER_SIZE, fmt.c_str(), args);
+   vsnprintf(theSQL, TEMP_BUFFER_SIZE, fmt.data(), args);
    va_end(args);
 
    is_SQLStatement = theSQL;

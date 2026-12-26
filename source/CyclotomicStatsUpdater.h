@@ -4,14 +4,13 @@
 
 class CyclotomicStatsUpdater : public PrimeStatsUpdater
 {
-public:
+protected:
+   [[nodiscard]] const char* GetGroupingColumnForCandidateGroupStats(void) const override { return "abs(b)"; }
 
-private:
-   char  *GetGroupingColumnForCandidateGroupStats(void) { return "abs(b)"; }
-
-   char* GetInsertSqlForCandidateGroupStats(void) {
+   [[nodiscard]] const char* GetInsertSqlForCandidateGroupStats(void) const override
+   {
       return "insert into CandidateGroupStats (candidateGroupId, k, n) (select distinct candidateGroupId, k, n from Candidate)";
    };
 
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+   [[nodiscard]] string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) const override;
 };

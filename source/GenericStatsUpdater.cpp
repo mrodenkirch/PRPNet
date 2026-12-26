@@ -1,11 +1,6 @@
 #include "GenericStatsUpdater.h"
 #include "SQLStatement.h"
 
-string  GenericStatsUpdater::GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD)
-{
-   return "generic";
-}
-
 bool  GenericStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
 {
    SQLStatement* sqlStatement;

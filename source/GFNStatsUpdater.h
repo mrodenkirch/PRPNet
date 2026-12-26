@@ -1,14 +1,11 @@
 #pragma once
 
-#include "StatsUpdater.h"
+#include "PrimeStatsUpdater.h"
 
-class GFNStatsUpdater : public StatsUpdater
+class GFNStatsUpdater : public PrimeStatsUpdater
 {
-public:
-   bool RequiresCandidateGroupId(void) { return true; }
+protected:
+   [[nodiscard]] const char* GetGroupingColumnForCandidateGroupStats(void) const override { return "b"; }
 
-private:
-   char* GetGroupingColumnForCandidateGroupStats(void) { return "b"; }
-
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+   [[nodiscard]] string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) const override;
 };
