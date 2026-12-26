@@ -70,7 +70,7 @@ void  Socket::Close()
    closesocket(ii_SocketID);
 
    ClearBuffer();
-   ib_IsOpen = 0;
+   ib_IsOpen = false;
 }
 
 void  Socket::ClearBuffer()
@@ -199,7 +199,7 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
          FD_SET(ii_SocketID, &readfds);
          errorfds = readfds;
 
-         rc = select(64, &readfds, 0, &errorfds, &tv);
+         rc = select(64, &readfds, nullptr, &errorfds, &tv);
 
          if (rc > 0)
             break;
@@ -294,14 +294,14 @@ char    *Socket::Receive(int32_t maxWaitSeconds)
 }
 
 // Format a string and either send it across the socket or buffer it
-bool     Socket::Send(const char* fmt, ...)
+bool     Socket::Send(const string_view fmt, ...)
 {
    bool     didSend;
    int32_t  messageSize;
    va_list  args;
 
    va_start(args, fmt);
-   vsnprintf(is_TempSendBuffer, TEMP_BUFFER_SIZE, fmt, args);
+   vsnprintf(is_TempSendBuffer, TEMP_BUFFER_SIZE, fmt.data(), args);
    va_end(args);
 
    ip_Log->Debug(DEBUG_SOCKET, "%s: sending [%s]", is_SocketDescription.c_str(), is_TempSendBuffer);

@@ -728,7 +728,7 @@ void  ReprocessINIFile(string configFile)
 
 void   ValidateConfiguration()
 {
-   if (!gp_Globals->s_EmailID.length())
+   if (gp_Globals->s_EmailID.empty())
       TerminateWithError("An email address must be configured.");
 
    if (gp_Globals->s_EmailID.find("@") == string::npos ||
@@ -737,37 +737,37 @@ void   ValidateConfiguration()
       TerminateWithError("Email address supplied (%s) is not valid as it has an embedded ':' or ' '.",
                          gp_Globals->s_EmailID.c_str());
 
-   if (!gp_Globals->s_UserID.length())
+   if (gp_Globals->s_UserID.empty())
    {
       printf("No user ID specified, will use e-mail ID\n");
       gp_Globals->s_UserID = gp_Globals->s_EmailID;
    }
 
-   if (!gp_Globals->s_MachineID.length())
+   if (gp_Globals->s_MachineID.empty())
       TerminateWithError("No machine ID supplied.");
 
-   if (!gp_Globals->s_InstanceID.length())
+   if (gp_Globals->s_InstanceID.empty())
    {
       printf("No instance ID specified, will use machine ID\n");
       gp_Globals->s_InstanceID = gp_Globals->s_MachineID;
    }
 
-   if (!gp_Globals->s_TeamID.length())
+   if (gp_Globals->s_TeamID.empty())
       gp_Globals->s_TeamID = NO_TEAM;
 
-   if (gp_Globals->s_MachineID.find("@") != string::npos ||
-       gp_Globals->s_MachineID.find(":") != string::npos ||
-       gp_Globals->s_MachineID.find(" ") != string::npos)
+   if (gp_Globals->s_MachineID.find('@') != string::npos ||
+       gp_Globals->s_MachineID.find(':') != string::npos ||
+       gp_Globals->s_MachineID.find(' ') != string::npos)
       TerminateWithError("Machine ID supplied (%s) is not valid as it has an embedded '@', ':' or ' '.", 
                          gp_Globals->s_MachineID.c_str());
 
-   if (gp_Globals->s_InstanceID.find("@") != string::npos ||
-       gp_Globals->s_InstanceID.find(":") != string::npos ||
-       gp_Globals->s_InstanceID.find(" ") != string::npos)
+   if (gp_Globals->s_InstanceID.find('@') != string::npos ||
+       gp_Globals->s_InstanceID.find(':') != string::npos ||
+       gp_Globals->s_InstanceID.find(' ') != string::npos)
       TerminateWithError("Instance ID supplied (%s) is not valid as it has an embedded '@', ':' or ' '.", 
                          gp_Globals->s_InstanceID.c_str());
 
-   if (gp_Globals->s_TeamID.find(" ") != string::npos)
+   if (gp_Globals->s_TeamID.find(' ') != string::npos)
       TerminateWithError("Team ID supplied (%s) is not valid as it has an embedded space.", 
                          gp_Globals->s_TeamID.c_str());
 

@@ -145,7 +145,7 @@ void  PRSTProgram::DetermineVersion(void)
       exit(0);
    }
 
-   while (fgets(line, sizeof(line), fp) != 0)
+   while (fgets(line, sizeof(line), fp) != nullptr)
    {
       // We should find a line like this:
       // LLR Program - Version 4.0.3, using Gwnum Library Version 30.6
@@ -166,7 +166,7 @@ void  PRSTProgram::DetermineVersion(void)
    fclose(fp);
    unlink("a.out");
 
-   if (is_ProgramVersion.size() == 0) {
+   if (is_ProgramVersion.empty()) {
       printf("Could not determine version of PRST being used.  Missing version data\n");
       exit(0);
    }

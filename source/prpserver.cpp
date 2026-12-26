@@ -222,7 +222,7 @@ int   main(int argc, char *argv[])
    
    serverHelper = ServerHelperFactory::GetServerHelper(gp_Globals, timerDBInterface);
 
-   if (abcFile.length() > 0)
+   if (!abcFile.empty())
       serverHelper->LoadABCFile(abcFile);
 
    serverHelper->UpdateCandidateGroupIds();
@@ -548,27 +548,27 @@ bool     ValidateConfiguration(string smtpServer)
    int     length;
    MailFactory *mailFactory;
 
-   if (!gp_Globals->s_HTMLTitle.length())
+   if (gp_Globals->s_HTMLTitle.empty())
    {
       printf("The HTML title must be configured.\n");
       return false;
    }
 
-   if (!gp_Globals->s_ProjectTitle.length())
+   if (gp_Globals->s_ProjectTitle.empty())
    {
       printf("The project title must be configured.\n");
       return false;
    }
 
-   if (!gp_Globals->s_EmailID.length())
+   if (gp_Globals->s_EmailID.empty())
    {
       printf("An email address must be configured.\n");
       return false;
    }
 
    // The email ID must have a '@', but not a ':'
-   if (gp_Globals->s_EmailID.find("@") == string::npos ||
-       gp_Globals->s_EmailID.find(":") != string::npos)
+   if (gp_Globals->s_EmailID.find('@') == string::npos ||
+       gp_Globals->s_EmailID.find(':') != string::npos)
    {
       printf("Email address supplied (%s) is not valid.\n", gp_Globals->s_EmailID.c_str());
       return false;
@@ -608,7 +608,7 @@ bool     ValidateConfiguration(string smtpServer)
    if (gp_Globals->b_NeedsDoubleCheck != 0 && gp_Globals->b_NeedsDoubleCheck != 1)
    {
       printf("doublecheck is invalid.  Will set it to 0.\n");
-      gp_Globals->b_NeedsDoubleCheck = 0;
+      gp_Globals->b_NeedsDoubleCheck = false;
    }
 
    if ( gp_Globals->i_ServerType != ST_SIERPINSKIRIESEL && gp_Globals->b_OneKPerInstance)
@@ -636,7 +636,7 @@ bool     ValidateConfiguration(string smtpServer)
       first = true;
       while (*ptr)
       {
-         if (!first) gp_Globals->s_SortSequence += ",";
+         if (!first) gp_Globals->s_SortSequence += ',';
          first = false;
 
          switch (toupper(*ptr))
@@ -691,7 +691,7 @@ bool     ValidateConfiguration(string smtpServer)
       first = true;
       while (*ptr)
       {
-         if (!first) gp_Globals->s_AllPrimesSortSequence += ",";
+         if (!first) gp_Globals->s_AllPrimesSortSequence += ',';
          first = false;
 
          switch (toupper(*ptr))
@@ -787,7 +787,7 @@ bool     ValidateConfiguration(string smtpServer)
       gp_Globals->i_DoubleChecker = DC_DIFFBOTH;
    }
 
-   if (smtpServer.length() > 0)
+   if (!smtpServer.empty())
    {
       char tempServer[200];
       strcpy(tempServer, smtpServer.c_str());

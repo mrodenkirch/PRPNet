@@ -34,7 +34,7 @@ testresult_t   LLRProgram::Execute(testtype_t testType)
    fprintf(fp, "PgenOutputFile=%s\n", is_OutFileName.c_str());
    fprintf(fp, "PgenLine=1\n");
    fprintf(fp, "WorkDone=0\n");
-   if (is_CpuAffinity.length() > 0)
+   if (!is_CpuAffinity.empty())
       fprintf(fp, "Affinity=%s\n", is_CpuAffinity.c_str());
    fclose(fp);
 
@@ -252,7 +252,7 @@ void  LLRProgram::DetermineVersion(void)
       exit(0);
    }
 
-   while (fgets(line, sizeof(line), fp) != 0)
+   while (fgets(line, sizeof(line), fp) != nullptr)
    {
       // We should find a line like this:
       // LLR Program - Version 4.0.3, using Gwnum Library Version 30.6
@@ -273,7 +273,7 @@ void  LLRProgram::DetermineVersion(void)
    fclose(fp);
    unlink("a.out");
 
-   if (is_ProgramVersion.size() == 0) {
+   if (is_ProgramVersion.empty()) {
       printf("Could not determine version of LLR being used.  Missing version data\n");
       exit(0);
    }

@@ -129,7 +129,7 @@ int32_t  DBInterface::Connect(int32_t clientID)
    caCode = SQLSetConnectAttr(ip_SQLConnectionHandle, SQL_ATTR_CONNECTION_TIMEOUT, (SQLPOINTER) &dbConnectTimeout, 0);
    if (caCode != SQL_SUCCESS) GetSQLErrorAndLog(caCode);
    
-   if (is_DSN.length())
+   if (!is_DSN.empty())
    {
       ip_Log->Debug(DEBUG_DATABASE, "%d: ODBC Connection via a DSN.  DSN=%s, User=%s, Password=%s",
                     ii_ClientID, is_DSN.c_str(), is_UserName.c_str(), is_Password.c_str());
@@ -147,7 +147,7 @@ int32_t  DBInterface::Connect(int32_t clientID)
       connectString += "Database=" + is_DatabaseName + ";";
       connectString += "User=" + is_UserName + ";";
       connectString += "UID=" + is_UserName + ";";
-      if (is_Password.length() > 0)
+      if (!is_Password.empty())
       {
          connectString += "Password=" + is_Password + ";";
          connectString += "PWD=" + is_Password + ";";

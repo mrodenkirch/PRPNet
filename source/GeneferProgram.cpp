@@ -8,7 +8,7 @@ void     GeneferProgram::AddProgram(string programName)
    if (ii_ProgramCount >= MAX_GENEFERS)
       return;
 
-   if (!programName.length())
+   if (programName.empty())
       return;
 
    is_ProgramList[ii_ProgramCount] = programName;
@@ -31,7 +31,7 @@ void     GeneferProgram::SendStandardizedName(Socket *theSocket, uint32_t return
    else
    {
       for (index=0; index<ii_ProgramCount; index++)
-         theSocket->Send(is_StandardizedName[index].c_str());
+         theSocket->Send(is_StandardizedName[index]);
    }
 }
 
@@ -268,7 +268,7 @@ uint32_t GeneferProgram::ValidateExe(void)
          command[lower] = (char) tolower(command[lower]);
 
       pos = strchr(command, ' ');
-      if (pos == 0 || pos - command > 20)
+      if (pos == nullptr || pos - command > 20)
       {
          printf("Unable to determine version from '%s'\n", is_ProgramList[index].c_str());
          return false;
@@ -322,7 +322,7 @@ void  GeneferProgram::DetermineVersion(void)
       exit(0);
    }
 
-   if (fgets(line, sizeof(line), fp) == 0)
+   if (fgets(line, sizeof(line), fp) == nullptr)
    {
       fclose(fp);
       unlink("a.out");
