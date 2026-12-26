@@ -537,8 +537,8 @@ bool     PrimeWorkReceiver::UpdateGroupStats(string candidateName, result_t main
    if (!PRP_OR_PRIME(mainTestResult))
       return success;
 
-   SierpinskiRieselStatsUpdater *sp = (SierpinskiRieselStatsUpdater *) ip_StatsUpdater;
-   success = sp->SetSierspinkiRieselPrimeN(candidateGroupId, theN);
+   const auto sp = dynamic_cast<const SierpinskiRieselStatsUpdater*>(ip_StatsUpdater);
+   success = sp->SetSierpinskiRieselPrimeN(candidateGroupId, theN);
 
    if (!success)
       ip_DBInterface->Rollback();
