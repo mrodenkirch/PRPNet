@@ -87,8 +87,7 @@ bool TestingProgram::DoesFileExist(const char* fileName)
 }
 
 void TestingProgram::RunExternalCommand(const string_view command) {
-   const int returnCode = system(command.data());
-   if (returnCode == -1)
+   if (system(command.data()) == -1)
    {
       ip_Log->LogMessage("Could not run %s.  Exiting program", GetStandardizedName().c_str());
       exit(1);
