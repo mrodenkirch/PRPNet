@@ -61,7 +61,7 @@ bool     ClientSocket::Open(string emailID, string userID, string machineID, str
       return false;
    }
 
-   if (sscanf(readBuf, "Connected to server %s %d", serverVersion, &ii_ServerType) != 2)
+   if (sscanf(readBuf, "Connected to server %s %d", serverVersion, reinterpret_cast<int32_t*>(&ii_ServerType)) != 2)
    {
       ip_Log->LogMessage("Could not determine server type for %s.  Will try again later.", is_ServerName.c_str());
       return false;
