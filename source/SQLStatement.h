@@ -25,7 +25,7 @@ struct sql_param_t
 class SQLStatement
 {
 public:
-   SQLStatement(Log *theLog, DBInterface *dbInterface, string fmt, ...);
+   SQLStatement(Log *theLog, DBInterface *dbInterface, string_view fmt, ...);
 
    ~SQLStatement(void);
 

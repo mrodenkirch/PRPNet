@@ -4,17 +4,20 @@
 
 class GenericStatsUpdater : public PrimeStatsUpdater
 {
-private:
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+public:
+   bool   InsertCandidate(string candidateName, int64_t theK, int32_t theB, int32_t theN,
+                                               int64_t theC, int32_t theD, double decimalLength) override;
 
-   char* GetInsertSqlForCandidateGroupStats(void) {
+protected:
+   [[nodiscard]] const char* GetInsertSqlForCandidateGroupStats(void) const override
+   {
       return "insert into CandidateGroupStats (candidateGroupId) (select distinct candidateGroupId from Candidate)";
    };
 
-   bool   UpdateCandidateGroupStats(char* candidateGroupId);
+   [[nodiscard]] string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) const override { return "generic"; };
 
-   bool   InsertCandidate(string candidateName, int64_t theK, int32_t theB, int32_t theN,
-                                               int64_t theC, int32_t theD, double decimalLength);
+   bool   UpdateCandidateGroupStats(char* candidateGroupId) override;
 
-   string is_GroupName = "n/a";
+private:
+   inline static string is_GroupName = "n/a";
 };

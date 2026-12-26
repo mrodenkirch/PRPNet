@@ -4,14 +4,13 @@
 
 class FixedBNCStatsUpdater : public PrimeStatsUpdater
 {
-public:
+protected:
+   [[nodiscard]] const char* GetGroupingColumnForCandidateGroupStats(void) const override { return "k"; }
 
-private:
-   char* GetGroupingColumnForCandidateGroupStats(void) { return "k"; }
-
-   char* GetInsertSqlForCandidateGroupStats(void) {
+   [[nodiscard]] const char* GetInsertSqlForCandidateGroupStats(void) const override
+   {
       return "insert into CandidateGroupStats (candidateGroupId, b, n, c) (select distinct candidateGroupId, b, n, c from Candidate)";
    };
 
-   string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD);
+   [[nodiscard]] string GenerateCandidateGroupId(int64_t theK, int32_t theB, int32_t theN, int64_t theC, int32_t theD) const override;
 };
