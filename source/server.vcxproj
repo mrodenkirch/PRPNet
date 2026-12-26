@@ -229,7 +229,7 @@
     <ClInclude Include="defs.h" />
     <ClInclude Include="DMDivisorHTMLGenerator.h" />
     <ClInclude Include="DMDivisorHelperThread.h" />
-    <ClInclude Include="DMDivisorStatsUpdater.h" />
+    <ClInclude Include="DivisorStatsUpdater.h" />
     <ClInclude Include="DMDivisorWorkReceiver.h" />
     <ClInclude Include="DMDivisorWorkSender.h" />
     <ClInclude Include="DMDivisorServerHelper.h" />

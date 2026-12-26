@@ -4,6 +4,10 @@
 
 class FactorialStatsUpdater : public PrimeStatsUpdater
 {
+public:
+   FactorialStatsUpdater(DBInterface *dbInterface, Log *theLog, const bool needsDoubleCheck) :
+      PrimeStatsUpdater(dbInterface, theLog, needsDoubleCheck) {};
+
 protected:
    [[nodiscard]] const char* GetGroupingColumnForCandidateGroupStats(void) const override { return "n"; }
 

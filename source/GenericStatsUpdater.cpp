@@ -1,7 +1,7 @@
 #include "GenericStatsUpdater.h"
 #include "SQLStatement.h"
 
-bool  GenericStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
+bool  GenericStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId) const
 {
    SQLStatement* sqlStatement;
    bool          success;

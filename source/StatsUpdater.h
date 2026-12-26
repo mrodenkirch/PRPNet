@@ -8,26 +8,22 @@
 class StatsUpdater
 {
 public:
-   inline  StatsUpdater() { ip_CandidateLoader = nullptr; };
+   StatsUpdater(DBInterface *dbInterface, Log *theLog, const bool needsDoubleCheck) :
+      ib_NeedsDoubleCheck(needsDoubleCheck), ip_DBInterface(dbInterface), ip_Log(theLog), ip_CandidateLoader(nullptr) {};
 
    virtual ~StatsUpdater() { if (ip_CandidateLoader) delete ip_CandidateLoader; };
 
-   void     SetDBInterface(DBInterface *dbInterface) { ip_DBInterface = dbInterface; };
-   void     SetLog(Log *theLog) { ip_Log = theLog; };
-   void     SetNeedsDoubleCheck(int32_t needsDoubleCheck) { ib_NeedsDoubleCheck = needsDoubleCheck; };
+   [[nodiscard]] bool     RollupAllStats(void) const;
 
-   bool     RollupAllStats(void);
-
-   virtual bool   RollupCandidateGroupStats(bool deleteInsert) { return false; };
+   [[nodiscard]] virtual bool   RollupCandidateGroupStats(bool deleteInsert) const { return false; };
 
 protected:
-   int32_t       ib_NeedsDoubleCheck;
-   DBInterface  *ip_DBInterface;
-   SQLStatement *ip_CandidateLoader;
-   SQLStatement* ip_CandidateUpdater;
-   Log          *ip_Log;
+   const bool           ib_NeedsDoubleCheck;
+   DBInterface  * const ip_DBInterface;
+   Log          * const ip_Log;
+   SQLStatement *       ip_CandidateLoader;
 
-   virtual bool   RollupUserStats(void) { return false; };
-   virtual bool   RollupUserTeamStats(void) { return false; };
-   virtual bool   RollupTeamStats(void) { return false; };
+   [[nodiscard]] virtual bool   RollupUserStats(void) const { return false; };
+   [[nodiscard]] virtual bool   RollupUserTeamStats(void) const { return false; };
+   [[nodiscard]] virtual bool   RollupTeamStats(void) const { return false; };
 };

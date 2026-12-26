@@ -374,7 +374,7 @@
     <ClInclude Include="GFNDivisorWorkReceiver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="DMDivisorStatsUpdater.h">
+    <ClInclude Include="DivisorStatsUpdater.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DMDivisorServerHelper.h">
