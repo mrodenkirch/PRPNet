@@ -93,7 +93,7 @@ void  Worker::AddWorkUnitToList(workunit_t *wu)
 
    ip_Log->Debug(DEBUG_WORK, "%s: AddWorkUnitToList for %s", is_WorkSuffix.c_str(), wu->s_Name);
 
-   wu->m_NextWorkUnit = 0;
+   wu->m_NextWorkUnit = nullptr;
 
    if (IsWorkUnitCompleted(wu))
       ii_CompletedWorkUnits++;

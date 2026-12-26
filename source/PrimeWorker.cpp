@@ -26,7 +26,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
    wu = GetNextIncompleteWorkUnit(inProgressOnly);
    if (!wu) return false;
 
-   wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
    while (wuTest)
    {
       wuTestNext = wuTest->GetNextWorkUnitTest();
@@ -44,7 +44,7 @@ bool  PrimeWorker::ProcessWorkUnit(int32_t &specialsFound, bool inProgressOnly, 
 
    ii_CompletedWorkUnits++;
 
-   wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
 
    prpTestResult = wuTest->GetWorkUnitTestResult();
 
@@ -122,7 +122,7 @@ bool     PrimeWorker::GetWork(void)
       else if (!memcmp(readBuf, "WorkUnit: ", 10))
       {
          wu = new workunit_t;
-         wu->m_FirstWorkUnitTest = 0;
+         wu->m_FirstWorkUnitTest = nullptr;
          wu->l_k = 0;
          wu->i_b = 0;
          wu->l_c = 0;
@@ -277,7 +277,7 @@ void  PrimeWorker::ReturnWork(uint32_t returnOption)
 
    wu = ip_FirstWorkUnit;
 
-   ip_FirstWorkUnit = 0;
+   ip_FirstWorkUnit = nullptr;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
 
    ip_Socket->Send("RETURNWORK %s", PRPNET_VERSION);
@@ -286,7 +286,7 @@ void  PrimeWorker::ReturnWork(uint32_t returnOption)
    while (wu)
    {
       wuNext = wu->m_NextWorkUnit;
-      wu->m_NextWorkUnit = 0;
+      wu->m_NextWorkUnit = nullptr;
 
       completed = IsWorkUnitCompleted(wu);
 
@@ -382,16 +382,16 @@ void  PrimeWorker::Save(FILE *fPtr)
 
    ii_CurrentWorkUnits = ii_CompletedWorkUnits = 0;
    wu = ip_FirstWorkUnit;
-   ip_FirstWorkUnit = 0;
+   ip_FirstWorkUnit = nullptr;
    while (wu)
    {
       fprintf(fPtr, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %+" PRId64" %d %d %d\n",
          wu->l_TestID, wu->s_Name, wu->l_k, wu->i_b, wu->i_n, wu->l_c, wu->i_d, wu->b_SRSkipped, wu->i_DecimalLength);
 
       wuNext = wu->m_NextWorkUnit;
-      wu->m_NextWorkUnit = 0;
+      wu->m_NextWorkUnit = nullptr;
 
-      wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
+      wuTest = wu->m_FirstWorkUnitTest;
       while (wuTest)
       {
          wuTestNext = wuTest->GetNextWorkUnitTest();
@@ -413,7 +413,7 @@ void  PrimeWorker::Load(string saveFileName)
    FILE          *fPtr;
    char           line[2000];
    int32_t        countScanned;
-   workunit_t    *wu = 0;
+   workunit_t    *wu = nullptr;
 
    if ((fPtr = fopen(saveFileName.c_str(), "r")) == nullptr)
    {
@@ -436,7 +436,7 @@ void  PrimeWorker::Load(string saveFileName)
          }
 
          wu = new workunit_t;
-         wu->m_FirstWorkUnitTest = 0;
+         wu->m_FirstWorkUnitTest = nullptr;
          countScanned = sscanf(line, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %" PRId64" %d %d %d",
             &wu->l_TestID, wu->s_Name, &wu->l_k, &wu->i_b, &wu->i_n, &wu->l_c, &wu->i_d, (int *) &wu->b_SRSkipped, &wu->i_DecimalLength);
 
@@ -478,7 +478,7 @@ bool  PrimeWorker::IsWorkUnitCompleted(workunit_t *wu)
       return true;
    }
 
-   wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() != WUT_COMPLETED)
    {
@@ -521,7 +521,7 @@ bool  PrimeWorker::IsWorkUnitInProgress(workunit_t *wu)
       return false;
    }
 
-   wuTest = (WorkUnitTest *) wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() == WUT_INPROGRESS)
    {

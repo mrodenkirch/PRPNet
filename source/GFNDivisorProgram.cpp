@@ -140,7 +140,7 @@ testresult_t   GFNDivisorProgram::ParseTestResults()
 
 void  GFNDivisorProgram::DetermineVersion(void)
 {
-   char  command[200], line[200], * ptr1, * ptr2 = 0;
+   char  command[200], line[200], * ptr1, * ptr2 = nullptr;
    FILE* fp;
 
    snprintf(command, 200, "%s -h > gfnd.out", is_ExeName.c_str());
@@ -154,7 +154,7 @@ void  GFNDivisorProgram::DetermineVersion(void)
       exit(0);
    }
 
-   if (fgets(line, sizeof(line), fp) == 0)
+   if (fgets(line, sizeof(line), fp) == nullptr)
    {
       fclose(fp);
       unlink("gfnd.out");

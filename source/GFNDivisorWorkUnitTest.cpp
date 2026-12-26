@@ -165,7 +165,7 @@ void     GFNDivisorWorkUnitTest::Save(FILE* saveFile)
 
 void     GFNDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string prefix)
 {
-   gfndivisor_t* gfndPrevious = 0, *gfndNext;
+   gfndivisor_t* gfndPrevious = nullptr, *gfndNext;
    char     line[500], * ptr;
    int      countScanned;
    int      divisorCount;

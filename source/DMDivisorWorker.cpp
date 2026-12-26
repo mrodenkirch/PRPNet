@@ -91,7 +91,7 @@ bool     DMDivisorWorker::GetWork(void)
       else if (!memcmp(readBuf, "WorkUnit: ", 10))
       {
          wu = new workunit_t;
-         wu->m_FirstWorkUnitTest = 0;
+         wu->m_FirstWorkUnitTest = nullptr;
 
          toScan = 4;
          wasScanned = sscanf(readBuf, "WorkUnit: %u %" PRIu64" %" PRIu64" %" PRIu64"",
@@ -155,7 +155,7 @@ void  DMDivisorWorker::ReturnWork(uint32_t returnOption)
 
    wu = ip_FirstWorkUnit;
 
-   ip_FirstWorkUnit = 0;
+   ip_FirstWorkUnit = nullptr;
    ii_CompletedWorkUnits = ii_CurrentWorkUnits = 0;
 
    ip_Socket->Send("RETURNWORK %s", PRPNET_VERSION);
@@ -163,8 +163,8 @@ void  DMDivisorWorker::ReturnWork(uint32_t returnOption)
    accepted = true;
    while (wu)
    {
-      wuNext = (workunit_t*)wu->m_NextWorkUnit;
-      wu->m_NextWorkUnit = 0;
+      wuNext = wu->m_NextWorkUnit;
+      wu->m_NextWorkUnit = nullptr;
 
       completed = IsWorkUnitCompleted(wu);
 
@@ -260,16 +260,16 @@ void  DMDivisorWorker::Save(FILE* fPtr)
 
    ii_CurrentWorkUnits = ii_CompletedWorkUnits = 0;
    wu = ip_FirstWorkUnit;
-   ip_FirstWorkUnit = 0;
+   ip_FirstWorkUnit = nullptr;
    while (wu)
    {
       fprintf(fPtr, "Start WorkUnit %u %" PRIu64" %" PRIu64" %" PRIu64"\n",
          wu->i_n, wu->l_minK, wu->l_maxK, wu->l_TestID);
 
-      wuNext = (workunit_t*)wu->m_NextWorkUnit;
-      wu->m_NextWorkUnit = 0;
+      wuNext = wu->m_NextWorkUnit;
+      wu->m_NextWorkUnit = nullptr;
 
-      wuTest = (WorkUnitTest*)wu->m_FirstWorkUnitTest;
+      wuTest = wu->m_FirstWorkUnitTest;
       while (wuTest)
       {
          wuTestNext = wuTest->GetNextWorkUnitTest();
@@ -291,7 +291,7 @@ void  DMDivisorWorker::Load(string saveFileName)
    FILE* fPtr;
    char           line[2000];
    int32_t        countScanned;
-   workunit_t* wu = 0;
+   workunit_t* wu = nullptr;
 
    if ((fPtr = fopen(saveFileName.c_str(), "r")) == nullptr)
    {
@@ -310,7 +310,7 @@ void  DMDivisorWorker::Load(string saveFileName)
       else if (!memcmp(line, "Start WorkUnit", 14))
       {
          wu = new workunit_t;
-         wu->m_FirstWorkUnitTest = 0;
+         wu->m_FirstWorkUnitTest = nullptr;
          countScanned = sscanf(line, "Start WorkUnit %u %" PRIu64" %" PRIu64" %" PRIu64"",
             &wu->i_n, &wu->l_minK, &wu->l_maxK, &wu->l_TestID);
 
@@ -333,7 +333,7 @@ bool  DMDivisorWorker::IsWorkUnitCompleted(workunit_t* wu)
 {
    WorkUnitTest* wuTest;
 
-   wuTest = (WorkUnitTest*)wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() != WUT_COMPLETED)
    {
@@ -369,7 +369,7 @@ bool  DMDivisorWorker::IsWorkUnitInProgress(workunit_t* wu)
 {
    WorkUnitTest* wuTest;
 
-   wuTest = (WorkUnitTest*)wu->m_FirstWorkUnitTest;
+   wuTest = wu->m_FirstWorkUnitTest;
 
    if (wuTest->GetWorkUnitTestState() == WUT_INPROGRESS)
    {
