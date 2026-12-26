@@ -8,9 +8,7 @@ public:
    PRSTProgram(Log* theLog, string programName) :
       TestingProgram(theLog, programName) {};
 
-   void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "prst"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "prst"; };
 
    testresult_t   Execute(testtype_t testType);
 

@@ -39,7 +39,7 @@ public:
 
    ~Socket(void);
 
-   // Open a socket.  If necessary override in classees that inherit
+   // Open a socket.  If necessary override in classes that inherit
    bool     Open(void) { return false; };
 
    // Close a socket connection to the server
@@ -49,7 +49,7 @@ public:
    bool     GetIsOpen(void) const { return ib_IsOpen; };
 
    // Send a string of data to the server
-   bool     Send(const char* fmt, ...);
+   bool     Send(string_view fmt, ...);
 
    // Send the buffered messages
    bool     SendBuffer(void);

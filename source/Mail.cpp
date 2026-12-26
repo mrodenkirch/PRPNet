@@ -164,7 +164,7 @@ bool     Mail::SendHeader(const string &header, const string &text, const uint32
 {
    int32_t   rc;
 
-   if (text.length() > 0)
+   if (!text.empty())
       rc = ip_Socket->Send("%s %s", header.c_str(), text.c_str());
    else
       rc = ip_Socket->Send("%s", header.c_str());
@@ -210,11 +210,11 @@ bool     Mail::PrepareMessage(const string &toEmailID)
       {
          if (is_FromPassword.empty())
             return false;
-         if (!SendHeader("AUTH LOGIN", 0, 334))
+         if (!SendHeader("AUTH LOGIN", "", 334))
             return false;
-         if (!SendHeader(encodedEmailID, 0, 334))
+         if (!SendHeader(encodedEmailID, "", 334))
             return false;
-         if (!SendHeader(encodedPassword, 0, 235))
+         if (!SendHeader(encodedPassword, "", 235))
             return false;
       }
    }

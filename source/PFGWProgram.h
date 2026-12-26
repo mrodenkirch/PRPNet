@@ -11,9 +11,9 @@ public:
 
    ~PFGWProgram() override;
 
-   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
+   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit) override;
 
-   string      GetStandardizedName(void) { return "pfgw"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "pfgw"; };
 
    testresult_t   Execute(testtype_t testType);
 

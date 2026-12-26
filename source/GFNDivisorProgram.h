@@ -9,9 +9,7 @@ public:
       TestingProgram(theLog, programName) {
    };
 
-   void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "gfndsieve"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "gfndsieve"; };
 
    testresult_t   Execute(servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
 

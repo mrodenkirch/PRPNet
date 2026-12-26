@@ -83,12 +83,12 @@ void     HTMLGenerator::SendHeader(string pageTitle)
    ip_Socket->Send("<html lang=\"en\"><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-1\">");
    ip_Socket->Send("<title>PRPNet %s %s - %s</title>", PRPNET_VERSION, pageTitle.c_str(), is_HTMLTitle.c_str());
 
-   if (is_SortLink.length() > 0)
+   if (!is_SortLink.empty())
       ip_Socket->Send("<script src=\"%s\"></script>", is_SortLink.c_str());
 
    ip_Socket->Send("<link rel=\"icon\" type=\"image/gif\" href=\"data:image/gif;base64,R0lGODlhEAAQAIABAAAAAP///yH5BAEAAAEALAAAAAAQABAAQAIijI9pwBDtoJq0Wuue1rmjuFziSB7S2YRc6G1L5qoqWNZIAQA7\">");
 
-   if (is_CSSLink.length() > 0)
+   if (!is_CSSLink.empty())
       ip_Socket->Send("<link rel=\"stylesheet\" type=\"text/css\" href=\"%s\"></head><body><header>", is_CSSLink.c_str());
 
    ip_Socket->Send("<h1>%s</h1>", is_ProjectTitle.c_str());

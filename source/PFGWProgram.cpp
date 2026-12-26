@@ -16,7 +16,7 @@ void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWor
 {
    ip_FirstGFNDivisor = nullptr;
 
-   theSocket->Send(GetStandardizedName().c_str());
+   theSocket->Send(GetStandardizedName());
 }
 
 testresult_t   PFGWProgram::Execute(testtype_t testType)
@@ -68,7 +68,7 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
    if (testType == TT_PRIMALITY)
       snprintf(primalityValue, sizeof(primalityValue), "-e%d -t%c", ii_b, sign);
 
-   if (is_CpuAffinity.length() > 0)
+   if (!is_CpuAffinity.empty())
       snprintf(affinity, sizeof(affinity), "-A%s", is_CpuAffinity.c_str());
 
    // If k = 1 and b mod 3 = 0, then choose a base 5 for the PRP test as the default is base 3
@@ -340,7 +340,7 @@ void  PFGWProgram::DetermineVersion(void)
       exit(0);
    }
 
-   if (fgets(line, sizeof(line), fp) == 0)
+   if (fgets(line, sizeof(line), fp) == nullptr)
    {
       fclose(fp);
       unlink("a.out");
@@ -443,7 +443,7 @@ testresult_t  PFGWProgram::PRPTest(const char *fileName)
       exit(0);
    }
 
-   while (fgets(line, sizeof(line), fp) != 0)
+   while (fgets(line, sizeof(line), fp) != nullptr)
    {
       if (!memcmp(line, "CurFileProcessing=false", 23))
          isCompleted = true;
@@ -484,7 +484,7 @@ testresult_t PFGWProgram::GFNDivisibilityTest(const char *fileName)
       exit(0);
    }
 
-   while (fgets(line, sizeof(line), fp) != 0)
+   while (fgets(line, sizeof(line), fp) != nullptr)
    {
       if (!memcmp(line, "CurFileProcessing=false", 23))
          isCompleted = true;

@@ -159,7 +159,7 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
                               provingProgram);
    }
 
-   if (is_ProjectName.length())
+   if (!is_ProjectName.empty())
       AppendLine(0, "If adding to the Prime Pages don't forget to include project \"%s\" in the credits.",
                  is_ProjectName.c_str());
 

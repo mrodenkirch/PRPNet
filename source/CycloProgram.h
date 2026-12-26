@@ -8,9 +8,7 @@ public:
    CycloProgram(Log *theLog, string programName) :
       TestingProgram(theLog, programName) {};
 
-   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "cyclo"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "cyclo"; };
 
    testresult_t   Execute(testtype_t testType);
 

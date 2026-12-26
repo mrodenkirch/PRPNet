@@ -12,9 +12,7 @@ public:
 
    ~DMDivisorProgram() override;
 
-   void        SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "dmdsieve"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "dmdsieve"; };
 
    testresult_t   Execute(servertype_t serverType, uint32_t n, uint64_t minK, uint64_t maxK);
 

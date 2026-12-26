@@ -189,7 +189,7 @@ const char  *SQLStatement::ExpandStatement(void)
 
    is_ExpandedStatement = is_SQLStatement;
    parameterIndex = 0;
-   parameterPosition = is_ExpandedStatement.find("?");
+   parameterPosition = is_ExpandedStatement.find('?');
    while (parameterPosition != string::npos)
    {
       if (parameterIndex == ii_SQLParamIndex)
@@ -222,7 +222,7 @@ const char  *SQLStatement::ExpandStatement(void)
       }
 
       is_ExpandedStatement.replace(parameterPosition, 1, substitutedValue);
-      parameterPosition = is_ExpandedStatement.find("?");
+      parameterPosition = is_ExpandedStatement.find('?');
       parameterIndex++;
    }
 
@@ -316,9 +316,9 @@ void     SQLStatement::BindInputParameter(char     *ntsParameter, int32_t maxNts
                                     SQL_VARCHAR,
                                     length,
                                     0,
-                                    ((length == 0) ? 0 : ip_SQLParam[ii_SQLParamIndex].charValue),
+                                    ((length == 0) ? nullptr : ip_SQLParam[ii_SQLParamIndex].charValue),
                                     length,
-                                    ((length == 0) ? &nullValue : 0));
+                                    ((length == 0) ? &nullValue : nullptr));
 
    if (sqlReturnCode != SQL_SUCCESS)
       GetSQLErrorAndLog(sqlReturnCode);
@@ -345,9 +345,9 @@ void     SQLStatement::BindInputParameter(int32_t int32Parameter, bool isNull)
                                     SQL_INTEGER,
                                     0,
                                     0,
-                                    (isNull ? 0 : &ip_SQLParam[ii_SQLParamIndex].int32Value),
+                                    (isNull ? nullptr : &ip_SQLParam[ii_SQLParamIndex].int32Value),
                                     0,
-                                    (isNull ? &nullValue : 0));
+                                    (isNull ? &nullValue : nullptr));
 
    if (sqlReturnCode != SQL_SUCCESS)
       GetSQLErrorAndLog(sqlReturnCode);
@@ -374,9 +374,9 @@ void     SQLStatement::BindInputParameter(int64_t int64Parameter, bool isNull)
                                     SQL_BIGINT,
                                     0,
                                     0,
-                                    (isNull ? 0 : &ip_SQLParam[ii_SQLParamIndex].int64Value),
+                                    (isNull ? nullptr : &ip_SQLParam[ii_SQLParamIndex].int64Value),
                                     0,
-                                    (isNull ? &nullValue : 0));
+                                    (isNull ? &nullValue : nullptr));
 
    if (sqlReturnCode != SQL_SUCCESS)
       GetSQLErrorAndLog(sqlReturnCode);
@@ -403,9 +403,9 @@ void     SQLStatement::BindInputParameter(double doubleParameter, bool isNull)
                                     SQL_DOUBLE,
                                     0,
                                     0,
-                                    (isNull ? 0 : &ip_SQLParam[ii_SQLParamIndex].doubleValue),
+                                    (isNull ? nullptr : &ip_SQLParam[ii_SQLParamIndex].doubleValue),
                                     0,
-                                    (isNull ? &nullValue : 0));
+                                    (isNull ? &nullValue : nullptr));
 
    if (sqlReturnCode != SQL_SUCCESS)
       GetSQLErrorAndLog(sqlReturnCode);

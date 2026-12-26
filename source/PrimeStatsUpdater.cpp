@@ -559,7 +559,7 @@ bool  PrimeStatsUpdater::UpdateUserTeamStats(string   userID,
                            " where UserId             = ? " \
                            "   and TeamID             = ?";
 
-   if (teamID.length() == 0) return true;
+   if (teamID.empty()) return true;
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectCount);
    sqlStatement->BindInputParameter(userID, ID_LENGTH);
@@ -633,7 +633,7 @@ bool  PrimeStatsUpdater::UpdateTeamStats(string   teamID,
                            "       TotalScore         = TotalScore + ? " \
                            " where TeamID             = ?";
 
-   if (teamID.length() == 0) return true;
+   if (teamID.empty()) return true;
 
    sqlStatement = new SQLStatement(ip_Log, ip_DBInterface, selectCount);
    sqlStatement->BindInputParameter(teamID, ID_LENGTH);
