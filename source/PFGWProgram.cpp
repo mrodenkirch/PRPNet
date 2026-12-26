@@ -16,7 +16,7 @@ void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWor
 {
    ip_FirstGFNDivisor = nullptr;
 
-   theSocket->Send(GetStandardizedName().c_str());
+   theSocket->Send(GetStandardizedName());
 }
 
 testresult_t   PFGWProgram::Execute(testtype_t testType)

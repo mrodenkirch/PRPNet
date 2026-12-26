@@ -8,9 +8,7 @@ public:
    LLRProgram(Log *theLog, string programName) :
       TestingProgram(theLog, programName) {};
 
-   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "llr"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "llr"; };
 
    testresult_t   Execute(testtype_t testType);
 

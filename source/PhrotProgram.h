@@ -8,9 +8,7 @@ public:
    PhrotProgram(Log *theLog, string programName) :
       TestingProgram(theLog, programName) {};
 
-   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
-
-   string      GetStandardizedName(void) { return "phrot"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "phrot"; };
 
    testresult_t   Execute(testtype_t testType);
 

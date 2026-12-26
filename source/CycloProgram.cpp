@@ -1,10 +1,5 @@
 #include "CycloProgram.h"
 
-void     CycloProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit)
-{
-   theSocket->Send("cyclo");
-}
-
 testresult_t   CycloProgram::Execute(testtype_t testType)
 {
    char           command[200];

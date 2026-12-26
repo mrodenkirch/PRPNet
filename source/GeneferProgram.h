@@ -12,9 +12,9 @@ public:
 
    void        AddProgram(string programName);
 
-   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit);
+   void        SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit) override;
 
-   string      GetStandardizedName(void) { return "genefer"; };
+   [[nodiscard]] const char* GetStandardizedName(void) const override { return "genefer"; };
 
    testresult_t   Execute(testtype_t testType);
 

@@ -1,10 +1,5 @@
 #include "LLRProgram.h"
 
-void     LLRProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit)
-{
-   theSocket->Send(GetStandardizedName().c_str());
-}
-
 testresult_t   LLRProgram::Execute(testtype_t testType)
 {
    char           command[100];

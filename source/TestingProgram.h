@@ -57,9 +57,9 @@ public:
 
    void        SetGpuAffinity(int32_t gpuAffinity) { ii_GpuAffinity = gpuAffinity; };
 
-   virtual void SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit) {};
+   virtual void SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit) { theSocket->Send(GetStandardizedName()); };
 
-   virtual string GetStandardizedName(void) { return ""; };
+   [[nodiscard]] virtual const char* GetStandardizedName(void) const { return ""; };
 
    virtual void DetermineVersion(void) {};
 

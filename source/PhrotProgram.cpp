@@ -1,10 +1,5 @@
 #include "PhrotProgram.h"
 
-void     PhrotProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWorkUnit)
-{
-   theSocket->Send("phrot");
-}
-
 testresult_t   PhrotProgram::Execute(testtype_t testType)
 {
    char           command[200];

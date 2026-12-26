@@ -1,10 +1,5 @@
 #include "PRSTProgram.h"
 
-void     PRSTProgram::SendStandardizedName(Socket* theSocket, uint32_t returnWorkUnit)
-{
-   theSocket->Send(GetStandardizedName().c_str());
-}
-
 testresult_t   PRSTProgram::Execute(testtype_t testType)
 {
    char           command[100];
