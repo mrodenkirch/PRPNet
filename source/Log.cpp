@@ -2,7 +2,7 @@
 
 #define TEMP_BUFFER_SIZE   10000
 
-Log::Log(int32_t logLimit, string logFileName, int32_t debugLevel, bool echoToConsole)
+Log::Log(int32_t logLimit, string logFileName, const debuglevel_t debugLevel, bool echoToConsole)
 {
    ip_FileLock = new SharedMemoryItem(logFileName);
 
@@ -57,7 +57,7 @@ void  Log::TestMessage(const char* fmt, ...)
    ip_FileLock->Release();
 }
 
-void  Log::Debug(int32_t debugLevel, const char* fmt, ...)
+void  Log::Debug(const debuglevel_t debugLevel, const char* fmt, ...)
 {
    va_list  args;
    int32_t  internalDebugLevel = (int32_t) ip_FileLock->GetValueNoLock();

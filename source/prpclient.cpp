@@ -620,7 +620,7 @@ void  ProcessINIFile(string configFile)
       else if (!memcmp(line, "loglimit=", 9))
          gp_Globals->p_Log->SetLogLimit(atol(line+9) * 1024 * 1024);
       else if (!memcmp(line, "debuglevel=", 11))
-         gp_Globals->p_Log->SetDebugLevel(atol(line+11));
+         gp_Globals->p_Log->SetDebugLevel(static_cast<debuglevel_t>(atol(line+11)));
       else if (!memcmp(line, "echotest=", 9))
          gp_Globals->p_Log->SetEchoTest((atol(line+9)==1 ? true : false));
       else if (!memcmp(line, "errortimeout=", 13))
@@ -686,7 +686,7 @@ void  ReprocessINIFile(string configFile)
       StripCRLF(line);
 
       if (!memcmp(line, "debuglevel=", 11))
-         gp_Globals->p_Log->SetDebugLevel(atol(line+11));
+         gp_Globals->p_Log->SetDebugLevel(static_cast<debuglevel_t>(atol(line+11)));
       else if (!memcmp(line, "stopoption=", 11))
          stopOption = atol(line+11);
       else if (!memcmp(line, "stopasapoption=", 15))

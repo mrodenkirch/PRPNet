@@ -9,16 +9,19 @@
 #include "defs.h"
 #include "SharedMemoryItem.h"
 
-#define DEBUG_NONE	   0
-#define DEBUG_ALL	      1
-#define DEBUG_SOCKET	   2
-#define DEBUG_WORK      3
-#define DEBUG_DATABASE  4
+enum debuglevel_t
+{
+   DEBUG_NONE     = 0,
+   DEBUG_ALL      = 1,
+   DEBUG_SOCKET   = 2,
+   DEBUG_WORK     = 3,
+   DEBUG_DATABASE = 4
+};
 
 class Log
 {
 public:
-   Log(int32_t logLimit, string logFileName, int32_t debugLevel, bool echoToConsole);
+   Log(int32_t logLimit, string logFileName, debuglevel_t debugLevel, bool echoToConsole);
 
    ~Log();
 
@@ -29,9 +32,9 @@ public:
    void  TestMessage(const char* fmt, ...);
 
    // Log a message to the log file based upon the debug level
-   void  Debug(int32_t debugLevel, const char* fmt, ...);
+   void  Debug(debuglevel_t debugLevel, const char* fmt, ...);
 
-   void  SetDebugLevel(int32_t debugLevel) { ip_FileLock->SetValueNoLock(debugLevel); };
+   void  SetDebugLevel(const debuglevel_t debugLevel) const { ip_FileLock->SetValueNoLock(debugLevel); };
 
    void  SetEchoTest(bool echoTest) { ib_EchoTest = echoTest; };
 

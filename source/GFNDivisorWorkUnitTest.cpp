@@ -100,7 +100,7 @@ bool  GFNDivisorWorkUnitTest::TestWorkUnit(WorkUnitTest* masterWorkUnit)
    ip_FirstGFNDivisor = pfgwProgram->GetGFNList();
    id_Seconds += (double) (endTime - startTime);
 
-   testLog = new Log(0, "test_results.log", 0, false);
+   testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
    testLog->LogMessage("Server: %s, N: %u  Range: %" PRIu64":%" PRIu64"  Program: %s  Time: %.0lf seconds",
       is_WorkSuffix.c_str(), ii_n, il_MinK, il_MaxK, is_Program.c_str(), id_Seconds);
 

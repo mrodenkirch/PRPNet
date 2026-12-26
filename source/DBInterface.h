@@ -15,9 +15,12 @@
 
 #define  MAX_PARAMETERS    400
 
-#define  DB_UNKNOWN        0
-#define  DB_MYSQL          1
-#define  DB_POSTGRESQL     2
+enum dbvendor_t
+{
+   DB_UNKNOWN,
+   DB_MYSQL,
+   DB_POSTGRESQL
+};
 
 class DBInterface
 {
@@ -38,7 +41,7 @@ public:
 
    SQLHDBC        GetConnectionHandle(void) { return ip_SQLConnectionHandle; };
 
-   int32_t        GetDBVendor(void) { return ii_Vendor; };
+   [[nodiscard]] dbvendor_t GetDBVendor(void) const { return ii_Vendor; };
 
 private:
    SQLHENV        ip_SQLEnvironmentHandle;
@@ -50,7 +53,7 @@ private:
    int32_t        ib_initialized;
    int32_t        ib_connected;
    int32_t        ii_ClientID;
-   int32_t        ii_Vendor;
+   dbvendor_t     ii_Vendor;
 
    Log           *ip_Log;
 

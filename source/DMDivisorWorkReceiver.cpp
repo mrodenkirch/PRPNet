@@ -379,7 +379,7 @@ void     DMDivisorWorkReceiver::LogResults(int32_t n, int64_t kMin, int64_t kMax
          is_EmailID.c_str(), is_UserID.c_str(),
          is_MachineID.c_str(), is_InstanceID.c_str(), ic_Program);
 
-   testLog = new Log(0, "completed_tests.log", 0, false);
+   testLog = new Log(0, "completed_tests.log", DEBUG_NONE, false);
 
    if (finds == 0)
       testLog->LogMessage("%s: Nothing found", name);
@@ -423,7 +423,7 @@ bool     DMDivisorWorkReceiver::ProcessFind(char* divisor)
 
       if (!success) return false;
 
-      findLog = new Log(0, "dm_factors.log", 0, false);
+      findLog = new Log(0, "dm_factors.log", DEBUG_NONE, false);
 
       findLog->LogMessage("%s found by user %s on machine %s, instance %s",
          divisor, is_UserID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str());

@@ -22,7 +22,7 @@
 char       g_EmailID[200];
 char       g_ServerName[200];
 uint32_t   g_PortID;
-uint32_t   g_DebugLevel;
+debuglevel_t g_DebugLevel;
 char       g_Password[100];
 uint32_t   g_Quit;
 Log       *g_Log;
@@ -744,7 +744,7 @@ int main(int argc, char *argv[])
    strcpy(g_EmailID, "PRPNet_Admin_user@");
    strcpy(g_ServerName, "localhost");
    g_PortID = 7100;
-   g_DebugLevel = 0;
+   g_DebugLevel = DEBUG_NONE;
    g_Quit = 0;
    g_Password[0] = 0;
 
@@ -828,7 +828,7 @@ void  ProcessCommandLine(int count, char *arg[])
          i++;
       }
       else if (!strcmp(arg[i], "-debug"))
-         g_DebugLevel = 1;
+         g_DebugLevel = DEBUG_ALL;
       else
       {
          Usage(arg[0]);

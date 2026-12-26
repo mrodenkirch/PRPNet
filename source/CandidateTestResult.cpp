@@ -241,14 +241,14 @@ void     CandidateTestResult::LogResults(int32_t socketID, int32_t completedTest
    snprintf(prover,  50, "Prover: %s",  is_Prover.c_str());
    snprintf(residue, 50, "Residue: %s", is_Residue.c_str());
 
-   testLog = new Log(0, "completed_tests.log", 0, false);
+   testLog = new Log(0, "completed_tests.log", DEBUG_NONE, false);
    testLog->SetUseLocalTime(ip_Log->GetUseLocalTime());
 
    if (PRP_OR_PRIME(ir_TestResult))
    {
       InsertUserPrime(decimalLength, showOnWebPage, theK, theB, theN, theC, theD);
 
-      prpLog = new Log(0, "PRP.log", 0, false);
+      prpLog = new Log(0, "PRP.log", DEBUG_NONE, false);
       prpLog->SetUseLocalTime(ip_Log->GetUseLocalTime());
 
       if (ir_TestResult == R_PRP)
@@ -344,7 +344,7 @@ void     CandidateTestResult::LogResults(int32_t socketID, CandidateTestResult *
    if (ib_HaveSQLError)
       return;
 
-   testLog = new Log(0, "completed_tests.log", 0, false);
+   testLog = new Log(0, "completed_tests.log", DEBUG_NONE, false);
    testLog->LogMessage("%s: %s", is_ChildName.c_str(), is_Residue.c_str());
    delete testLog;
 
@@ -352,7 +352,7 @@ void     CandidateTestResult::LogResults(int32_t socketID, CandidateTestResult *
    {
       InsertUserPrime(decimalLength, showOnWebPage, theK, theB, theN, theC, theD);
 
-      prpLog = new Log(0, "PRP.log", 0, false);
+      prpLog = new Log(0, "PRP.log", DEBUG_NONE, false);
       prpLog->SetUseLocalTime(ip_Log->GetUseLocalTime());
 
       if (ir_TestResult == R_PRP)
