@@ -153,7 +153,7 @@ testresult_t   PrimeWorkUnitTest::DoPRPTest(void)
       is_ProverVersion = testingProgram->GetProgramVersion();
    }
 
-   testLog = new Log(0, "test_results.log", 0, false);
+   testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
    testLog->LogMessage("Server: %s, Candidate: %s  Program: %s  Residue: %s  Time: %.0lf seconds",
                         is_WorkSuffix.c_str(), is_ChildName.c_str(), is_Program.c_str(), is_Residue.c_str(), id_Seconds);
    delete testLog;
@@ -213,7 +213,7 @@ testresult_t   PrimeWorkUnitTest::DoPrimalityTest(void)
 
          id_Seconds += seconds;
 
-         testLog = new Log(0, "test_results.log", 0, false);
+         testLog = new Log(0, "test_results.log", DEBUG_NONE, false);
          testLog->LogMessage("Server: %s Candidate: %s  Program: %s  Residue: %s  Time: %.0lf seconds",
                              is_WorkSuffix.c_str(), is_ChildName.c_str(), is_Prover.c_str(), is_Residue.c_str(), seconds);
 

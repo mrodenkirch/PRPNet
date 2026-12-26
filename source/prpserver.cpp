@@ -372,7 +372,7 @@ void  ProcessINIFile(string configFile, string &smtpServer)
       else if (!memcmp(line, "port=", 5))
          gp_Globals->i_PortID = atol(line+5);
       else if (!memcmp(line, "debuglevel=", 11))
-         gp_Globals->p_Log->SetDebugLevel(atol(line+11));
+         gp_Globals->p_Log->SetDebugLevel(static_cast<debuglevel_t>(atol(line+11)));
       else if (!memcmp(line, "echotest=", 9))
          gp_Globals->p_Log->SetEchoTest((atol(line+9) == 0 ? false : true));
       else if (!memcmp(line, "brieftestlog=", 13))
@@ -457,7 +457,7 @@ void     ReprocessINIFile(string configFile)
       StripCRLF(line);
 
       if (!memcmp(line, "debuglevel=", 11))
-         gp_Globals->p_Log->SetDebugLevel(atol(line+11));
+         gp_Globals->p_Log->SetDebugLevel(static_cast<debuglevel_t>(atol(line+11)));
    }
 
    fclose(fp);

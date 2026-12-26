@@ -431,12 +431,12 @@ void    Candidate::LogCompletedTest(test_t *theTest, char *inetAddress)
    if (!strcmp(theTest->s_TwinResidue, "PRP"))   b_IsTwinPRP   = true;
    if (!strcmp(theTest->s_TwinResidue, "PRIME")) b_IsTwinPrime = true;
 
-   testLog = new Log(0, "completed_tests.log", 0, true);
+   testLog = new Log(0, "completed_tests.log", DEBUG_NONE, true);
    if (b_IsPRP || b_IsPrime)
    {
       b_IsActive = 0;
 
-      prpLog = new Log(0, "PRP.log", 0, false);
+      prpLog = new Log(0, "PRP.log", DEBUG_NONE, false);
 
       if (i_ServerType == ST_TWIN)
       {
@@ -641,7 +641,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
       i_CompletedTests++;
 
    // Write GFNs to a log
-   gfnLog = new Log(0, "GFN.log", 0, true);
+   gfnLog = new Log(0, "GFN.log", DEBUG_NONE, true);
    gfnPtr = m_FirstGFN;
    while (gfnPtr)
    {
