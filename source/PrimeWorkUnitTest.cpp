@@ -340,7 +340,7 @@ void     PrimeWorkUnitTest::Save(FILE *saveFile)
 
 void     PrimeWorkUnitTest::Load(FILE *saveFile, string lineIn, string prefix)
 {
-   gfndivisor_t   *gfnPrevious = 0, *gfnNext;
+   gfndivisor_t   *gfnPrevious = nullptr, *gfnNext;
    char     line[BUFFER_SIZE], temp[20], *ptr;
    int      countScanned;
    int      hasGFNs, searchedForGFNDivisors;

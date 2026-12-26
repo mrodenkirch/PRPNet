@@ -64,7 +64,7 @@ ServerHandler::~ServerHandler()
 
 bool  ServerHandler::GetWork(void)
 {
-   char *theGreeting = 0;
+   char *theGreeting = nullptr;
 
    if (ii_CurrentWorkUnits)
       return true;

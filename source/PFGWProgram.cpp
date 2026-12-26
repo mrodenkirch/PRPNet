@@ -137,7 +137,7 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
 
 testresult_t   PFGWProgram::ParseTestResults(testtype_t testType)
 {
-   char        line[250], fileName[30], *ptr, *pos, *endOfResidue = 0;
+   char        line[250], fileName[30], *ptr, *pos, *endOfResidue = nullptr;
    FILE       *fp;
    testresult_t rCode;
    int         tryCount = 0;

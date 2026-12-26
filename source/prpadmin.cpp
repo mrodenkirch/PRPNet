@@ -349,7 +349,7 @@ bool     OpenAdminSocket(void)
 
    g_Log->LogMessage("Error opening socket");
    delete g_Socket;
-   g_Socket = 0;
+   g_Socket = nullptr;
 
    return false;
 }
@@ -362,7 +362,7 @@ void      CloseAdminSocket(void)
    g_Socket->Close();
 
    delete g_Socket;
-   g_Socket = 0;
+   g_Socket = nullptr;
 }
 
 bool     VerifyCommand(const char *theCommand)
@@ -432,7 +432,7 @@ void  SendABCFile(const char *abcFileName)
       return;
    }
 
-   theMessage = 0;
+   theMessage = nullptr;
    countSent = 0;
    g_Socket->StartBuffering();
 
@@ -523,7 +523,7 @@ void  SendFactorFile(const char *factorFileName)
 
    fPtr = fopen(factorFileName, "r");
 
-   theMessage = 0;
+   theMessage = nullptr;
    countSent = 0;
    g_Socket->StartBuffering();
 

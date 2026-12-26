@@ -44,9 +44,9 @@ int   main(int argc, char *argv[])
    time_t   nextRefreshTime;
    time_t   theTime;
    struct tm *theTm;
-   ServerThread *serverThread = 0;
-   DBInterface  *dbInterface = 0, *timerDBInterface = 0;
-   ServerHelper *serverHelper = 0;
+   ServerThread *serverThread = nullptr;
+   DBInterface  *dbInterface = nullptr, *timerDBInterface = nullptr;
+   ServerHelper *serverHelper = nullptr;
 
 #if defined (_MSC_VER) && defined (MEMLEAK)
    _CrtMemState mem_dbg1, mem_dbg2, mem_dbg3;
@@ -107,8 +107,8 @@ int   main(int argc, char *argv[])
    gp_Globals->s_ProjectTitle = "";
    gp_Globals->s_AdminPassword = "";
    gp_Globals->s_ProjectName = "";
-   gp_Globals->p_Delay = 0;
-   gp_Globals->p_Log = 0;
+   gp_Globals->p_Delay = nullptr;
+   gp_Globals->p_Log = nullptr;
    gp_Globals->s_SortSequence = "";
    gp_Globals->s_AllPrimesSortSequence = "";
    gp_Globals->b_LocalTimeHTML = true;
@@ -127,7 +127,7 @@ int   main(int argc, char *argv[])
    gp_Globals->b_NoNewWork = false;
 
    s_Mail.clear();
-   gp_Mail = 0;
+   gp_Mail = nullptr;
 
    showUsage = false;
 

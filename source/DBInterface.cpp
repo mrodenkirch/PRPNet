@@ -26,9 +26,9 @@ DBInterface::DBInterface(Log *theLog, string iniFileName)
 
    ProcessIniFile(iniFileName);
 
-   ip_SQLEnvironmentHandle = 0;
-   ip_SQLConnectionHandle = 0;
-   ip_SQLStatementHandle = 0;
+   ip_SQLEnvironmentHandle = nullptr;
+   ip_SQLConnectionHandle = nullptr;
+   ip_SQLStatementHandle = nullptr;
 
    ib_initialized = false;
    ib_connected = false;

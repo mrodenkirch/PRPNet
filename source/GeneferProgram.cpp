@@ -153,7 +153,7 @@ testresult_t   GeneferProgram::ParseTestResults(testtype_t testType)
       }
    }
 
-   ptr = 0;
+   ptr = nullptr;
 
    while (!ptr)
    {

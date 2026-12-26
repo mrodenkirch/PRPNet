@@ -8,7 +8,7 @@
 
 LengthCalculator::LengthCalculator(const servertype_t serverType, DBInterface *dbInterface, Log *theLog)
 {
-   ip_PrimeTable = 0;
+   ip_PrimeTable = nullptr;
    ii_ServerType = serverType;
    ip_DBInterface = dbInterface;
    ip_Log = theLog;
@@ -309,6 +309,6 @@ void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
    if (ii_ServerType == ST_PRIMORIAL)
    {
       delete [] ip_PrimeTable;
-      ip_PrimeTable = 0;
+      ip_PrimeTable = nullptr;
    }
 }

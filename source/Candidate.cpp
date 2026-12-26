@@ -18,7 +18,7 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, cha
    b_HasValidForm = 1;
    b_IsActive = 1;
    i_ServerType = serverType;
-   m_FirstGFN = 0;
+   m_FirstGFN = nullptr;
    i_GFNDivisors = 0;
 
    strcpy(s_Name, name);
@@ -98,7 +98,7 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, cha
    if (!b_HasValidForm)
       b_IsActive = 0;
 
-   m_Test = 0;
+   m_Test = nullptr;
 }
 
 Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck)
@@ -110,7 +110,7 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uin
    i_IssuedTests = i_CompletedTests = 0;
    b_HasValidForm = 1;
    i_ServerType = serverType;
-   m_FirstGFN = 0;
+   m_FirstGFN = nullptr;
    i_GFNDivisors = 0;
 
    l_k = k;
@@ -161,7 +161,7 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uin
    b_IsActive = b_HasValidForm;
 
    l_LastUpdateTime = 0;
-   m_Test = 0;
+   m_Test = nullptr;
 }
 
 Candidate::~Candidate()
@@ -247,7 +247,7 @@ int32_t   Candidate::AddTest(uint64_t testID, char *program, char *residue,
 
          tPtr->m_Next = new test_t;
          tPtr = tPtr->m_Next;
-         tPtr->m_Next = 0;
+         tPtr->m_Next = nullptr;
       }
    }
 
@@ -261,7 +261,7 @@ int32_t   Candidate::AddTest(uint64_t testID, char *program, char *residue,
    strcpy(tPtr->s_ClientID, clientID);
    strcpy(tPtr->s_TwinResidue, "na");
    tPtr->i_SearchedForGFNDivisors = false;
-   tPtr->m_Next = 0;
+   tPtr->m_Next = nullptr;
 
    // Tests with round off errors from genefer do not count as completed
    if (strcmp(tPtr->s_Residue, "inprogress") && strcmp(residue, "roundofferr"))

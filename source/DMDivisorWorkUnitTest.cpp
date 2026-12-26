@@ -116,7 +116,7 @@ void     DMDivisorWorkUnitTest::Save(FILE* saveFile)
 
 void     DMDivisorWorkUnitTest::Load(FILE* saveFile, string lineIn, string prefix)
 {
-   dmdivisor_t* dmdPrevious = 0, *dmdNext;
+   dmdivisor_t* dmdPrevious = nullptr, *dmdNext;
    char     line[500], * ptr;
    int      countScanned;
    int      divisorCount;
