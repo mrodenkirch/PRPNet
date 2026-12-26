@@ -64,7 +64,7 @@ protected:
    int32_t        ii_DelayCount;
    delay_t       *ip_Delay;
 
-   virtual bool   SendSpecificPage(string thePage) { return false; };
+   virtual bool   SendSpecificPage(const string& thePage) { return false; };
    void           GetDaysLeft(void);
    bool           CheckIfRecordsWereFound(SQLStatement *sqlStatement, string noRecordsFoundMessage);
    string         TimeToString(time_t theTime);

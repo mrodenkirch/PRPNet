@@ -15,7 +15,7 @@ public:
               string userID, string emailID, string machineID,
               string instanceID, string teamID);
 
-   virtual ~WorkSender() {};
+   virtual ~WorkSender() = default;
 
 protected:
    string      is_ProjectTitle;
