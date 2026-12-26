@@ -4,6 +4,10 @@
 
 class PrimorialStatsUpdater : public PrimeStatsUpdater
 {
+public:
+   PrimorialStatsUpdater(DBInterface *dbInterface, Log *theLog, const bool needsDoubleCheck) :
+      PrimeStatsUpdater(dbInterface, theLog, needsDoubleCheck) {};
+
 protected:
    [[nodiscard]] const char* GetGroupingColumnForCandidateGroupStats(void) const override { return "n"; }
 

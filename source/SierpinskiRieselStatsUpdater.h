@@ -5,6 +5,9 @@
 class SierpinskiRieselStatsUpdater : public PrimeStatsUpdater
 {
 public:
+   SierpinskiRieselStatsUpdater(DBInterface *dbInterface, Log *theLog, const bool needsDoubleCheck) :
+      PrimeStatsUpdater(dbInterface, theLog, needsDoubleCheck) {};
+
    bool  SetSierpinskiRieselPrimeN(char *candidateGroupId, int32_t theN) const;
 
 protected:

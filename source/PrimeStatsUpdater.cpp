@@ -60,7 +60,7 @@ bool   PrimeStatsUpdater::InsertCandidate(string candidateName, int64_t theK, in
 
 // Update the groups stats.  This routine presumes that all other updates
 // have been committed before calling this function.
-bool  PrimeStatsUpdater::RollupCandidateGroupStats(bool deleteInsert)
+bool  PrimeStatsUpdater::RollupCandidateGroupStats(bool deleteInsert) const
 {
    SQLStatement* sqlStatement;
    bool           success;
@@ -102,7 +102,7 @@ bool  PrimeStatsUpdater::RollupCandidateGroupStats(bool deleteInsert)
    return true;
 }
 
-bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
+bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId) const
 {
    SQLStatement* sqlStatement;
    bool          success;
@@ -185,7 +185,7 @@ bool  PrimeStatsUpdater::UpdateCandidateGroupStats(char* candidateGroupId)
    return success;
 }
 
-int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t countInGroup, int32_t countUntested, int32_t countDoubleChecked)
+int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t countInGroup, int32_t countUntested, int32_t countDoubleChecked) const
 {
    SQLStatement* sqlStatement;
    bool          success;
@@ -227,7 +227,7 @@ int32_t  PrimeStatsUpdater::GetCompletedThru(char* candidateGroupId, int32_t cou
    return completedThru;
 }
 
-int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxInGroup, int32_t completedThru)
+int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxInGroup, int32_t completedThru) const
 {
    SQLStatement* sqlStatement;
    bool          success;
@@ -288,7 +288,7 @@ int32_t  PrimeStatsUpdater::GetLeadingEdge(char* candidateGroupId, int32_t maxIn
 
 // This procedure is used to recompute the user stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupUserStats(void)
+bool  PrimeStatsUpdater::RollupUserStats(void) const
 {
    SQLStatement *sqlStatement;
    bool        success;
@@ -335,7 +335,7 @@ bool  PrimeStatsUpdater::RollupUserStats(void)
 
 // This procedure is used to recompute the team stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupTeamStats(void)
+bool  PrimeStatsUpdater::RollupTeamStats(void) const
 {
    SQLStatement *sqlStatement;
    bool        success;
@@ -383,7 +383,7 @@ bool  PrimeStatsUpdater::RollupTeamStats(void)
 
 // This procedure is used to recompute the user team stats based upon completed tests.
 // This should only be used if the stats appear to be whacked.
-bool  PrimeStatsUpdater::RollupUserTeamStats(void)
+bool  PrimeStatsUpdater::RollupUserTeamStats(void) const
 {
    SQLStatement *sqlStatement;
    bool        success;
@@ -439,7 +439,7 @@ bool  PrimeStatsUpdater::UpdateStats(string   userID,
                                      int32_t  gfnDivisors,
                                      int32_t  numberOfTests,
                                      int32_t  numberOfPRPs,
-                                     int32_t  numberOfPrimes)
+                                     int32_t  numberOfPrimes) const
 {
    bool  success;
 
@@ -468,7 +468,7 @@ bool  PrimeStatsUpdater::UpdateUserStats(string   userID,
                                          int32_t  gfnDivisors,
                                          int32_t  numberOfTests,
                                          int32_t  numberOfPRPs,
-                                         int32_t  numberOfPrimes)
+                                         int32_t  numberOfPrimes) const
 {
    SQLStatement *sqlStatement;
    double      testScore;
@@ -538,7 +538,7 @@ bool  PrimeStatsUpdater::UpdateUserTeamStats(string   userID,
                                              int32_t  gfnDivisors,
                                              int32_t  numberOfTests,
                                              int32_t  numberOfPRPs,
-                                             int32_t  numberOfPrimes)
+                                             int32_t  numberOfPrimes) const
 {
    SQLStatement *sqlStatement;
    double      testScore;
@@ -614,7 +614,7 @@ bool  PrimeStatsUpdater::UpdateTeamStats(string   teamID,
                                          int32_t  gfnDivisors,
                                          int32_t  numberOfTests,
                                          int32_t  numberOfPRPs,
-                                         int32_t  numberOfPrimes)
+                                         int32_t  numberOfPrimes) const
 {
    SQLStatement *sqlStatement;
    double      testScore;

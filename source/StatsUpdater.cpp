@@ -1,7 +1,6 @@
 #include "StatsUpdater.h"
-#include "SQLStatement.h"
 
-bool  StatsUpdater::RollupAllStats(void)
+bool  StatsUpdater::RollupAllStats(void) const
 {
    if (!RollupUserStats()) return false;
    if (!RollupTeamStats()) return false;
