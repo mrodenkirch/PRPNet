@@ -1,90 +1,73 @@
-#include <cstdio>
-#include <cctype>
+#include <bitset>
 #include <cmath>
-#include "defs.h"
+#include <cstring>
+#include <vector>
 
+#include "defs.h"
 #include "LengthCalculator.h"
 #include "SQLStatement.h"
 
-LengthCalculator::LengthCalculator(const servertype_t serverType, DBInterface *dbInterface, Log *theLog)
-{
-   ip_PrimeTable = nullptr;
-   ii_ServerType = serverType;
-   ip_DBInterface = dbInterface;
-   ip_Log = theLog;
-}
-
-LengthCalculator::~LengthCalculator()
-{
-   if (ip_PrimeTable)
-      delete [] ip_PrimeTable;
-}
-
 void    LengthCalculator::InitializePrimeSieve(void)
 {
-   int32_t   i, p, minp, *lowPrimes, lowPrimeCount, composite;
-   char     *sieve, *sievePtr;
+   // Don't redo the sieve.
+   if (!ip_PrimeTable.empty())
+   {
+      return;
+   }
 
+   vector<int32_t> lowPrimes = {3};
    // Make sure this is large enough to hold all of the primes we need.
-   lowPrimes = (int32_t *) malloc(5000 * sizeof(int32_t));
-   lowPrimes[0] = 3;
-   lowPrimeCount = 1;
 
    // Find all primes below 1e4.  This will allow us to sieve
    // find all primes up to 1e8 and store them in the array
-   for (p=5; p<10000; p+=2)
+   for (int32_t p = 5; p < 10000; p += 2)
    {
-      for (minp=0; minp<=lowPrimeCount; minp++)
+      for (const auto minP : lowPrimes)
       {
-         if (lowPrimes[minp] * lowPrimes[minp] > p)
+         if (minP * minP > p)
          {
-            lowPrimes[lowPrimeCount] = p;
-            lowPrimeCount++;
+            lowPrimes.push_back(p);
             break;
          }
-         if (p % lowPrimes[minp] == 0)
+         if (p % minP == 0)
              break;
       }
    }
 
-   // We're really not concerned with memory usage as this is temporary
-   sieve = (char *) malloc(50000000 * sizeof(char));
-   ip_PrimeTable = (int32_t *) malloc(10000000 * sizeof(int32_t));
-   memset(sieve, 1, 50000000);
+   constexpr int32_t primeLimit = 100000000;
+   constexpr int32_t sieveSize = primeLimit / 2;
 
-   for (i=0; i<lowPrimeCount; i++)
+   // We're really not concerned with memory usage as this is temporary
+   bitset<sieveSize> sieve(false);
+
+   for (const auto lowPrime : lowPrimes)
    {
       // Get the current low prime.  Start sieving at 3x that prime
       // since 1x is prime and 2x is divisible by 2.
       // sieve[1] = 3, sieve[2] = 5, etc.
-      composite = lowPrimes[i] * 3;
-      sievePtr = &sieve[(composite - 1) >> 1];
+      int32_t composite = lowPrime * 3;
+      int32_t sievePtr = (composite - 1) >> 1;
 
-      while (composite < 100000000)
+      while (composite < primeLimit)
       {
          // composite will always be odd, so add 2*lowPrimes[i]
-         *sievePtr = 0;
-         sievePtr += lowPrimes[i];
-         composite += (lowPrimes[i] << 1);
+         sieve.set(sievePtr, true);
+         sievePtr += lowPrime;
+         composite += (lowPrime << 1);
       }
    }
 
-   ii_PrimesInPrimeTable = 0;
-   for (i=1; i<50000000; i++)
+   for (int32_t i = 1; i < sieveSize; i++)
    {
-      if (sieve[i])
+      if (sieve.test(i))
       {
          // Convert the value back to an actual prime
-         ip_PrimeTable[ii_PrimesInPrimeTable] = (i << 1) + 1;
-         ii_PrimesInPrimeTable++;
+         ip_PrimeTable.push_back((i << 1) + 1);
       }
    }
-
-   free(sieve);
-   free(lowPrimes);
 }
 
-double   LengthCalculator::CalculateDecimalLength(int64_t intK, int32_t intB, int32_t intN, int32_t intD)
+double   LengthCalculator::CalculateDecimalLength(const int64_t intK, const int32_t intB, const int32_t intN, const int32_t intD) const
 {
    double    doubleK, doubleB, doubleN, doubleD;
    double    unroundedLength;
@@ -176,8 +159,6 @@ double   LengthCalculator::CalculateDecimalLength(int64_t intK, int32_t intB, in
 
 void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
 {
-   SQLStatement *selectStatement;
-   SQLStatement *updateStatement;
    double    decimalLength = 0.0, previousDecimalLength;
    int32_t   previousN, primeIndex;
    int32_t   intB, intN, count;
@@ -193,13 +174,13 @@ void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
                            "   set DecimalLength = ?" \
                            " where CandidateName = ?";
    
-   selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
+   SQLStatement* selectStatement = new SQLStatement(ip_Log, ip_DBInterface, selectSQL);
    selectStatement->BindSelectedColumn(candidateName, NAME_LENGTH);
    selectStatement->BindSelectedColumn(&theK);
    selectStatement->BindSelectedColumn(&intB);
    selectStatement->BindSelectedColumn(&intN);
 
-   updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
+   SQLStatement* updateStatement = new SQLStatement(ip_Log, ip_DBInterface, updateSQL);
    updateStatement->BindInputParameter(decimalLength);
    updateStatement->BindInputParameter(candidateName, NAME_LENGTH, false);
 
@@ -211,7 +192,7 @@ void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
          previousDecimalLength = 0;
          previousValue = 1.0;
       }
-      
+
       if (ii_ServerType == ST_PRIMORIAL)
       {
          InitializePrimeSieve();
@@ -305,10 +286,4 @@ void     LengthCalculator::CalculateDecimalLengths(Socket *theSocket)
 
    delete selectStatement;
    delete updateStatement;
-
-   if (ii_ServerType == ST_PRIMORIAL)
-   {
-      delete [] ip_PrimeTable;
-      ip_PrimeTable = nullptr;
-   }
 }
