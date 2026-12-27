@@ -139,7 +139,7 @@ bool  PrimeMail::NotifyUser(const string &toEmailID, const string &candidateName
    ip_Socket->SetAutoNewLine(false);
 
    AppendLine(0, "This number is approximately %.lf digits long.", decimalLength);
-   AppendLine(0, "It was found on machine %s, instane %s, using the program %s.", machineID, instanceID, prpingProgram);
+   AppendLine(0, "It was found on machine %s, instance %s, using the program %s.", machineID, instanceID, prpingProgram);
 
    if (testResult == R_PRP)
    {

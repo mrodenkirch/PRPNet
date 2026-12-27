@@ -248,7 +248,7 @@ testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
 
    if (ib_SearchedForGFNDivisors)
    {
-      ip_Log->Debug(DEBUG_WORK, "%s has already been checked for GFN divisiblity", is_ChildName.c_str());
+      ip_Log->Debug(DEBUG_WORK, "%s has already been checked for GFN divisibility", is_ChildName.c_str());
       return TR_COMPLETED;
    }
 
@@ -256,7 +256,7 @@ testresult_t   PrimeWorkUnitTest::CheckForGFNDivisibility(void)
 
    if (!testingProgram)
    {
-      ip_Log->Debug(DEBUG_WORK, "PFGW is not available to check for GFN divisiblity");
+      ip_Log->Debug(DEBUG_WORK, "PFGW is not available to check for GFN divisibility");
       return TR_COMPLETED;
    }
 

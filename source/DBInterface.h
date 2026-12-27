@@ -31,15 +31,15 @@ public:
 
    void           ProcessIniFile(string iniFileName);
    int32_t        Initialize(void);
-   int32_t        IsConnected(void) { return ib_connected; };
+   [[nodiscard]] bool IsConnected(void) const { return ib_connected; };
    void           Disconnect(void);
    int32_t        Connect(int32_t clientID);
 
-   int32_t        GetClientID(void) { return ii_ClientID; };
+   [[nodiscard]] int32_t GetClientID(void) const { return ii_ClientID; };
    void           Commit(void);
    void           Rollback(void);
 
-   SQLHDBC        GetConnectionHandle(void) { return ip_SQLConnectionHandle; };
+   [[nodiscard]] SQLHDBC GetConnectionHandle(void) const { return ip_SQLConnectionHandle; };
 
    [[nodiscard]] dbvendor_t GetDBVendor(void) const { return ii_Vendor; };
 
@@ -50,8 +50,8 @@ private:
    SQLSMALLINT    ii_SQLBufferSize;
    SQLCHAR       *ic_SQLMessageText;
 
-   int32_t        ib_initialized;
-   int32_t        ib_connected;
+   bool           ib_initialized;
+   bool           ib_connected;
    int32_t        ii_ClientID;
    dbvendor_t     ii_Vendor;
 

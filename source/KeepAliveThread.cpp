@@ -62,6 +62,6 @@ static void *KeepAliveThreadEntryPoint(void *threadInfo)
 #ifdef WIN32
    return 0;
 #else
-   pthread_exit(0);
+   pthread_exit(nullptr);
 #endif
 }

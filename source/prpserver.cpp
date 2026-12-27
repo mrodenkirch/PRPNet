@@ -848,7 +848,7 @@ void SetQuitting(int sig)
    if (sig == SIGTERM)
       sigText = "SIGTERM - Software termination signal from kill";
 
-   gp_Globals->p_Log->LogMessage("Signal recieved:  %s", sigText);
+   gp_Globals->p_Log->LogMessage("Signal received:  %s", sigText);
 #endif
 
    gp_Globals->p_Quitting->IncrementValue();

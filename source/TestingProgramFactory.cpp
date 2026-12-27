@@ -216,7 +216,7 @@ TestingProgram *TestingProgramFactory::GetPRPTestingProgram(const servertype_t s
    if (ip_PFGWProgram)  return ip_PFGWProgram;
    if (ip_PhrotProgram) return ip_PhrotProgram;
 
-   return 0;
+   return nullptr;
 }
 
 // Return the most appropriate primality testing program given the server type and base
@@ -226,13 +226,13 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(const serverty
    // they can take days and PFGW does not checkpoint during the primality test.  If PFGW
    // is modified to checkpoint during primality tests, then this could be removed.
    if (serverType == ST_GFN && theN > 200000)
-      return 0;
+      return nullptr;
 
    if (serverType == ST_FACTORIAL && theB > 500000)
-      return 0;
+      return nullptr;
 
    if (serverType == ST_PRIMORIAL && theB > 500000)
-      return 0;
+      return nullptr;
 
    switch (serverType) {
    // For Wagstaff, pfgw cannot prove primality
@@ -242,14 +242,14 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(const serverty
       case ST_LIFCHITZ:
    // Don't know if pfgw can prove primality, so don't try
       case ST_GENERIC:
-         return 0;
+         return nullptr;
       case ST_FIXEDBKC:
       case ST_FIXEDBNC:
          if (theD != 1)
-            return 0;
+            return nullptr;
 
          if (theC > 1 || theC < -1)
-            return 0;
+            return nullptr;
 
          if (theD > 1) {
             if (ip_PFGWProgram != nullptr)  return ip_PFGWProgram;
@@ -263,17 +263,17 @@ TestingProgram *TestingProgramFactory::GetPrimalityTestingProgram(const serverty
       case ST_TWIN:
       case ST_TWINANDSOPHIE:
          if (theD != 1)
-            return 0;
+            return nullptr;
 
          if (ip_PRSTProgram != nullptr)  return ip_PRSTProgram;
          if (ip_PFGWProgram != nullptr)  return ip_PFGWProgram;
          break;
       default:
          if (theC > 1 || theC < -1)
-            return 0;
+            return nullptr;
          if (ip_PFGWProgram != nullptr)
             return ip_PFGWProgram;
    }
 
-   return 0;
+   return nullptr;
 }

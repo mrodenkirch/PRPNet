@@ -139,25 +139,25 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
    switch (returnCode)
    {
       case CT_BAD_TERMINATOR:
-         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was truncated", candidateName);
+         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was truncated", candidateName);
          ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to truncated terminator",
                             is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), candidateName);
          return false;
 
       case CT_WRONG_TERMINATOR:     
-         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was incorrect", candidateName);
+         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was incorrect", candidateName);
          ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to an incorrect terminator",
                             is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), candidateName);
          return false;
 
       case CT_MISSING_TERMINATOR:
-         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was missing", candidateName);
+         ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was missing", candidateName);
          ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to missing terminator",
                             is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), candidateName);
          return false;
 
       case CT_SQL_ERROR:
-         ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encounted an SQL error", candidateName);
+         ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encountered an SQL error", candidateName);
          ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to SQL error",
                             is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), candidateName);
          return false;
@@ -185,7 +185,7 @@ int32_t  PrimeWorkReceiver::ReceiveWorkUnit(string theMessage)
          return true;
 
       default:
-         ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encounted an unknown error", candidateName);
+         ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encountered an unknown error", candidateName);
          ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to unknown error",
                             is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), candidateName);
          return false;
