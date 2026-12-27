@@ -3,7 +3,7 @@
 #include "ServerHelper.h"
 #include "SQLStatement.h"
 
-bool     PrimeHTMLGenerator::SendSpecificPage(string thePage)
+bool     PrimeHTMLGenerator::SendSpecificPage(const string& thePage)
 {
    if (thePage == "user_primes.html")
    {

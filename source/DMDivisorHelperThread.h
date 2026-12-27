@@ -1,18 +1,14 @@
 #pragma once
 
 #include "defs.h"
-#include "server.h"
-#include "HelperThread.h"
-#include "HelperSocket.h"
-#include "Log.h"
-#include "DBInterface.h"
+#include "DivisorHelperThread.h"
+#include "DMDivisorType.h"
 
-class DMDivisorHelperThread : public HelperThread
+class DMDivisorHelperThread : public DivisorHelperThread, public virtual DMDivisorType
 {
-public:
-
 protected:
-   void        AdminAddRanges(void);
-   void        ProcessRequest(string theMessage);
-   void        ExpireWorkunitTest(void);
+   void        AdminAddRanges() const override;
+
+   [[nodiscard]] WorkReceiver *GetWorkReceiver() const override;
+   [[nodiscard]] DivisorWorkSender *GetWorkSender() const override;
 };

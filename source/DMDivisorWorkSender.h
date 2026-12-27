@@ -1,16 +1,17 @@
 #pragma once
 
 #include <string>
-#include "WorkSender.h"
 
-class DMDivisorWorkSender : public WorkSender
+#include "DivisorWorkSender.h"
+
+class DMDivisorWorkSender : public DivisorWorkSender
 {
 public:
    DMDivisorWorkSender(DBInterface* dbInterface, Socket* theSocket, globals_t* globals,
       string userID, string emailID, string machineID,
       string instanceID, string teamID);
 
-   void     ProcessMessage(string theMessage);
+   void     ProcessMessage(string theMessage) override;
 
 private:
    bool     ib_HasSoftware;

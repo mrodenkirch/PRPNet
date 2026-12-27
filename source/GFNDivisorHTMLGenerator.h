@@ -1,26 +1,16 @@
 #pragma once
 
-#include "HTMLGenerator.h"
+#include "DivisorHTMLGenerator.h"
 #include "GFNDivisorServerHelper.h"
+#include "GFNDivisorType.h"
 
-class GFNDivisorHTMLGenerator : public HTMLGenerator
+class GFNDivisorHTMLGenerator : public DivisorHTMLGenerator, public virtual GFNDivisorType
 {
 public:
-   explicit GFNDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
-
-   void     ServerStats(void) override;
+   explicit GFNDivisorHTMLGenerator(globals_t* theGlobals) : DivisorHTMLGenerator(theGlobals) {};
 
 protected:
-   bool     SendSpecificPage(string thePage) override;
+   ServerHelper* GetServerHelper() override { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
 
-   void     PendingTests();
-   void     DivisorsFound();
-
-   void     SendLinks(void) override;
-
-   ServerHelper* GetServerHelper(void) override { return new GFNDivisorServerHelper(ip_DBInterface, ip_Log); }
-
-private:
-   void     ConvertToScientificNotation(int64_t valueInt, string& valueStr);
+   string   ConvertToScientificNotation(uint64_t valueInt, uint32_t n) override;
 };
-

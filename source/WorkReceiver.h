@@ -25,7 +25,7 @@ public:
                 string userID, string emailID, string machineID, 
                 string instanceID, string teamID);
 
-   ~WorkReceiver();
+   virtual ~WorkReceiver();
 
    virtual void  ProcessMessage(string theMessage) {};
 

@@ -1,26 +1,16 @@
 #pragma once
 
-#include "HTMLGenerator.h"
+#include "DivisorHTMLGenerator.h"
 #include "DMDivisorServerHelper.h"
+#include "DMDivisorType.h"
 
-class DMDivisorHTMLGenerator : public HTMLGenerator
+class DMDivisorHTMLGenerator : public DivisorHTMLGenerator, public virtual DMDivisorType
 {
 public:
-   explicit DMDivisorHTMLGenerator(globals_t* theGlobals) : HTMLGenerator(theGlobals) {};
-
-   void     ServerStats(void) override;
+   explicit DMDivisorHTMLGenerator(globals_t* theGlobals) : DivisorHTMLGenerator(theGlobals) {};
 
 protected:
-   bool     SendSpecificPage(string thePage) override;
+   ServerHelper* GetServerHelper() override { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
 
-   void     PendingTests();
-   void     DivisorsFound();
-
-   void     SendLinks(void) override;
-
-   ServerHelper* GetServerHelper(void) override { return new DMDivisorServerHelper(ip_DBInterface, ip_Log); }
-
-private:
-   void     ConvertToScientificNotation(int32_t n, int64_t valueInt, string& valueStr);
+   string   ConvertToScientificNotation(uint64_t valueInt, uint32_t n) override;
 };
-
