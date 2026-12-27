@@ -123,19 +123,19 @@ int32_t  DMDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
    switch (returnCode)
    {
    case CT_BAD_TERMINATOR:
-      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was truncated", name);
+      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was truncated", name);
       ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to truncated terminator",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return false;
 
    case CT_WRONG_TERMINATOR:
-      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was incorrect", name);
+      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was incorrect", name);
       ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to an incorrect terminator",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return false;
 
    case CT_MISSING_TERMINATOR:
-      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminater was missing", name);
+      ip_Socket->Send("ERROR:  Test for %s was rejected.  The message terminator was missing", name);
       ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to missing terminator",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return false;
@@ -147,7 +147,7 @@ int32_t  DMDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
       return false;
 
    case CT_SQL_ERROR:
-      ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encounted an SQL error", name);
+      ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encountered an SQL error", name);
       ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to SQL error",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return false;
@@ -160,7 +160,7 @@ int32_t  DMDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
 
    case CT_OBSOLETE:
       ip_Socket->Send("INFO:  Test for %s was ignored.  Your version of dmdsieve is obsolete and MUST be upgraded", name);
-      ip_Log->LogMessage("%s (%s %s): Igonred test on %s due to obsolete dmdsieve version",
+      ip_Log->LogMessage("%s (%s %s): Ignored test on %s due to obsolete dmdsieve version",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return true;
 
@@ -175,7 +175,7 @@ int32_t  DMDivisorWorkReceiver::ReceiveWorkUnit(string theMessage)
       return true;
 
    default:
-      ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encounted an unknown error", name);
+      ip_Socket->Send("ERROR:  Test for %s was rejected.  The server encountered an unknown error", name);
       ip_Log->LogMessage("%s (%s %s): Rejected test on %s due to unknown error",
          is_EmailID.c_str(), is_MachineID.c_str(), is_InstanceID.c_str(), name);
       return false;

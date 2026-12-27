@@ -479,7 +479,7 @@ bool  ConfirmBatch(int countSent, bool allDone)
    g_Socket->StartBuffering();
 
    theMessage = g_Socket->Receive(120);
-   while (theMessage != 0x00)
+   while (theMessage != nullptr)
    {
       if (!strcmp(theMessage, expectedMessage) || !memcmp(theMessage, "processed", 9))
       {

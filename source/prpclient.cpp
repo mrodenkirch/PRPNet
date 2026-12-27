@@ -500,7 +500,7 @@ int main(int argc, char *argv[])
       // Finish any PRP test that we have started
       serverIdx = FindAnyIncompleteWork();
 
-      // Find a server based upon how it is divied up amongst servers
+      // Find a server based upon how it is divvied up amongst servers
       if (serverIdx == RC_NOWORK && !gb_IsQuitting)
          serverIdx = FindNextServerForWork();
 
@@ -963,7 +963,7 @@ bool  CheckForIncompleteWork(void)
                gp_ServerHandler[serverIdx]->ReturnWork(RO_COMPLETED);
                break;
 
-            // Try to cmplete the inprogess test.  If we are successful, then
+            // Try to complete the inprogess test.  If we are successful, then
             // we will return everything to the server.
             case SO_COMPLETE_INPROGRESS_ABORT_WORK:
                if (DoWork(serverIdx, true))
@@ -996,7 +996,7 @@ int32_t  PromptForStartOption(ServerHandler *serverHandler)
    char     theChar = ' ';
 
    fprintf(stderr, "It appears that the PRPNet client was aborted without completing\n");
-   fprintf(stderr, "the workunits asigned by server %s.  What do you want to do with them?\n", serverHandler->GetWorkSuffix().c_str());
+   fprintf(stderr, "the workunits assigned by server %s.  What do you want to do with them?\n", serverHandler->GetWorkSuffix().c_str());
    fprintf(stderr, "  1 = Report completed and abort the rest, then get more work\n");
    fprintf(stderr, "  2 = Report completed and abort the rest, then shut down\n");
    fprintf(stderr, "  3 = Return completed, then continue\n");

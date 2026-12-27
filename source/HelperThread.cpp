@@ -66,7 +66,7 @@ static void *HelperThreadEntryPoint(void *threadInfo)
 #ifdef WIN32
    return 0;
 #else
-   pthread_exit(0);
+   pthread_exit(nullptr);
 #endif
 }
 
@@ -119,7 +119,7 @@ void  HelperThread::HandleClient(void)
 
    if (strlen(theMessage) > 200)
    {
-      ip_Log->LogMessage("The FROM message is too long to be parsed.  The connected was dropped.");
+      ip_Log->LogMessage("The FROM message is too long to be parsed.  The connection was dropped.");
       return;
    }
 

@@ -92,7 +92,7 @@ void      DMDivisorHelperThread::AdminAddRanges(void)
       if (!insertStatement->Execute())
       {
          ip_DBInterface->Rollback();
-         ip_Socket->Send("Server encounted an error upon insert");
+         ip_Socket->Send("Server encountered an error upon insert");
          delete insertStatement;
          return;
       }

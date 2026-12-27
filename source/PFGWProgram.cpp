@@ -97,7 +97,7 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
       // -A<> sets CPU affinity
       // -N   normal priority (by default, pfgw runs at low priority)
       // -e<> increases likelihood that PFGW will get to 33% factorization for primarily tests.  This
-      //      is primarity an issue with GFNs and not other forms as GFNs have large bases.
+      //      is primarily an issue with GFNs and not other forms as GFNs have large bases.
       // -t<> ensures the correct type of primality test is run
       snprintf(pfgwArguments, sizeof(pfgwArguments), "-k -f0 %s %s %s %s %s", fftSize, newBase, affinity, normalPriority, primalityValue);
 
