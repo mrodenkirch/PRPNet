@@ -21,7 +21,7 @@ void     PFGWProgram::SendStandardizedName(Socket *theSocket, uint32_t returnWor
 
 testresult_t   PFGWProgram::Execute(testtype_t testType)
 {
-   char           command[200], sign, normalPriority[20], fftSize[20];
+   char           sign, normalPriority[20], fftSize[20];
    char           affinity[20], newBase[20], primalityValue[20];
    char           pfgwArguments[200];
    testresult_t   testResult;
@@ -115,9 +115,9 @@ testresult_t   PFGWProgram::Execute(testtype_t testType)
       if (ii_ServerType == ST_GENERIC)
          DetermineDecimalLength();
 
-      snprintf(command, 200, "%s %s %s -l%s %s", is_ExeName.c_str(), is_ExeArguments.c_str(), pfgwArguments, is_OutFileName.c_str(), is_InFileName.c_str());
+      const string command = is_ExeName + ' ' + is_ExeArguments + ' ' + pfgwArguments + " -l" + is_OutFileName + ' ' + is_InFileName;
 
-      ip_Log->Debug(DEBUG_WORK, "Command line: %s", command);
+      ip_Log->Debug(DEBUG_WORK, "Command line: %s", command.c_str());
 
       RunExternalCommand(command);
 
