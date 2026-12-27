@@ -442,7 +442,7 @@ void  PrimeWorker::Load(string saveFileName)
 
          if (countScanned != 9)
          {
-            countScanned = countScanned = sscanf(line, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %" PRId64" %d %d",
+            countScanned = sscanf(line, "Start WorkUnit %" PRIu64" %s %" PRIu64" %d %d %" PRId64" %d %d",
                &wu->l_TestID, wu->s_Name, &wu->l_k, &wu->i_b, &wu->i_n, &wu->l_c, (int*)&wu->b_SRSkipped, &wu->i_DecimalLength);
 
             // This is for backward compatibility when reading a save file with prpclient 5.7.0, but it was saved with an older client

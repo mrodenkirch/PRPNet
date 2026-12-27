@@ -92,7 +92,7 @@ void      AdminMenu(void)
             return;
 
          case 1:
-            snprintf(g_ServerName, sizeof(g_ServerName), PromptForValue("Enter server address: ", false));
+            strncpy(g_ServerName, PromptForValue("Enter server address: ", false), sizeof(g_ServerName) - 1);
             g_Password[0] = 0;
             break;
 
@@ -102,11 +102,11 @@ void      AdminMenu(void)
             break;
 
          case 3:
-            snprintf(g_Password, sizeof(g_Password), PromptForValue("Enter administrator password: ", false));
+            strncpy(g_Password, PromptForValue("Enter administrator password: ", false), sizeof(g_Password) - 1);
             break;
 
          case 4:
-            snprintf(response, sizeof(response), PromptForValue("Enter ABC file to be imported: ", true));
+            strncpy(response, PromptForValue("Enter ABC file to be imported: ", true), sizeof(response) - 1);
 
             if (strlen(response) && OpenAdminSocket())
             {
@@ -116,7 +116,7 @@ void      AdminMenu(void)
             break;
 
          case 5:
-            snprintf(response, sizeof(response), PromptForValue("Enter factor file to be applied: ", true));
+            strncpy(response, PromptForValue("Enter factor file to be applied: ", true), sizeof(response) - 1);
 
             if (strlen(response) && OpenAdminSocket())
             {
@@ -181,7 +181,7 @@ void      AdminMenu(void)
             break;
 
          case 11:
-            snprintf(response, sizeof(response), PromptForValue("Enter candidate to expire: ", false));
+            strncpy(response, PromptForValue("Enter candidate to expire: ", false), sizeof(response) - 1);
 
             if (strlen(response) && OpenAdminSocket())
             {
@@ -204,11 +204,11 @@ void      AdminMenu(void)
             break;
 
          case 21:
-            snprintf(deleteValue, sizeof(deleteValue), PromptForValue("Enter k for which all candidates less than or equal will be deleted: ", false));
+            strncpy(deleteValue, PromptForValue("Enter k for which all candidates less than or equal will be deleted: ", false), sizeof(deleteValue) - 1);
 
             if (strlen(deleteValue))
             {
-               snprintf(deletePrimes, sizeof(deletePrimes), PromptForValue("Also delete primes (y/n): ", false));
+               strncpy(deletePrimes, PromptForValue("Also delete primes (y/n): ", false), sizeof(deletePrimes) - 1);
 
                if (strlen(deletePrimes)) {
                   DeleteData('k', deleteValue, *deletePrimes);
@@ -218,11 +218,11 @@ void      AdminMenu(void)
             break;
 
          case 22:
-            snprintf(deleteValue, sizeof(deleteValue), PromptForValue("Enter b for which all candidates less than or equal will be deleted: ", false));
+            strncpy(deleteValue, PromptForValue("Enter b for which all candidates less than or equal will be deleted: ", false), sizeof(deleteValue) - 1);
 
             if (strlen(deleteValue))
             {
-               snprintf(deletePrimes, sizeof(deletePrimes), PromptForValue("Also delete primes (y/n): ", false));
+               strncpy(deletePrimes, PromptForValue("Also delete primes (y/n): ", false), sizeof(deletePrimes) - 1);
 
                if (strlen(deletePrimes)) {
                   DeleteData('b', deleteValue, *deletePrimes);
@@ -232,11 +232,11 @@ void      AdminMenu(void)
             break;
 
          case 23:
-            snprintf(deleteValue, sizeof(deleteValue), PromptForValue("Enter n for which all candidates less than or equal will be deleted: ", false));
+            strncpy(deleteValue, PromptForValue("Enter n for which all candidates less than or equal will be deleted: ", false), sizeof(deleteValue) - 1);
 
             if (strlen(deleteValue))
             {
-               snprintf(deletePrimes, sizeof(deletePrimes), PromptForValue("Also delete primes (y/n): ", false));
+               strncpy(deletePrimes, PromptForValue("Also delete primes (y/n): ", false), sizeof(deletePrimes) - 1);
 
                if (strlen(deletePrimes)) {
                   DeleteData('n', deleteValue, *deletePrimes);
