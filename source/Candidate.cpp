@@ -4,22 +4,14 @@
 #include "Candidate.h"
 #include "SQLStatement.h"
 
-Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, char *inputLine, uint32_t needsDoubleCheck)
+Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, const char *inputLine, const uint32_t needsDoubleCheck) :
+   i_ServerType(serverType), b_HasValidForm(true), i_GFNDivisors(0), i_DecimalLength(0), b_IsActive(true), m_Log(theLog),
+   i_IssuedTests(0), i_CompletedTests(0), b_NeedsDoubleCheck(needsDoubleCheck), b_IsPRP(false), b_IsPrime(false),
+   b_IsTwinPRP(false), b_IsTwinPrime(false), m_Test(nullptr), m_FirstGFN(nullptr)
 {
    int32_t dummy;
    uint32_t nShift;
    char    active[15], tempName[40];
-
-   m_Log = theLog;
-   b_NeedsDoubleCheck = needsDoubleCheck;
-   b_IsPRP = b_IsPrime = 0;
-   b_IsTwinPRP = b_IsTwinPrime = 0;
-   i_IssuedTests = i_CompletedTests = 0;
-   b_HasValidForm = 1;
-   b_IsActive = 1;
-   i_ServerType = serverType;
-   m_FirstGFN = nullptr;
-   i_GFNDivisors = 0;
 
    strcpy(s_Name, name);
    snprintf(tempName, 40, "%sx1", name);
@@ -28,23 +20,23 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, cha
    {
       case ST_PRIMORIAL:
          if (sscanf(tempName, "%u#%d", &i_n, &i_c) != 2)
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
          l_k = i_b = i_n;
          break;
 
       case ST_FACTORIAL:
          if (sscanf(tempName, "%d!%d", &i_n, &i_c) != 2)
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
          l_k = i_b = i_n;
          break;
 
       case ST_GFN:
          if (sscanf(tempName, "%u^%u+1", &i_b, &i_n) != 2)
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
 
          if (i_b & 1)
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: b must be even.  The candidate has been deactivated", s_Name);
          }
          nShift = i_n;
@@ -52,7 +44,7 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, cha
          {
             if (nShift & 1 && nShift > 1)
             {
-               b_HasValidForm = 0;
+               b_HasValidForm = false;
                m_Log->LogMessage("%s: n must be a power of 2.  The candidate has been deactivated", s_Name);
                nShift = 0;
             }
@@ -62,62 +54,49 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, char *name, cha
          break;
 
       default:
-         if (sscanf(tempName, "%llu*%u^%u%dx%d", &l_k, &i_b, &i_n, &i_c, &dummy) != 5) 
+         if (sscanf(tempName, "%" PRIu64 "*%u^%u%dx%d", &l_k, &i_b, &i_n, &i_c, &dummy) != 5) 
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: The candidate could not be parsed.  The candidate has been deactivated", s_Name);
          }
 
          if (l_k < 2 || i_b < 2 || i_n < 2)
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: k, b, and n must be greater than 1.  The candidate has been deactivated", s_Name);
          }
 
          if ((i_b & 0x01) && (l_k & 0x01))
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: The candidate number is even.  The candidate has been deactivated", s_Name);
          }
 
          if (i_c != 1 && i_c != -1)
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: c must be +1 or -1.  The candidate has been deactivated", s_Name);
          }
    }
 
    // Support 1.x and 2.x formats
-   if ((sscanf(inputLine, "%llu %d %s", &l_LastUpdateTime, &dummy, active) != 3) &&
-       (sscanf(inputLine, "%llu %s", &l_LastUpdateTime, active) != 2))
+   if ((sscanf(inputLine, "%" PRIu64 " %d %s", &l_LastUpdateTime, &dummy, active) != 3) &&
+       (sscanf(inputLine, "%" PRIu64 " %s", &l_LastUpdateTime, active) != 2))
       l_LastUpdateTime = 0;
    else
       if (!strcmp(active, "inactive"))
-         b_IsActive = 0;
+         b_IsActive = false;
 
    if (!b_HasValidForm)
-      b_IsActive = 0;
-
-   m_Test = nullptr;
+      b_IsActive = false;
 }
 
-Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uint32_t b, uint32_t n, int32_t c, uint32_t needsDoubleCheck)
+Candidate::Candidate(Log *theLog, const servertype_t serverType, const uint64_t k, const uint32_t b, const uint32_t n, const int32_t c, const uint32_t needsDoubleCheck) :
+   i_ServerType(serverType), b_HasValidForm(true), i_GFNDivisors(0), l_k(k), i_b(b), i_n(n), i_c(c),
+   i_DecimalLength(0), l_LastUpdateTime(0), m_Log(theLog),
+   i_IssuedTests(0), i_CompletedTests(0), b_NeedsDoubleCheck(needsDoubleCheck), b_IsPRP(false),
+   b_IsPrime(false), b_IsTwinPRP(false), b_IsTwinPrime(false), m_Test(nullptr), m_FirstGFN(nullptr)
 {
-   m_Log = theLog;
-   b_NeedsDoubleCheck = needsDoubleCheck;
-   b_IsPRP = b_IsPrime = 0;
-   b_IsTwinPRP = b_IsTwinPrime = 0;
-   i_IssuedTests = i_CompletedTests = 0;
-   b_HasValidForm = 1;
-   i_ServerType = serverType;
-   m_FirstGFN = nullptr;
-   i_GFNDivisors = 0;
-
-   l_k = k;
-   i_b = b;
-   i_n = n;
-   i_c = c;
-
    switch (i_ServerType)
    {
       case ST_PRIMORIAL:
@@ -136,32 +115,29 @@ Candidate::Candidate(Log *theLog, const servertype_t serverType, uint64_t k, uin
          break;
 
       default:
-         snprintf(s_Name, sizeof(s_Name),"%llu*%u^%u%+d", l_k, i_b, i_n, i_c);
+         snprintf(s_Name, sizeof(s_Name),"%" PRIu64 "*%u^%u%+d", l_k, i_b, i_n, i_c);
  
          if (l_k < 2 || i_b < 2 || i_n < 2)
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: k, b, and n must be greater than 1.  The candidate has been deactivated", s_Name);
          }
 
          if ((i_b & 0x01) && (l_k & 0x01))
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: The candidate number is even.  The candidate has been deactivated", s_Name);
          }
 
          if (i_c != 1 && i_c != -1)
          {
-            b_HasValidForm = 0;
+            b_HasValidForm = false;
             m_Log->LogMessage("%s: c must be +1 or -1.  The candidate has been deactivated", s_Name);
          }
          break;
    }
 
    b_IsActive = b_HasValidForm;
-
-   l_LastUpdateTime = 0;
-   m_Test = nullptr;
 }
 
 Candidate::~Candidate()
@@ -190,29 +166,29 @@ Candidate::~Candidate()
 }
 
 // Set the candidate to active if it doesn't have a known factor.
-uint32_t Candidate::SetActive(uint32_t active)
+bool Candidate::SetActive(const uint32_t active)
 {
    if (active)
    {
       if (!b_HasValidForm)
       {
          m_Log->LogMessage("%s: Candidate is not of the form k*2^n+1 or k*2^n-1 and cannot be activated", s_Name);
-         return 0;
+         return false;
       }
 
       if (b_IsPRP || b_IsPrime)
       {
          m_Log->LogMessage("%s: Candidate is PRP/Prime and cannot be activated", s_Name);
-         return 0;
+         return false;
       }
    }
 
    b_IsActive = active;
-   return 1;
+   return true;
 }
 
-int32_t   Candidate::AddTest(uint64_t testID, char *program, char *residue,
-                             char *emailID, char *userID, char *clientID)
+int32_t   Candidate::AddTest(const uint64_t testID, const char *program, const char *residue,
+                             const char *emailID, const char *userID, const char *clientID)
 {
    test_t   *tPtr;
 
@@ -279,9 +255,9 @@ int32_t  Candidate::AddTest(char *testInfo)
    uint64_t testID;
    uint32_t isPrime;
 
-   if (sscanf(testInfo, "%llu %s %s %s %s %s %s", &testID, emailID, userID, clientID, program, residue, prover) != 7)
+   if (sscanf(testInfo, "%" PRIu64 " %s %s %s %s %s %s", &testID, emailID, userID, clientID, program, residue, prover) != 7)
    {
-      if (sscanf(testInfo, "%llu %s %s %s %s", &testID, emailID, clientID, program, residue) != 5)
+      if (sscanf(testInfo, "%" PRIu64 " %s %s %s %s", &testID, emailID, clientID, program, residue) != 5)
       {
          m_Log->LogMessage("%s: Result cannot be parsed from line %s", s_Name, testInfo);
          return RC_FAILURE;
@@ -308,7 +284,7 @@ int32_t  Candidate::AddGeneferROE(char *geneferList)
    char    *pos;
    test_t  *tPtr;
 
-   if (sscanf(geneferList, "%llu", &testID) != 1)
+   if (sscanf(geneferList, "%" PRIu64 "", &testID) != 1)
       return RC_FAILURE;
 
    pos = strchr(geneferList, ' ');
@@ -331,7 +307,7 @@ int32_t  Candidate::AddGeneferROE(char *geneferList)
    return RC_FAILURE;
 }
 
-uint32_t Candidate::TestedByPersonAndClient(char *emailID, char *clientID)
+bool Candidate::TestedByPersonAndClient(const char* emailID, const char* clientID) const
 {
    test_t   *tPtr;
 
@@ -349,7 +325,7 @@ uint32_t Candidate::TestedByPersonAndClient(char *emailID, char *clientID)
    return false;
 }
 
-uint32_t Candidate::TestedByPerson(char *emailID)
+bool Candidate::TestedByPerson(const char* emailID) const
 {
    test_t   *tPtr;
 
@@ -366,7 +342,7 @@ uint32_t Candidate::TestedByPerson(char *emailID)
    return false;
 }
 
-uint32_t Candidate::TestedByClient(char *clientID)
+bool Candidate::TestedByClient(const char* clientID) const
 {
    test_t   *tPtr;
 
@@ -383,7 +359,7 @@ uint32_t Candidate::TestedByClient(char *clientID)
    return false;
 }
 
-int32_t  Candidate::SendWorkToDo(Socket *theSocket, char *clientVersion,
+int32_t  Candidate::SendWorkToDo(Socket *theSocket, const char *clientVersion,
                                  char *fromEmailID, char *inetAddress,
                                  char *fromUserID, char *fromClientID)
 {
@@ -393,12 +369,10 @@ int32_t  Candidate::SendWorkToDo(Socket *theSocket, char *clientVersion,
       if (memcmp(clientVersion, "2.4", 3) < 0)
          theSocket->Send("ServerType: %d", i_ServerType);
 
-   if (USE_PFGW(i_ServerType))
-      theSocket->Send("WorkUnit: %s %llu %u %d", s_Name, l_LastUpdateTime, i_n, i_c);
-   else if (i_ServerType == ST_GFN)
-      theSocket->Send("WorkUnit: %s %llu %u %u", s_Name, l_LastUpdateTime, i_b, i_n);
+   if (i_ServerType == ST_GFN)
+      theSocket->Send("WorkUnit: %s %" PRIu64 " %u %u", s_Name, l_LastUpdateTime, i_b, i_n);
    else
-      theSocket->Send("WorkUnit: %s %llu %llu %u %u %d", s_Name, l_LastUpdateTime, l_k, i_b, i_n, i_c);
+      theSocket->Send("WorkUnit: %s %" PRIu64 " %" PRIu64 " %u %u %d", s_Name, l_LastUpdateTime, l_k, i_b, i_n, i_c);
 
    AddTest(l_LastUpdateTime, "na", "inprogress", fromEmailID, fromUserID, fromClientID);
 
@@ -434,7 +408,7 @@ void    Candidate::LogCompletedTest(test_t *theTest, char *inetAddress)
    testLog = new Log(0, "completed_tests.log", DEBUG_NONE, true);
    if (b_IsPRP || b_IsPrime)
    {
-      b_IsActive = 0;
+      b_IsActive = false;
 
       prpLog = new Log(0, "PRP.log", DEBUG_NONE, false);
 
@@ -522,9 +496,9 @@ void    Candidate::LogCompletedTest(test_t *theTest, char *inetAddress)
    }
 }
 
-int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t isBuffered,
+int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, const uint64_t testID, const bool isBuffered,
                                     char *fromEmailID, char *inetAddress,
-                                    char *fromUserID, char *fromClientID)
+                                    const char *fromUserID, char *fromClientID)
 {
    Log      *gfnLog;
    test_t   *tPtr;
@@ -532,7 +506,8 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
    char     *theMessage, program[50], residue[20], prover[50];
    char      twinProgram[50], twinResidue[20], twinProver[50];
    char      standardizedNames[100];
-   uint32_t  i, abandoned = false, searchedForGFNDivisors = false;
+   uint32_t  i;
+   bool      abandoned = false, searchedForGFNDivisors = false;
 
    tPtr = m_Test;
 
@@ -645,7 +620,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
    gfnPtr = m_FirstGFN;
    while (gfnPtr)
    {
-      gfnLog->LogMessage("%s: %s (found by %s)", s_Name, gfnPtr->s_Divisor, fromEmailID);
+      gfnLog->LogMessage("%s: %s (found by %s)", s_Name, gfnPtr->s_Divisor.c_str(), fromEmailID);
       gfnPtr = gfnPtr->m_NextGFN;
    }
    delete gfnLog;
@@ -653,7 +628,7 @@ int32_t  Candidate::ReceiveWorkDone(Socket *theSocket, uint64_t testID, uint32_t
    return RC_SUCCESS;
 }
 
-void  Candidate::SendPRPFoundEmail(Mail *theMail, char *toEmailID, uint32_t duplicate)
+void  Candidate::SendPRPFoundEmail(Mail *theMail, const char *toEmailID, const bool duplicate)
 {
    test_t  *tPtr;
    int32_t  rc, isPrime;
@@ -694,6 +669,8 @@ void  Candidate::SendPRPFoundEmail(Mail *theMail, char *toEmailID, uint32_t dupl
          else
             theMail->AppendLine("If the number is large enough for the Prime Pages, please include the program %s in the credits.", 
                                  tPtr->s_Program);
+         /*
+         TODO: USE_PFGW is not defined.
          if (!USE_PFGW(i_ServerType) && i_b == 2 && i_c == 1)
             if (m_Test->i_SearchedForGFNDivisors)
             {
@@ -712,6 +689,7 @@ void  Candidate::SendPRPFoundEmail(Mail *theMail, char *toEmailID, uint32_t dupl
             }
             else
                theMail->AppendLine("The client did not run a test to search for GFN divisors.");
+         */
       }
 
       theMail->AppendLine("If there is a project on the Prime Pages for this prime, please include that as well.");
@@ -724,7 +702,7 @@ void    Candidate::Save(FILE *saveFilePtr)
 {
    test_t   *tPtr;
 
-   fprintf(saveFilePtr, "%s N %llu %s\n", s_Name, l_LastUpdateTime, 
+   fprintf(saveFilePtr, "%s N %" PRIu64 " %s\n", s_Name, l_LastUpdateTime, 
                          (b_IsActive ? "active" : "inactive"));
 
    tPtr = m_Test;
@@ -735,7 +713,7 @@ void    Candidate::Save(FILE *saveFilePtr)
 
       // Don't write abandoned or expired tests to the save file
       if (strcmp(tPtr->s_Residue, "ABANDONED") && strcmp(tPtr->s_Residue, "EXPIRED"))
-         fprintf(saveFilePtr, "%s T %llu %s %s %s %s %s %s\n", 
+         fprintf(saveFilePtr, "%s T %" PRIu64 " %s %s %s %s %s %s\n", 
                  s_Name, 
                  tPtr->l_TestID,
                  tPtr->s_EmailID,
@@ -746,18 +724,18 @@ void    Candidate::Save(FILE *saveFilePtr)
                  tPtr->s_Prover);
 
       if (strlen(tPtr->s_GeneferROE) > 0)
-         fprintf(saveFilePtr, "%s R %llu %s\n", s_Name, tPtr->l_TestID, tPtr->s_GeneferROE);
+         fprintf(saveFilePtr, "%s R %" PRIu64 " %s\n", s_Name, tPtr->l_TestID, tPtr->s_GeneferROE);
 
       tPtr = tPtr->m_Next;
    }
 }
 
 // Add the GFN to the linked list of the given work unit
-void  Candidate::AddGFNToList(char *divisor)
+void  Candidate::AddGFNToList(const char *divisor)
 {
    gfn_t* gfnPtr = new gfn_t;
    gfnPtr->m_NextGFN = nullptr;
-   strcpy(gfnPtr->s_Divisor, divisor);
+   gfnPtr->s_Divisor = divisor;
    i_GFNDivisors++;
 
    if (!m_FirstGFN)
@@ -774,7 +752,7 @@ void  Candidate::AddGFNToList(char *divisor)
    listPtr->m_NextGFN = gfnPtr;
 }
 
-uint32_t  Candidate::HasPendingTest(void)
+bool Candidate::HasPendingTest(void) const
 {
    test_t  *tPtr;
 
@@ -790,7 +768,7 @@ uint32_t  Candidate::HasPendingTest(void)
    return false;
 }
 
-void  Candidate::ExpireOldTests(uint64_t cutoffTime)
+void  Candidate::ExpireOldTests(const uint64_t cutoffTime)
 {
    test_t  *tPtr;
 
@@ -802,14 +780,14 @@ void  Candidate::ExpireOldTests(uint64_t cutoffTime)
         {
            strcpy(tPtr->s_Residue, "EXPIRED");
            m_Log->LogMessage("%s: Test for user %s has expired", s_Name, tPtr->s_EmailID);
-           m_Log->Debug(DEBUG_ALL, "%s: Test %llu < %llu (time %u)", s_Name, tPtr->l_TestID, cutoffTime, time(nullptr));
+           m_Log->Debug(DEBUG_ALL, "%s: Test %" PRIu64 " < %" PRIu64 " (time %u)", s_Name, tPtr->l_TestID, cutoffTime, time(nullptr));
         }
 
       tPtr = tPtr->m_Next;
    }
 }
 
-uint32_t  Candidate::HadRoundoffError(char *geneferName)
+uint32_t  Candidate::HadRoundoffError(char *geneferName) const
 {
    test_t  *tPtr;
    char     nameToFind[20], geneferROE[100];

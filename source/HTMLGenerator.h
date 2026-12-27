@@ -46,7 +46,7 @@ public:
 
 protected:
    servertype_t   ii_ServerType;
-   int32_t        ib_NeedsDoubleCheck;
+   bool           ib_NeedsDoubleCheck;
    string         is_HTMLTitle;
    string         is_ProjectTitle;
    string         is_CSSLink;
