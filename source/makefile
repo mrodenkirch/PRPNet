@@ -50,7 +50,7 @@ prpserver.o: prpserver.cpp defs.h server.h Log.h Socket.h Mail.h
 HTMLGenerator.o: HTMLGenerator.cpp defs.h
 	$(CC) $(CPPFLAGS) HTMLGenerator.cpp
 
-%HTML.o: %HTML.cpp %HTML.h %HTMLGenerator.h Socket.h Candidate.h
+%HTML.o: %HTML.cpp %HTML.h %HTMLGenerator.h Socket.h
 	$(CC) $(CPPFLAGS) $<
 
 %Program.o: %Program.cpp %Program.h TestingProgram.h
